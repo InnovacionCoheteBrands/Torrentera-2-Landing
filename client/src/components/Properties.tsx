@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
 import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
-import lotImage from "@assets/generated_images/Generic_residential_lot_ready_aecfbce2.png";
 
 interface Property {
   type: "casa" | "terreno";
@@ -59,25 +58,32 @@ export default function Properties() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {properties.map((property, index) => (
             <Card key={index} className="overflow-hidden hover-elevate">
-              {/* Property Image */}
-              <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={property.type === "casa" ? houseImage : lotImage} 
-                  alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terreno residencial Torrentera 2"}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-4 right-4">
-                  <Badge className="bg-primary text-primary-foreground">
-                    {property.available} Disponibles
-                  </Badge>
+              {/* Property Image - Only for houses */}
+              {property.type === "casa" && (
+                <div className="relative h-64 overflow-hidden">
+                  <img 
+                    src={houseImage} 
+                    alt="Casa modelo Torrentera 2"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-primary text-primary-foreground">
+                      {property.available} Disponibles
+                    </Badge>
+                  </div>
                 </div>
-              </div>
+              )}
               
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-xl font-bold text-card-foreground">
                     {property.title}
                   </CardTitle>
+                  {property.type === "terreno" && (
+                    <Badge variant="outline" className="ml-2">
+                      {property.available} Disponibles
+                    </Badge>
+                  )}
                 </div>
                 
                 <div className="flex items-center space-x-4 text-sm text-muted-foreground">
