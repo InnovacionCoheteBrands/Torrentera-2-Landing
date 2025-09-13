@@ -78,7 +78,7 @@ export default function Amenities() {
                 <div className="space-y-2">
                   {amenity.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-center text-sm text-muted-foreground">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
+                      <div className="w-2 h-2 bg-secondary rounded-full mr-3 flex-shrink-0"></div>
                       {feature}
                     </div>
                   ))}
@@ -89,7 +89,7 @@ export default function Amenities() {
         </div>
 
         {/* Additional Features */}
-        <div className="bg-muted/50 rounded-lg p-8">
+        <div className="bg-gradient-to-r from-secondary/8 to-muted/50 rounded-lg p-8">
           <h3 className="text-2xl font-bold text-center mb-8 text-foreground">
             Características Adicionales
           </h3>
@@ -100,8 +100,8 @@ export default function Amenities() {
                 className="text-center p-4 rounded-lg bg-background hover-elevate cursor-pointer"
                 data-testid={`feature-${index}`}
               >
-                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                  <div className="w-3 h-3 bg-primary rounded-full"></div>
+                <div className="w-8 h-8 bg-secondary/15 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <div className="w-3 h-3 bg-secondary rounded-full"></div>
                 </div>
                 <p className="text-sm font-medium text-foreground">{feature}</p>
               </div>

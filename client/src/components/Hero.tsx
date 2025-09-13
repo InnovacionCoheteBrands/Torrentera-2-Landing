@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import aerialImage from "@assets/generated_images/Aerial_view_Torrentera_2_82c8e92f.png";
-import logoImage from "@assets/image_1757795187402.png";
+import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 export default function Hero() {
   const handleContactClick = () => {
@@ -26,8 +26,8 @@ export default function Hero() {
           alt="Vista aérea de Torrentera 2" 
           className="w-full h-full object-cover"
         />
-        {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40"></div>
+        {/* Dark purple gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/80 via-purple-800/60 to-black/40"></div>
       </div>
 
       {/* Content */}

@@ -43,7 +43,7 @@ const benefits = [
 
 export default function LocationBenefits() {
   return (
-    <section className="py-24 bg-muted/30" id="ubicacion">
+    <section className="py-24 bg-gradient-to-b from-muted/40 to-secondary/10" id="ubicacion">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">
@@ -61,8 +61,8 @@ export default function LocationBenefits() {
             return (
               <Card key={index} className="hover-elevate cursor-pointer">
                 <CardContent className="p-6 text-center">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 bg-secondary/15 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <IconComponent className="w-6 h-6 text-secondary" />
                   </div>
                   <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
@@ -86,7 +86,7 @@ export default function LocationBenefits() {
                 data-testid={`location-point-${index}`}
               >
                 <div className="flex items-center space-x-2">
-                  <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+                  <MapPin className="w-4 h-4 text-secondary flex-shrink-0" />
                   <span className="font-medium text-foreground text-sm leading-tight">{point.name}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-muted-foreground ml-6">

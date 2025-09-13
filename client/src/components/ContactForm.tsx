@@ -230,7 +230,7 @@ export default function ContactForm() {
               </CardContent>
             </Card>
 
-            <Card className="bg-primary/5 border-primary/20">
+            <Card className="bg-secondary/5 border-secondary/20">
               <CardContent className="p-6">
                 <h3 className="font-bold text-lg mb-3 text-foreground">
                   ¡Visítanos y Conoce el Proyecto!

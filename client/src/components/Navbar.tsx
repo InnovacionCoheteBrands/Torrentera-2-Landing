@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import logoImage from "@assets/image_1757795187402.png";
+import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 interface NavItem {
   label: string;
@@ -61,21 +61,11 @@ export default function Navbar() {
             onClick={() => handleNavClick('#inicio')}
             data-testid="logo"
           >
-            {isScrolled ? (
-              <img 
-                src={logoImage} 
-                alt="Torrentera 2"
-                className="h-8 w-auto"
-              />
-            ) : (
-              <div className="flex items-center space-x-3">
-                <img 
-                  src={logoImage} 
-                  alt="Torrentera 2"
-                  className="h-8 w-auto brightness-0 invert"
-                />
-              </div>
-            )}
+            <img 
+              src={logoImage} 
+              alt="Torrentera 2"
+              className={`h-8 w-auto ${!isScrolled ? 'brightness-0 invert' : ''}`}
+            />
           </div>
 
           {/* Desktop Menu */}

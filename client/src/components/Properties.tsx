@@ -43,7 +43,7 @@ export default function Properties() {
   };
 
   return (
-    <section className="py-24 bg-muted/30" id="propiedades">
+    <section className="py-24 bg-gradient-to-b from-secondary/10 to-muted/40" id="propiedades">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">
@@ -106,7 +106,7 @@ export default function Properties() {
                       key={featureIndex} 
                       className="flex items-center text-sm text-muted-foreground"
                     >
-                      <div className="w-2 h-2 bg-primary rounded-full mr-2 flex-shrink-0"></div>
+                      <div className="w-2 h-2 bg-secondary rounded-full mr-2 flex-shrink-0"></div>
                       {feature}
                     </div>
                   ))}
@@ -133,19 +133,19 @@ export default function Properties() {
         {/* Key Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-primary mb-2">87</div>
+            <div className="text-3xl font-bold text-secondary mb-2">87</div>
             <div className="text-sm text-muted-foreground">Total de Lotes</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-primary mb-2">5</div>
+            <div className="text-3xl font-bold text-secondary mb-2">5</div>
             <div className="text-sm text-muted-foreground">Casas Disponibles</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-primary mb-2">130m²</div>
+            <div className="text-3xl font-bold text-secondary mb-2">130m²</div>
             <div className="text-sm text-muted-foreground">Construcción</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-primary mb-2">100%</div>
+            <div className="text-3xl font-bold text-secondary mb-2">100%</div>
             <div className="text-sm text-muted-foreground">Acceso Controlado</div>
           </div>
         </div>
