@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import aerialImage from "@assets/generated_images/Aerial_view_Torrentera_2_82c8e92f.png";
+import logoImage from "@assets/image_1757795187402.png";
 
 export default function Hero() {
   const handleContactClick = () => {
@@ -26,14 +27,23 @@ export default function Hero() {
           className="w-full h-full object-cover"
         />
         {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+      <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+        {/* Logo */}
+        <div className="mb-8">
+          <img 
+            src={logoImage} 
+            alt="Torrentera 2 - Construyendo tus Sueños"
+            className="h-24 md:h-32 w-auto mx-auto brightness-0 invert"
+          />
+        </div>
+        
+        <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
           CONSTRUYENDO TUS<br />
-          <span className="text-accent">SUEÑOS</span>
+          <span className="text-primary">SUEÑOS</span>
         </h1>
         
         <p className="text-xl md:text-2xl mb-8 font-medium max-w-2xl mx-auto leading-relaxed">
@@ -45,7 +55,7 @@ export default function Hero() {
             size="lg" 
             onClick={handleContactClick}
             data-testid="button-contact-hero"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold shadow-lg"
           >
             Solicitar Información
           </Button>

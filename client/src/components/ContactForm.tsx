@@ -86,7 +86,7 @@ export default function ContactForm() {
     <section className="py-24 bg-background" id="contacto">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">
             ¿Por qué Invertir en Torrentera 2?
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
