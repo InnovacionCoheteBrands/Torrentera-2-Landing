@@ -100,7 +100,7 @@ export default function LocationBenefits() {
             <Star className="w-6 h-6 text-primary animate-pulse" />
           </div>
           
-          <h2 className="font-display font-display-bold text-4xl md:text-6xl lg:text-7xl text-foreground mb-8 leading-tight">
+          <h2 className="font-display font-display-bold text-4xl md:text-6xl lg:text-7xl text-foreground mb-8 leading-tight signature-underline">
             El Corazón de
             <span className="block text-transparent bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text signature-underline">
               Huentitán
