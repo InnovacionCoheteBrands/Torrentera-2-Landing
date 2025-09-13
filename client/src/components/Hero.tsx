@@ -1,79 +1,197 @@
 import { Button } from "@/components/ui/button";
+import { useEffect, useRef } from "react";
 import aerialImage from "@assets/F-Exterior 1.0 noche_1757796330139.png";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 export default function Hero() {
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
+
   const handleContactClick = () => {
-    // Scroll to contact section
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
-    console.log('Contact section scroll triggered');
   };
 
   const handleInfoClick = () => {
-    // Scroll to amenities section
     const amenitiesSection = document.getElementById('amenidades');
     amenitiesSection?.scrollIntoView({ behavior: 'smooth' });
-    console.log('Amenities section scroll triggered');
   };
 
+  useEffect(() => {
+    // Parallax Effect
+    const handleScroll = () => {
+      if (parallaxRef.current) {
+        const scrolled = window.pageYOffset;
+        const speed = 0.5;
+        parallaxRef.current.style.transform = `translateY(${scrolled * speed}px)`;
+      }
+    };
+
+    // Scroll Reveal Effect
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Observe reveal elements
+    revealRefs.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+    <section className="relative min-h-screen overflow-hidden diagonal-divider">
+      {/* Cinematic Background with Ken Burns Effect */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={aerialImage} 
-          alt="Vista aérea de Torrentera 2" 
-          className="w-full h-full object-cover"
-        />
-        {/* Dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40"></div>
+        <div 
+          ref={parallaxRef}
+          className="w-full h-full overflow-hidden"
+        >
+          <img 
+            src={aerialImage} 
+            alt="Entrada principal Torrentera 2" 
+            className="w-full h-full object-cover ken-burns scale-110"
+          />
+        </div>
+        {/* Sophisticated Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/50 to-black/60"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-        
-        <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-          CONSTRUYENDO TUS<br />
-          <span className="text-primary">SUEÑOS</span>
-        </h1>
-        
-        <p className="text-xl md:text-2xl mb-8 font-medium max-w-2xl mx-auto leading-relaxed">
-          Regresa al lugar donde creciste y empieza a construir nuevas historias junto a las personas que más amas
-        </p>
+      {/* Editorial Layout Container */}
+      <div className="relative z-10 min-h-screen flex items-center">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column - Glass Card with Content */}
+            <div className="lg:col-span-7 xl:col-span-6">
+              <div 
+                className="glass-card rounded-2xl p-8 lg:p-12 max-w-2xl scroll-reveal"
+                ref={(el) => revealRefs.current[0] = el}
+              >
+                
+                <h1 className="font-display-bold text-5xl md:text-7xl lg:text-8xl leading-tight text-white mb-6 signature-underline tracking-tighter">
+                  CONSTRUYENDO TUS
+                  <span className="block text-primary font-display italic">Sueños</span>
+                </h1>
+                
+                <p className="text-xl lg:text-2xl text-gray-200 mb-8 leading-relaxed tracking-tight">
+                  Regresa al lugar donde creciste y empieza a construir nuevas historias junto a las personas que más amas
+                </p>
 
-        <div className="space-y-4 md:space-y-0 md:space-x-6 md:flex md:justify-center">
-          <Button 
-            size="lg" 
-            onClick={handleContactClick}
-            data-testid="button-contact-hero"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold shadow-lg"
-          >
-            Solicitar Información
-          </Button>
-          
-          <Button 
-            size="lg" 
-            variant="outline" 
-            onClick={handleInfoClick}
-            data-testid="button-info-hero"
-            className="bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30 px-8 py-4 text-lg font-semibold"
-          >
-            Ver Amenidades
-          </Button>
-        </div>
+                {/* Premium CTAs */}
+                <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                  <Button 
+                    size="lg" 
+                    onClick={handleContactClick}
+                    data-testid="button-contact-hero"
+                    className="text-lg font-semibold tracking-tight"
+                  >
+                    Solicitar Información
+                  </Button>
+                  
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    onClick={handleInfoClick}
+                    data-testid="button-info-hero"
+                    className="glass-card border-primary/30 text-white text-lg font-semibold tracking-tight"
+                  >
+                    Ver Amenidades
+                  </Button>
+                </div>
 
-        <div className="mt-16 text-sm md:text-base opacity-90">
-          <p className="mb-2">✨ PREVENTA DE CASAS Y TERRENOS ✨</p>
-          <p className="font-semibold">Desde 95-127m² | Acceso Controlado | 82 Terrenos y 5 Casas</p>
+                <div className="text-primary/80 text-sm tracking-wider uppercase font-medium">
+                  ✦ PREVENTA EXCLUSIVA • HUENTITÁN, GUADALAJARA ✦
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Floating Metrics */}
+            <div className="lg:col-span-5 xl:col-span-6 lg:pl-8">
+              <div 
+                className="space-y-6 scroll-reveal" 
+                ref={(el) => revealRefs.current[1] = el}
+              >
+                
+                {/* Premium Stats Chips */}
+                <div className="space-y-4">
+                  <div className="glass-card rounded-xl p-6 hover-tilt group" data-testid="metric-terrenos">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-terrenos-count">82</div>
+                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-terrenos-label">Terrenos Disponibles</div>
+                      </div>
+                      <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="glass-card rounded-xl p-6 hover-tilt group" data-testid="metric-casas">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-casas-count">5</div>
+                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-casas-label">Casas Modelo</div>
+                      </div>
+                      <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="glass-card rounded-xl p-6 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-4xl font-display-bold text-primary mb-1" data-testid="text-periferico-time">3 min</div>
+                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-periferico-label">Del Periférico</div>
+                      </div>
+                      <div className="w-12 h-12 rounded-full bg-primary/30 flex items-center justify-center group-hover:bg-primary/40 transition-colors">
+                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+      {/* Elegant Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="glass-card rounded-full p-3 animate-bounce">
+          <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+        
+        {/* Hairline Gold Progress Line */}
+        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-px h-8 bg-gradient-to-b from-primary to-transparent mt-4"></div>
       </div>
     </section>
   );
