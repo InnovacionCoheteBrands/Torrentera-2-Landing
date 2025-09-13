@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Star, Sparkles, Crown, Award, Lock, Tent, Leaf, Car, Shield, Flower2 } from "lucide-react";
-import poolImage from "@assets/Terraza 8 noche_1757796915951.png";
-import gymImage from "@assets/Admin-gym noche_1757796027575.png";
-import playgroundImage from "@assets/Terraza 8 noche (1)_1757795988063.png";
-import sportsImage from "@assets/Cancha noche_1757796950472.png";
+import poolImage from "@assets/pool-torrentera.png";
+import gymImage from "@assets/gym-torrentera.png";
+import playgroundImage from "@assets/playground-torrentera.png";
+import sportsImage from "@assets/sports-torrentera.png";
 
 interface Amenity {
   title: string;
