@@ -50,8 +50,8 @@ export default function Navbar() {
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-background/95 backdrop-blur-md shadow-sm border-b border-border' 
-        : 'bg-transparent'
+        ? 'bg-secondary/95 backdrop-blur-md shadow-sm border-b border-secondary' 
+        : 'bg-secondary/90 backdrop-blur-sm'
     }`}>
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
@@ -64,7 +64,7 @@ export default function Navbar() {
             <img 
               src={logoImage} 
               alt="Torrentera 2"
-              className={`h-8 w-auto ${!isScrolled ? 'brightness-0 invert' : ''}`}
+              className="h-8 w-auto brightness-0 invert"
             />
           </div>
 
@@ -74,11 +74,7 @@ export default function Navbar() {
               <Button
                 key={index}
                 variant="ghost"
-                className={`hover-elevate ${
-                  isScrolled 
-                    ? 'text-foreground hover:text-foreground' 
-                    : 'text-white hover:text-white'
-                }`}
+                className="hover-elevate text-white hover:text-white"
                 onClick={() => handleNavClick(item.href)}
                 data-testid={`nav-${item.label.toLowerCase()}`}
               >
@@ -91,11 +87,7 @@ export default function Navbar() {
           <div className="hidden md:block">
             <Button 
               onClick={handleContactClick}
-              className={`${
-                isScrolled 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'bg-white text-primary hover:bg-white/90'
-              }`}
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
               data-testid="button-contact-nav"
             >
               Contactar
@@ -106,9 +98,7 @@ export default function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className={`md:hidden ${
-              isScrolled ? 'text-foreground' : 'text-white'
-            }`}
+            className="md:hidden text-white"
             onClick={() => setIsOpen(!isOpen)}
             data-testid="button-mobile-menu"
           >
@@ -118,13 +108,13 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border">
+          <div className="md:hidden bg-secondary/95 backdrop-blur-md border-t border-secondary-foreground/20">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item, index) => (
                 <Button
                   key={index}
                   variant="ghost"
-                  className="w-full justify-start text-foreground"
+                  className="w-full justify-start text-white hover:text-white"
                   onClick={() => handleNavClick(item.href)}
                   data-testid={`mobile-nav-${item.label.toLowerCase()}`}
                 >
