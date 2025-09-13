@@ -1,8 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
-import poolImage from "@assets/generated_images/Luxury_swimming_pool_amenity_f21253f5.png";
-import gymImage from "@assets/generated_images/Community_gym_facility_462ec3fd.png";
-import playgroundImage from "@assets/generated_images/Children's_playground_amenity_78db8699.png";
-import sportsImage from "@assets/generated_images/Sports_court_amenity_a0bfa577.png";
+import poolImage from "@assets/Terraza 3 noche_1757796001616.png";
+import gymImage from "@assets/Admin-gym noche_1757796027575.png";
+import playgroundImage from "@assets/Terraza 3 noche_1757796041453.png";
+import sportsImage from "@assets/Admin-gym noche_1757796027575.png";
 
 interface Amenity {
   title: string;

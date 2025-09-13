@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import aerialImage from "@assets/generated_images/Aerial_view_Torrentera_2_82c8e92f.png";
+import aerialImage from "@assets/F-Parque 1.0 noche_1757796012276.png";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 export default function Hero() {

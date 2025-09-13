@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
-import houseImage from "@assets/generated_images/Modern_family_house_exterior_63319d58.png";
+import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
 
 interface Property {
   type: "casa" | "terreno";
