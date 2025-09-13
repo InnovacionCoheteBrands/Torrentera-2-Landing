@@ -1,5 +1,6 @@
 import { MapPin, Clock, TrendingUp, Shield } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import croquisImage from "@assets/Gemini_Generated_Image_aqaog7aqaog7aqao_1757796799438.png";
 
 interface LocationPoint {
   name: string;
@@ -8,9 +9,9 @@ interface LocationPoint {
 }
 
 const locationPoints: LocationPoint[] = [
-  { name: "Zoológico Guadalajara", distance: "1.7 km", time: "4 min" },
-  { name: "Arena Guadalajara", distance: "1.8 km", time: "5 min" },
-  { name: "Home Depot / Sam's", distance: "2.7 km", time: "5 min" },
+  { name: "Zoológico de GDL", distance: "1.7 km", time: "4 min" },
+  { name: "Acceso GDL", distance: "1.2 km", time: "3 min" },
+  { name: "Home Depot/Sam's Club", distance: "2.7 km", time: "5 min" },
   { name: "Estadio Jalisco", distance: "4.7 km", time: "8 min" },
   { name: "CUAAD UDG", distance: "4.7 km", time: "14 min" },
   { name: "Centro Guadalajara", distance: "8.6 km", time: "18 min" },
@@ -72,32 +73,76 @@ export default function LocationBenefits() {
           })}
         </div>
 
-        {/* Points of Interest */}
-        <div className="bg-card rounded-lg border border-card-border p-8">
-          <h3 className="text-2xl font-bold text-center mb-8 text-card-foreground">
-            Puntos de Interés Cercanos
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {locationPoints.map((point, index) => (
-              <div 
-                key={index} 
-                className="flex flex-col space-y-2 p-4 rounded-lg bg-background/50 hover-elevate cursor-pointer"
-                data-testid={`location-point-${index}`}
-              >
-                <div className="flex items-center space-x-2">
-                  <MapPin className="w-4 h-4 text-secondary flex-shrink-0" />
-                  <span className="font-medium text-foreground text-sm leading-tight">{point.name}</span>
-                </div>
-                <div className="flex items-center justify-between text-xs text-muted-foreground ml-6">
-                  <span>{point.distance}</span>
-                  <span className="flex items-center">
-                    <Clock className="w-3 h-3 mr-1" />
-                    {point.time}
-                  </span>
+        {/* Points of Interest with Map */}
+        <div className="bg-card rounded-lg border border-card-border overflow-hidden">
+          <div className="p-8 pb-6">
+            <h3 className="text-2xl font-bold text-center mb-2 text-card-foreground">
+              Puntos de Interés Cercanos
+            </h3>
+            <p className="text-center text-muted-foreground mb-8">
+              Descubre todo lo que tienes a tu alcance desde Torrentera 2
+            </p>
+          </div>
+
+          {/* Map and Points Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8 pt-0">
+            {/* Interactive Map */}
+            <div className="relative">
+              <div className="relative rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={croquisImage}
+                  alt="Croquis de ubicación Torrentera 2"
+                  className="w-full h-auto object-contain bg-secondary/5"
+                />
+                {/* Highlight Badge */}
+                <div className="absolute bottom-4 right-4 bg-primary/90 text-primary-foreground px-3 py-2 rounded-lg shadow-lg backdrop-blur-sm">
+                  <div className="flex items-center space-x-2 text-sm font-semibold">
+                    <MapPin className="w-4 h-4" />
+                    <span>A solo 3 min del Periférico</span>
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Points List */}
+            <div className="space-y-3">
+              <h4 className="text-lg font-semibold text-foreground mb-4">
+                Lugares de interés cercanos:
+              </h4>
+              <div className="grid grid-cols-1 gap-3">
+                {locationPoints.map((point, index) => (
+                  <div 
+                    key={index} 
+                    className="flex items-center justify-between p-4 rounded-lg bg-background/50 hover-elevate cursor-pointer border border-border/50"
+                    data-testid={`location-point-${index}`}
+                  >
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-secondary/15 rounded-full flex items-center justify-center flex-shrink-0">
+                        <MapPin className="w-4 h-4 text-secondary" />
+                      </div>
+                      <span className="font-medium text-foreground">{point.name}</span>
+                    </div>
+                    <div className="flex items-center space-x-3 text-sm text-muted-foreground">
+                      <span className="font-medium">{point.distance}</span>
+                      <div className="flex items-center space-x-1">
+                        <Clock className="w-3 h-3" />
+                        <span>{point.time}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          
+          {/* Bottom highlight */}
+          <div className="bg-gradient-to-r from-secondary/10 to-primary/10 p-6 text-center border-t border-border/20">
+            <div className="max-w-2xl mx-auto">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Ubicación estratégica:</strong> Torrentera 2 te conecta con los principales puntos de la ciudad, 
+                ofreciendo la tranquilidad de un desarrollo privado con la comodidad de tener todo cerca.
+              </p>
+            </div>
           </div>
         </div>
       </div>
