@@ -100,7 +100,7 @@ export default function Properties() {
           </h2>
           
           <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl tracking-tight">
-            T2 tendrá un total de 87 terrenos y una casa club con amenidades exclusivas para los residentes. 
+            T2 tendrá un total de 82 terrenos y una casa club con amenidades exclusivas para los residentes. 
             La proporción adecuada en dimensiones, espacios y distribución colocan a nuestras casas en una categoría muy especial.
           </p>
         </div>
@@ -279,7 +279,7 @@ export default function Properties() {
           ref={(el) => revealRefs.current[10] = el}
         >
           {[
-            { value: "87", label: "Total de Lotes", icon: Square },
+            { value: "82", label: "Total de Lotes", icon: Square },
             { value: "5", label: "Casas Disponibles", icon: Home },
             { value: "130m²", label: "Construcción", icon: Users },
             { value: "100%", label: "Acceso Controlado", icon: Star }
