@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Home, MapPin, Square, Users } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Home, MapPin, Square, Users, Star, Check } from "lucide-react";
 import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
 import lotImage from "@assets/F-Aerea conjunto_1757797479717.png";
 
@@ -13,6 +14,7 @@ interface Property {
   features: string[];
   price: string;
   available: number;
+  highlight?: boolean;
 }
 
 const properties: Property[] = [
@@ -23,7 +25,8 @@ const properties: Property[] = [
     construction: "130m² construcción", 
     features: ["2-3 Recámaras", "2.5 Baños", "Sala-Comedor", "Cocina Integral", "Patio Trasero", "Estacionamiento"],
     price: "Desde $2,950,000",
-    available: 5
+    available: 5,
+    highlight: true
   },
   {
     type: "terreno",
@@ -36,122 +39,278 @@ const properties: Property[] = [
 ];
 
 export default function Properties() {
+  const [activeFilter, setActiveFilter] = useState<"casas" | "terrenos" | "todos">("todos");
+  const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
+
   const handleMoreInfo = (propertyType: string) => {
-    console.log(`More info requested for ${propertyType}`);
-    // Scroll to contact form
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const filteredProperties = properties.filter(property => {
+    if (activeFilter === "todos") return true;
+    if (activeFilter === "casas") return property.type === "casa";
+    if (activeFilter === "terrenos") return property.type === "terreno";
+    return true;
+  });
+
+  useEffect(() => {
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealRefs.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-24 bg-gradient-to-b from-secondary/10 to-muted/40" id="propiedades">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">
-            Haciendo Realidad tus Sueños
+    <section className="py-24 bg-gradient-to-b from-background via-muted/20 to-background diagonal-divider-reverse relative overflow-hidden" id="propiedades">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{
+          backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)',
+          backgroundSize: '32px 32px'
+        }}></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        
+        {/* Editorial Header */}
+        <div 
+          className="max-w-4xl mb-20 scroll-reveal"
+          ref={(el) => revealRefs.current[0] = el}
+        >
+          <h2 className="font-display-bold text-5xl md:text-7xl text-secondary mb-6 signature-underline tracking-tighter leading-tight">
+            Haciendo Realidad
+            <span className="block text-primary font-display italic">tus Sueños</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          
+          <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl tracking-tight">
             T2 tendrá un total de 87 terrenos y una casa club con amenidades exclusivas para los residentes. 
             La proporción adecuada en dimensiones, espacios y distribución colocan a nuestras casas en una categoría muy especial.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {properties.map((property, index) => (
-            <Card key={index} className="overflow-hidden hover-elevate">
-              {/* Property Image */}
-              <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={property.type === "casa" ? houseImage : lotImage} 
-                  alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-4 right-4">
-                  <Badge className="bg-primary text-primary-foreground">
-                    {property.available} Disponibles
-                  </Badge>
-                </div>
-              </div>
+        {/* Premium Toggle Filter */}
+        <div 
+          className="flex justify-center mb-16 scroll-reveal"
+          ref={(el) => revealRefs.current[1] = el}
+        >
+          <div className="glass-card rounded-full p-2 inline-flex">
+            <button
+              onClick={() => setActiveFilter("todos")}
+              data-testid="filter-todos"
+              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+                activeFilter === "todos" 
+                  ? "bg-primary text-primary-foreground shadow-lg" 
+                  : "text-muted-foreground hover:text-foreground hover-elevate"
+              }`}
+            >
+              Ver Todos
+            </button>
+            <button
+              onClick={() => setActiveFilter("casas")}
+              data-testid="filter-casas"
+              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+                activeFilter === "casas" 
+                  ? "bg-primary text-primary-foreground shadow-lg" 
+                  : "text-muted-foreground hover:text-foreground hover-elevate"
+              }`}
+            >
+              Casas
+            </button>
+            <button
+              onClick={() => setActiveFilter("terrenos")}
+              data-testid="filter-terrenos"
+              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+                activeFilter === "terrenos" 
+                  ? "bg-primary text-primary-foreground shadow-lg" 
+                  : "text-muted-foreground hover:text-foreground hover-elevate"
+              }`}
+            >
+              Terrenos
+            </button>
+          </div>
+        </div>
+
+        {/* Editorial Property Cards */}
+        <div className="space-y-12 mb-20">
+          {filteredProperties.map((property, index) => (
+            <div 
+              key={property.type}
+              className={`grid lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-reveal ${
+                index % 2 === 1 ? 'lg:flex-row-reverse' : ''
+              }`}
+              ref={(el) => revealRefs.current[index + 2] = el}
+            >
               
-              <CardHeader className="pb-4">
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-xl font-bold text-card-foreground">
-                    {property.title}
-                  </CardTitle>
-                </div>
-                
-                <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                  <div className="flex items-center">
-                    <Square className="w-4 h-4 mr-1" />
-                    {property.size}
-                  </div>
-                  {property.construction && (
-                    <div className="flex items-center">
-                      <Home className="w-4 h-4 mr-1" />
-                      {property.construction}
+              {/* Content Column */}
+              <div className={`lg:col-span-7 ${index % 2 === 1 ? 'lg:col-start-6' : ''}`}>
+                <div className="glass-card rounded-2xl p-8 lg:p-12 hover-tilt group relative overflow-hidden">
+                  
+                  {/* Highlight Badge */}
+                  {property.highlight && (
+                    <div className="absolute top-6 right-6">
+                      <div className="glass-card rounded-full px-4 py-2 hairline-gold">
+                        <div className="flex items-center space-x-2">
+                          <Star className="w-4 h-4 text-primary fill-current" />
+                          <span className="text-xs font-semibold text-primary tracking-wide">DESTACADO</span>
+                        </div>
+                      </div>
                     </div>
                   )}
-                </div>
-              </CardHeader>
 
-              <CardContent className="pt-0">
-                <div className="grid grid-cols-2 gap-3 mb-6">
-                  {property.features.map((feature, featureIndex) => (
-                    <div 
-                      key={featureIndex} 
-                      className="flex items-center text-sm text-muted-foreground"
-                    >
-                      <div className="w-2 h-2 bg-secondary rounded-full mr-2 flex-shrink-0"></div>
-                      {feature}
+                  {/* Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                        {property.type === "casa" ? (
+                          <Home className="w-6 h-6 text-primary" />
+                        ) : (
+                          <Square className="w-6 h-6 text-primary" />
+                        )}
+                      </div>
+                      <Badge 
+                        className="bg-primary/20 text-primary border-primary/30"
+                        data-testid={`badge-available-${property.type}`}
+                      >
+                        {property.available} Disponibles
+                      </Badge>
                     </div>
-                  ))}
-                </div>
 
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-2xl font-bold text-primary">{property.price}</p>
-                    <p className="text-sm text-muted-foreground">MXN</p>
+                    <h3 className="font-display-bold text-3xl lg:text-4xl text-foreground mb-4 tracking-tight">
+                      {property.title}
+                    </h3>
+
+                    <div className="flex items-center space-x-6 text-sm text-muted-foreground mb-6">
+                      <div className="flex items-center">
+                        <Square className="w-4 h-4 mr-2 text-primary" />
+                        <span className="font-medium">{property.size}</span>
+                      </div>
+                      {property.construction && (
+                        <div className="flex items-center">
+                          <Home className="w-4 h-4 mr-2 text-primary" />
+                          <span className="font-medium">{property.construction}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <Button 
-                    onClick={() => handleMoreInfo(property.type)}
-                    data-testid={`button-info-${property.type}`}
-                    className="px-6"
-                  >
-                    Más Información
-                  </Button>
+
+                  {/* Features Grid */}
+                  <div className="grid grid-cols-2 gap-4 mb-8">
+                    {property.features.map((feature, featureIndex) => (
+                      <div 
+                        key={featureIndex} 
+                        className="flex items-center text-sm text-foreground group-hover:text-primary transition-colors duration-300"
+                        data-testid={`feature-${property.type}-${featureIndex}`}
+                      >
+                        <Check className="w-4 h-4 mr-3 text-primary flex-shrink-0" />
+                        <span className="font-medium">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Price & CTA */}
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-display-bold text-4xl text-primary mb-1" data-testid={`price-${property.type}`}>
+                        {property.price}
+                      </div>
+                      <div className="text-sm text-muted-foreground tracking-wide">MXN</div>
+                    </div>
+                    
+                    <Button 
+                      size="lg"
+                      onClick={() => handleMoreInfo(property.type)}
+                      data-testid={`button-info-${property.type}`}
+                      className="text-lg font-semibold tracking-tight"
+                    >
+                      Más Información
+                    </Button>
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+
+              {/* Image Column */}
+              <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
+                <div className="relative rounded-2xl overflow-hidden hover-tilt group">
+                  <img 
+                    src={property.type === "casa" ? houseImage : lotImage} 
+                    alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
+                    className="w-full h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-500"
+                    data-testid={`image-${property.type}`}
+                  />
+                  
+                  {/* Image Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Floating Type Badge */}
+                  <div className="absolute bottom-6 left-6">
+                    <div className="glass-card rounded-lg px-4 py-2">
+                      <span className="text-white font-semibold text-sm tracking-wide uppercase">
+                        {property.type === "casa" ? "Casa Modelo" : "Terreno Residencial"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           ))}
         </div>
 
-        {/* Key Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">87</div>
-            <div className="text-sm text-muted-foreground">Total de Lotes</div>
-          </div>
-          <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">5</div>
-            <div className="text-sm text-muted-foreground">Casas Disponibles</div>
-          </div>
-          <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">130m²</div>
-            <div className="text-sm text-muted-foreground">Construcción</div>
-          </div>
-          <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">100%</div>
-            <div className="text-sm text-muted-foreground">Acceso Controlado</div>
-          </div>
+        {/* Premium Statistics */}
+        <div 
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 scroll-reveal"
+          ref={(el) => revealRefs.current[10] = el}
+        >
+          {[
+            { value: "87", label: "Total de Lotes", icon: Square },
+            { value: "5", label: "Casas Disponibles", icon: Home },
+            { value: "130m²", label: "Construcción", icon: Users },
+            { value: "100%", label: "Acceso Controlado", icon: Star }
+          ].map((stat, index) => (
+            <div key={index} className="glass-card rounded-xl p-6 text-center hover-tilt group" data-testid={`stat-${index}`}>
+              <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <stat.icon className="w-6 h-6 text-primary" />
+              </div>
+              <div className="font-display-bold text-3xl text-primary mb-2" data-testid={`stat-value-${index}`}>
+                {stat.value}
+              </div>
+              <div className="text-sm text-muted-foreground font-medium" data-testid={`stat-label-${index}`}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="text-center">
-          <p className="text-xs text-muted-foreground italic">
-            *Las imágenes son sólo ilustrativas, Ingeniería Absoluta se reserva el derecho de cambios sin previo aviso.<br/>
-            *Aplican restricciones, Sujeto a disponibilidad por ubicación. Información sujeta a cambios sin previo aviso.
-          </p>
+        {/* Legal Disclaimer */}
+        <div className="text-center scroll-reveal" ref={(el) => revealRefs.current[11] = el}>
+          <div className="max-w-4xl mx-auto glass-card rounded-xl p-6">
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              *Las imágenes son sólo ilustrativas, Ingeniería Absoluta se reserva el derecho de cambios sin previo aviso.<br/>
+              *Aplican restricciones, Sujeto a disponibilidad por ubicación. Información sujeta a cambios sin previo aviso.
+            </p>
+          </div>
         </div>
       </div>
+
+      {/* Hairline Gold Accent */}
+      <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent"></div>
     </section>
   );
 }
