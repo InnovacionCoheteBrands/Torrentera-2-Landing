@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
 import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
-import lotImage from "@assets/delimitacion-de-dos-terrenos_1757797371933.jpg";
+import lotImage from "@assets/F-Aerea conjunto_1757797479717.png";
 
 interface Property {
   type: "casa" | "terreno";
