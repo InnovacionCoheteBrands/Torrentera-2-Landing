@@ -32,14 +32,6 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-        {/* Logo */}
-        <div className="mb-8">
-          <img 
-            src={logoImage} 
-            alt="Torrentera 2 - Construyendo tus Sueños"
-            className="h-24 md:h-32 w-auto mx-auto brightness-0 invert"
-          />
-        </div>
         
         <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
           CONSTRUYENDO TUS<br />
