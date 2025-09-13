@@ -440,4 +440,59 @@
   .tracking-tighter {
     letter-spacing: -0.025em;
   }
+
+  /* Timeline Golden Effects */
+  .timeline-glow {
+    position: relative;
+    background: linear-gradient(to bottom, 
+      hsl(var(--primary)), 
+      hsl(var(--secondary)), 
+      hsl(var(--primary))
+    );
+    box-shadow: 
+      0 0 10px hsla(var(--primary) / 0.4),
+      0 0 20px hsla(var(--secondary) / 0.2),
+      inset 0 0 5px hsla(var(--primary) / 0.6);
+  }
+
+  .timeline-node-glow {
+    box-shadow: 
+      0 0 20px hsla(var(--primary) / 0.5),
+      0 0 40px hsla(var(--secondary) / 0.3),
+      0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Timeline Reveals with Staggered Timing */
+  .timeline-node-stagger-0.scroll-reveal,
+  .timeline-node-stagger-1.scroll-reveal,
+  .timeline-node-stagger-2.scroll-reveal,
+  .timeline-node-stagger-3.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .timeline-node-stagger-0.scroll-reveal {
+    transition-delay: 0.1s;
+  }
+
+  .timeline-node-stagger-1.scroll-reveal {
+    transition-delay: 0.3s;
+  }
+
+  .timeline-node-stagger-2.scroll-reveal {
+    transition-delay: 0.5s;
+  }
+
+  .timeline-node-stagger-3.scroll-reveal {
+    transition-delay: 0.7s;
+  }
+
+  .timeline-node-stagger-0.scroll-reveal.revealed,
+  .timeline-node-stagger-1.scroll-reveal.revealed,
+  .timeline-node-stagger-2.scroll-reveal.revealed,
+  .timeline-node-stagger-3.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
