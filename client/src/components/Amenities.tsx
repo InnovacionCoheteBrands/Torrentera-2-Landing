@@ -1,0 +1,114 @@
+import { Card, CardContent } from "@/components/ui/card";
+import poolImage from "@assets/generated_images/Luxury_swimming_pool_amenity_f21253f5.png";
+import gymImage from "@assets/generated_images/Community_gym_facility_462ec3fd.png";
+import playgroundImage from "@assets/generated_images/Children's_playground_amenity_78db8699.png";
+import sportsImage from "@assets/generated_images/Sports_court_amenity_a0bfa577.png";
+
+interface Amenity {
+  title: string;
+  description: string;
+  image: string;
+  features: string[];
+}
+
+const amenities: Amenity[] = [
+  {
+    title: "Alberca",
+    description: "Disfruta de una alberca de estilo resort para relajarte y refrescarte.",
+    image: poolImage,
+    features: ["Diseño contemporáneo", "Área de descanso", "Paisajismo profesional"]
+  },
+  {
+    title: "Gimnasio",
+    description: "Mantente en forma en nuestro gimnasio completamente equipado.",
+    image: gymImage,
+    features: ["Equipamiento moderno", "Amplio espacio", "Iluminación natural"]
+  },
+  {
+    title: "Juegos Infantiles", 
+    description: "Un espacio seguro y divertido diseñado especialmente para los más pequeños.",
+    image: playgroundImage,
+    features: ["Equipamiento seguro", "Área techada", "Superficie anti-derrapante"]
+  },
+  {
+    title: "Cancha Deportiva",
+    description: "Cancha multiusos para basketball y fútbol con superficie profesional.",
+    image: sportsImage,
+    features: ["Superficie sintética", "Iluminación LED", "Gradas para espectadores"]
+  }
+];
+
+const additionalFeatures = [
+  "Acceso Controlado 24/7",
+  "Terraza de Eventos", 
+  "Áreas Verdes Extensas",
+  "Estacionamiento de Visitas",
+  "Seguridad Privada",
+  "Jardines Paisajísticos"
+];
+
+export default function Amenities() {
+  return (
+    <section className="py-24 bg-background" id="amenidades">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Amenidades Premium
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse
+          </p>
+        </div>
+
+        {/* Main Amenities Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          {amenities.map((amenity, index) => (
+            <Card key={index} className="overflow-hidden hover-elevate cursor-pointer group">
+              <div className="relative h-64 overflow-hidden">
+                <img 
+                  src={amenity.image} 
+                  alt={amenity.title}
+                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              </div>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-card-foreground mb-3">{amenity.title}</h3>
+                <p className="text-muted-foreground mb-4 leading-relaxed">{amenity.description}</p>
+                <div className="space-y-2">
+                  {amenity.features.map((feature, featureIndex) => (
+                    <div key={featureIndex} className="flex items-center text-sm text-muted-foreground">
+                      <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
+                      {feature}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Additional Features */}
+        <div className="bg-muted/50 rounded-lg p-8">
+          <h3 className="text-2xl font-bold text-center mb-8 text-foreground">
+            Características Adicionales
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {additionalFeatures.map((feature, index) => (
+              <div 
+                key={index}
+                className="text-center p-4 rounded-lg bg-background hover-elevate cursor-pointer"
+                data-testid={`feature-${index}`}
+              >
+                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
+                  <div className="w-3 h-3 bg-primary rounded-full"></div>
+                </div>
+                <p className="text-sm font-medium text-foreground">{feature}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
