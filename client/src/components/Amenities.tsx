@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import poolImage from "@assets/Terraza 3 noche_1757796001616.png";
+import poolImage from "@assets/Terraza 8 noche_1757796915951.png";
 import gymImage from "@assets/Admin-gym noche_1757796027575.png";
 import playgroundImage from "@assets/Terraza 3 noche_1757796041453.png";
 import sportsImage from "@assets/Admin-gym noche_1757796027575.png";
