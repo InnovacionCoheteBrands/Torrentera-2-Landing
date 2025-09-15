@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin, Clock, ArrowRight, ArrowLeft, Check, MessageCircle, Home, Users } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 interface FormData {
   nombre: string;
@@ -27,22 +28,7 @@ export default function ContactForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
-  const [showDock, setShowDock] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  
-  // Dock flotante al hacer scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        setShowDock(!isVisible && window.scrollY > 500);
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -390,33 +376,42 @@ export default function ContactForm() {
         </div>
       </div>
       
-      {/* Dock Flotante */}
+      {/* WhatsApp Flotante */}
       <div 
-        className={`fixed bottom-6 right-6 z-50 transition-all duration-500 transform ${
-          showDock ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-16 opacity-0 scale-95'
-        }`}
-        data-testid="floating-contact-dock"
+        className="fixed bottom-6 right-6 z-50"
+        data-testid="floating-whatsapp"
       >
-        <div className="glass-card rounded-full p-4 shadow-2xl timeline-node-glow hover-elevate cursor-pointer group"
-             onClick={() => sectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
-             data-testid="dock-cta"
+        <a
+          href="https://wa.me/523312345678?text=Hola,%20me%20interesa%20obtener%20más%20información%20sobre%20Torrentera%202"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative block"
+          data-testid="whatsapp-cta"
         >
-          <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-              <MessageCircle className="w-6 h-6 text-white" />
-            </div>
-            
-            <div className="hidden md:block pr-2">
-              <p className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
-                ¿Necesitas ayuda?
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Solicita información
-              </p>
-            </div>
-            
-            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-all duration-300 group-hover:translate-x-1" />
+          {/* Pulse animation ring */}
+          <div className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25"></div>
+          
+          {/* Main button */}
+          <div className="relative flex items-center justify-center w-16 h-16 bg-[#25D366] rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 cursor-pointer">
+            <FaWhatsapp className="w-8 h-8 text-white" />
           </div>
+          
+          {/* Tooltip on hover - desktop only */}
+          <div className="absolute bottom-full right-0 mb-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            <div className="bg-gray-900 text-white text-sm px-3 py-2 rounded-lg whitespace-nowrap shadow-lg">
+              <p className="font-semibold">¡Contáctanos por WhatsApp!</p>
+              <p className="text-xs text-gray-300">Respuesta inmediata</p>
+              {/* Arrow */}
+              <div className="absolute top-full right-6 w-0 h-0 border-l-[6px] border-l-transparent border-t-[6px] border-t-gray-900 border-r-[6px] border-r-transparent"></div>
+            </div>
+          </div>
+        </a>
+      </div>
+      
+      {/* Mobile WhatsApp Text Label */}
+      <div className="fixed bottom-6 right-24 z-50 md:hidden">
+        <div className="bg-white dark:bg-gray-800 text-sm px-3 py-1.5 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 whitespace-nowrap">
+          <span className="font-medium text-gray-800 dark:text-gray-200">¿Necesitas ayuda?</span>
         </div>
       </div>
     </section>
