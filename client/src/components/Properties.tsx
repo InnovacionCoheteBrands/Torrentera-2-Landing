@@ -1,8 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useState, useRef, useEffect } from "react";
-import { Home, MapPin, Square, Users, Star, Check } from "lucide-react";
+import { Home, Square, Check, Star } from "lucide-react";
 import houseImage from "@assets/house-torrentera.png";
 import lotImage from "@assets/aerial-torrentera.png";
 
@@ -147,56 +147,73 @@ export default function Properties() {
           </div>
         </div>
 
-        {/* Editorial Property Cards */}
-        <div className="space-y-12 mb-20">
+        {/* Vertical Property Cards */}
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
           {filteredProperties.map((property, index) => (
             <div 
               key={property.type}
-              className={`grid lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-reveal ${
-                index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-              }`}
+              className="scroll-reveal"
               ref={(el) => revealRefs.current[index + 2] = el}
             >
-              
-              {/* Content Column */}
-              <div className={`lg:col-span-7 ${index % 2 === 1 ? 'lg:col-start-6' : ''}`}>
-                <div className="glass-card rounded-2xl p-8 lg:p-12 hover-tilt group relative overflow-hidden">
-                  
-                  {/* Highlight Badge */}
-                  {property.highlight && (
-                    <div className="absolute top-6 right-6">
-                      <div className="glass-card rounded-full px-4 py-2 hairline-gold">
-                        <div className="flex items-center space-x-2">
-                          <Star className="w-4 h-4 text-primary fill-current" />
-                          <span className="text-xs font-semibold text-primary tracking-wide">DESTACADO</span>
-                        </div>
+              <Card className="overflow-hidden hover-tilt group relative">
+                
+                {/* Highlight Badge */}
+                {property.highlight && (
+                  <div className="absolute top-4 right-4 z-10">
+                    <div className="glass-card rounded-full px-3 py-1 hairline-gold">
+                      <div className="flex items-center space-x-1">
+                        <Star className="w-3 h-3 text-primary fill-current" />
+                        <span className="text-xs font-semibold text-primary tracking-wide">DESTACADO</span>
                       </div>
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {/* Header */}
-                  <div className="mb-8">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                {/* Image at Top */}
+                <div className="relative">
+                  <img 
+                    src={property.type === "casa" ? houseImage : lotImage} 
+                    alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
+                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                    data-testid={`image-${property.type}`}
+                  />
+                  
+                  {/* Image Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Available Badge on Image */}
+                  <div className="absolute bottom-4 left-4">
+                    <Badge 
+                      className="bg-primary/90 text-primary-foreground border-0"
+                      data-testid={`badge-available-${property.type}`}
+                    >
+                      {property.available} Disponibles
+                    </Badge>
+                  </div>
+                </div>
+
+                <CardContent className="p-8">
+                  
+                  {/* Title Section - Left Aligned */}
+                  <div className="mb-6">
+                    <div className="flex items-center space-x-3 mb-3">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                         {property.type === "casa" ? (
-                          <Home className="w-6 h-6 text-primary" />
+                          <Home className="w-5 h-5 text-primary" />
                         ) : (
-                          <Square className="w-6 h-6 text-primary" />
+                          <Square className="w-5 h-5 text-primary" />
                         )}
                       </div>
-                      <Badge 
-                        className="bg-primary/20 text-primary border-primary/30"
-                        data-testid={`badge-available-${property.type}`}
-                      >
-                        {property.available} Disponibles
-                      </Badge>
+                      <span className="text-xs font-medium text-muted-foreground tracking-wide uppercase">
+                        {property.type === "casa" ? "Casa Modelo" : "Terreno Residencial"}
+                      </span>
                     </div>
 
-                    <h3 className="font-display-bold text-3xl lg:text-4xl text-foreground mb-4 tracking-tight">
+                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-3 tracking-tight">
                       {property.title}
                     </h3>
 
-                    <div className="flex items-center space-x-6 text-sm text-muted-foreground mb-6">
+                    <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                       <div className="flex items-center">
                         <Square className="w-4 h-4 mr-2 text-primary" />
                         <span className="font-medium">{property.size}</span>
@@ -210,65 +227,41 @@ export default function Properties() {
                     </div>
                   </div>
 
-                  {/* Features Grid */}
-                  <div className="grid grid-cols-2 gap-4 mb-8">
+                  {/* Features in Two Columns */}
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 mb-8">
                     {property.features.map((feature, featureIndex) => (
                       <div 
                         key={featureIndex} 
-                        className="flex items-center text-sm text-foreground group-hover:text-primary transition-colors duration-300"
+                        className="flex items-start text-sm text-foreground"
                         data-testid={`feature-${property.type}-${featureIndex}`}
                       >
-                        <Check className="w-4 h-4 mr-3 text-primary flex-shrink-0" />
-                        <span className="font-medium">{feature}</span>
+                        <Check className="w-4 h-4 mr-2 text-primary flex-shrink-0 mt-0.5" />
+                        <span className="font-medium leading-tight">{feature}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Price & CTA */}
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-display-bold text-4xl text-primary mb-1" data-testid={`price-${property.type}`}>
+                  {/* Bottom Section - Price Left, Button Right */}
+                  <div className="flex items-end justify-between pt-4 border-t border-border">
+                    <div className="text-left">
+                      <div className="font-display-bold text-3xl text-primary mb-1" data-testid={`price-${property.type}`}>
                         {property.price}
                       </div>
-                      <div className="text-sm text-muted-foreground tracking-wide">MXN</div>
+                      <div className="text-sm text-muted-foreground">MXN</div>
                     </div>
                     
                     <Button 
                       size="lg"
                       onClick={() => handleMoreInfo(property.type)}
                       data-testid={`button-info-${property.type}`}
-                      className="text-lg font-semibold tracking-tight"
+                      className="font-semibold"
                     >
                       Más Información
                     </Button>
                   </div>
-                </div>
-              </div>
 
-              {/* Image Column */}
-              <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
-                <div className="relative rounded-2xl overflow-hidden hover-tilt group">
-                  <img 
-                    src={property.type === "casa" ? houseImage : lotImage} 
-                    alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
-                    className="w-full h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-500"
-                    data-testid={`image-${property.type}`}
-                  />
-                  
-                  {/* Image Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  
-                  {/* Floating Type Badge */}
-                  <div className="absolute bottom-6 left-6">
-                    <div className="glass-card rounded-lg px-4 py-2">
-                      <span className="text-white font-semibold text-sm tracking-wide uppercase">
-                        {property.type === "casa" ? "Casa Modelo" : "Terreno Residencial"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+                </CardContent>
+              </Card>
             </div>
           ))}
         </div>
@@ -281,7 +274,7 @@ export default function Properties() {
           {[
             { value: "82", label: "Total de Lotes", icon: Square },
             { value: "5", label: "Casas Disponibles", icon: Home },
-            { value: "130m²", label: "Construcción", icon: Users },
+            { value: "130m²", label: "Construcción", icon: Home },
             { value: "100%", label: "Acceso Controlado", icon: Star }
           ].map((stat, index) => (
             <div key={index} className="glass-card rounded-xl p-6 text-center hover-tilt group" data-testid={`stat-${index}`}>
