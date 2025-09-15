@@ -70,9 +70,9 @@ export default function Hero() {
             className="w-full h-full object-cover ken-burns scale-110"
           />
         </div>
-        {/* Sophisticated Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/50 to-black/60"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        {/* Enhanced Gradient Overlay for Better Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/65 to-black/70"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30"></div>
       </div>
 
       {/* Editorial Layout Container */}
@@ -87,7 +87,7 @@ export default function Hero() {
                 ref={(el) => revealRefs.current[0] = el}
               >
                 
-                <h1 className="font-display-bold text-5xl md:text-7xl lg:text-8xl leading-tight text-white mb-6 signature-underline tracking-tighter">
+                <h1 className="font-display-bold text-4xl md:text-5xl lg:text-6xl leading-tight text-white mb-6 signature-underline tracking-tighter">
                   CONSTRUYENDO TUS
                   <span className="block text-primary font-display italic">Sueños</span>
                 </h1>
@@ -96,23 +96,23 @@ export default function Hero() {
                   Regresa al lugar donde creciste y empieza a construir nuevas historias junto a las personas que más amas
                 </p>
 
-                {/* Premium CTAs */}
+                {/* Premium CTAs with Clear Hierarchy */}
                 <div className="flex flex-col sm:flex-row gap-4 mb-8">
                   <Button 
                     size="lg" 
                     onClick={handleContactClick}
                     data-testid="button-contact-hero"
-                    className="text-lg font-semibold tracking-tight"
+                    className="bg-primary hover:bg-primary/90 text-white text-lg font-semibold tracking-tight border border-primary-border"
                   >
                     Solicitar Información
                   </Button>
                   
                   <Button 
                     size="lg" 
-                    variant="outline" 
+                    variant="ghost" 
                     onClick={handleInfoClick}
                     data-testid="button-info-hero"
-                    className="glass-card border-primary/30 text-white text-lg font-semibold tracking-tight"
+                    className="border-2 border-primary text-primary hover:bg-primary/10 text-lg font-semibold tracking-tight backdrop-blur-sm"
                   >
                     Ver Amenidades
                   </Button>
@@ -125,15 +125,15 @@ export default function Hero() {
             </div>
 
             {/* Right Column - Floating Metrics */}
-            <div className="lg:col-span-5 xl:col-span-6 lg:pl-8">
+            <div className="lg:col-span-5 xl:col-span-6 lg:pl-12">
               <div 
-                className="space-y-6 scroll-reveal" 
+                className="space-y-8 scroll-reveal max-w-sm ml-auto mr-8" 
                 ref={(el) => revealRefs.current[1] = el}
               >
                 
-                {/* Premium Stats Chips */}
-                <div className="space-y-4">
-                  <div className="glass-card rounded-xl p-6 hover-tilt group" data-testid="metric-terrenos">
+                {/* Premium Stats Chips with Enhanced Spacing */}
+                <div className="space-y-6">
+                  <div className="glass-card rounded-xl p-8 hover-tilt group" data-testid="metric-terrenos">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-terrenos-count">82</div>
@@ -147,7 +147,7 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  <div className="glass-card rounded-xl p-6 hover-tilt group" data-testid="metric-casas">
+                  <div className="glass-card rounded-xl p-8 hover-tilt group" data-testid="metric-casas">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-casas-count">5</div>
@@ -161,7 +161,7 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  <div className="glass-card rounded-xl p-6 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
+                  <div className="glass-card rounded-xl p-8 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-primary mb-1" data-testid="text-periferico-time">3 min</div>

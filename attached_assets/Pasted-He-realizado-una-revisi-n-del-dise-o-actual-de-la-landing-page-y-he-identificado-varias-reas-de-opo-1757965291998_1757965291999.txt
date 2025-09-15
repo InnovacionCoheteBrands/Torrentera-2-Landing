@@ -1,0 +1,64 @@
+He realizado una revisión del diseño actual de la landing page y he identificado varias áreas de oportunidad para mejorar su estructura, legibilidad y profesionalismo. A continuación, detallo los cambios necesarios utilizando terminología de diseño web.
+
+Análisis General:
+El diseño carece de una retícula (grid) consistente, lo que provoca problemas de alineación y espaciado. Es fundamental definir y respetar una retícula base para todas las secciones. Además, la jerarquía tipográfica no está bien definida, haciendo que distintos elementos compitan por la atención del usuario.
+
+Instrucciones de Ajuste por Sección:
+1. Hero Section (Sección Principal - 0:00)
+Problema: Conflicto de jerarquía y bajo contraste. El título principal (<h1>) compite con el logo y el texto es difícil de leer sobre la imagen.
+
+Instrucción:
+
+Aplica un overlay oscuro o un degradado sutil sobre la imagen de fondo para mejorar el contraste del texto blanco.
+
+Reduce el tamaño del <h1> "CONSTRUYENDO TUS Sueños" en un 15-20% y ajústalo para que no invada el espacio del logo "TORRENTERA 2". Deben complementarse, no competir.
+
+Reestructura los 3 módulos informativos ("82 Terrenos", "5 Casas", "3 min"). Auméntales el padding interno y sepáralos del borde derecho de la pantalla con un margin adecuado. Deben respirar.
+
+Define un CTA primario y uno secundario. El botón "Solicitar Información" debe tener mayor peso visual (fondo sólido dorado) y "Ver Amenidades" puede ser un botón fantasma (solo borde dorado).
+
+2. Sección "El Corazón de Huentitán" (0:02)
+Problema: El layout en zigzag es anti-UX. Rompe el flujo de lectura natural del usuario (patrón F o Z) y genera un exceso de espacio negativo desaprovechado.
+
+Instrucción:
+
+Elimina la disposición en zigzag. Alinea todos los puntos informativos ("Ubicación Privilegiada", "Inversión Inteligente", etc.) a la izquierda en una sola columna vertical. Esto creará un flujo de lectura claro y ordenado.
+
+Agrupa los elementos. Reduce la distancia vertical (margin-bottom) entre cada punto para que se perciban como parte de una misma lista coherente. Usa los íconos como viñetas visuales a la izquierda del título de cada punto.
+
+3. Sección de Amenidades (0:15)
+Problema: La composición de las tarjetas de imágenes es asimétrica y visualmente desbalanceada.
+
+Instrucción:
+
+Implementa una retícula predecible. Organiza las tarjetas de amenidades en una grid uniforme de 2 o 3 columnas. Todas las tarjetas deben tener un aspect-ratio consistente para mantener la armonía visual.
+
+Estandariza el UI de las tarjetas. El texto sobre cada imagen debe seguir el mismo formato de alineación, tamaño y padding. La etiqueta "PRINCIPAL" debe ser rediseñada para ser más sutil o eliminada para mantener la consistencia.
+
+Mejora la sección "Características Adicionales" (0:19). Aumenta el gap (espacio) entre los íconos para que no se sientan apretados y considera darles un contenedor de fondo sutil (un círculo en color púrpura muy claro) para darles más peso.
+
+4. Sección de Propiedades (Casas y Terrenos - 0:24)
+Problema: El diseño de las tarjetas de propiedad es desordenado, con mala alineación y jerarquía de texto.
+
+Instrucción:
+
+Rediseña las cards de propiedad. Establece una estructura clara:
+
+Imagen en la parte superior.
+
+Título ("Casas Torrentera 2") debajo, alineado a la izquierda.
+
+Lista de características organizada en dos columnas para optimizar el espacio.
+
+Precio destacado en la esquina inferior izquierda y el botón de CTA ("Más Información") en la esquina inferior derecha para crear un balance.
+
+Cuida la consistencia. La tarjeta de "Terrenos Residenciales" debe seguir exactamente la misma estructura visual que la de "Casas" para que el usuario procese la información de la misma manera.
+
+5. Sección de Contacto (0:34)
+Problema: Falta de agrupación y alineación en la información de contacto y el formulario.
+
+Instrucción:
+
+Divide la sección en dos columnas claras. A la izquierda, el formulario (<form>) bajo el título "¡Hablemos!". A la derecha, la información de contacto (Teléfono, Email, Dirección, Horarios) bajo el título "¡Visítanos y Conoce el Proyecto!".
+
+Asegura la alineación vertical. Todos los elementos de la columna derecha (íconos y texto) deben estar perfectamente alineados a la izquierda para crear una línea visual fuerte.
