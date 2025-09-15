@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import LocationBenefits from "@/components/LocationBenefits";
+import ResortCarousel from "@/components/ResortCarousel";
 import Amenities from "@/components/Amenities";
 import Properties from "@/components/Properties";
 import ContactForm from "@/components/ContactForm";
@@ -13,6 +14,7 @@ export default function Home() {
       <main id="inicio">
         <Hero />
         <LocationBenefits />
+        <ResortCarousel />
         <Amenities />
         <Properties />
         <ContactForm />
