@@ -112,9 +112,19 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Conversational Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          {/* COLUMNA IZQUIERDA: Formulario */}
           <div className="space-y-8">
+            {/* Título principal del formulario */}
+            <div className="text-left">
+              <h3 className="text-3xl font-bold text-foreground mb-4 signature-underline">
+                ¡Hablemos!
+              </h3>
+              <p className="text-lg text-muted-foreground">
+                Cuéntanos un poco sobre ti para poder ayudarte mejor
+              </p>
+            </div>
+
             {/* Progress Indicator */}
             <div className="glass-card p-6 rounded-2xl">
               <div className="flex items-center justify-between mb-4">
@@ -136,12 +146,12 @@ export default function ContactForm() {
 
             <Card className="shadow-2xl glass-card">
               <CardHeader>
-                <CardTitle className="text-2xl font-display font-display-bold text-card-foreground signature-underline">
-                  {currentStep === 1 ? '¡Hablemos!' : '¿Qué te interesa más?'}
+                <CardTitle className="text-xl font-semibold text-card-foreground">
+                  {currentStep === 1 ? 'Información Personal' : 'Tus Preferencias'}
                 </CardTitle>
-                <p className="text-muted-foreground text-lg">
+                <p className="text-muted-foreground">
                   {currentStep === 1 
-                    ? 'Cuéntanos un poco sobre ti para poder ayudarte mejor'
+                    ? 'Completa tus datos para que podamos contactarte'
                     : 'Selecciona el tipo de propiedad que mejor se adapte a tus necesidades'
                   }
                 </p>
@@ -310,57 +320,72 @@ export default function ContactForm() {
           </Card>
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl font-bold text-card-foreground">
-                  Información de Contacto
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {contactInfo.map((contact, index) => {
-                  const IconComponent = contact.icon;
-                  return (
-                    <div 
-                      key={index} 
-                      className={`flex items-start space-x-4 p-4 rounded-lg hover-elevate ${contact.action ? 'cursor-pointer' : ''}`}
-                      onClick={contact.action ? () => window.open(contact.action, '_blank') : undefined}
-                      data-testid={`contact-${index}`}
-                    >
-                      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <IconComponent className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-card-foreground mb-1">{contact.title}</h4>
-                        {contact.details.map((detail, detailIndex) => (
-                          <p key={detailIndex} className="text-sm text-muted-foreground">{detail}</p>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </CardContent>
-            </Card>
+          {/* COLUMNA DERECHA: Información de Contacto */}
+          <div className="space-y-8">
+            {/* Título principal de la columna derecha */}
+            <div className="text-left">
+              <h3 className="text-3xl font-bold text-foreground mb-4 signature-underline">
+                ¡Visítanos y Conoce el Proyecto!
+              </h3>
+              <p className="text-lg text-muted-foreground">
+                Ven a conocernos y encuentra el terreno o la casa ideal para construir 
+                el futuro de tu familia en Torrentera 2.
+              </p>
+            </div>
 
-            <Card className="bg-secondary/5 border-secondary/20">
-              <CardContent className="p-6">
-                <h3 className="font-bold text-lg mb-3 text-foreground">
-                  ¡Visítanos y Conoce el Proyecto!
-                </h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Ven a conocernos y encuentra el terreno o la casa ideal para construir 
-                  el futuro de tu familia en Torrentera 2. Nuestros asesores te brindarán 
-                  toda la información que necesitas.
-                </p>
-                <div className="text-sm text-primary font-medium">
-                  ✓ Asesoría personalizada<br/>
-                  ✓ Recorrido por las amenidades<br/>
-                  ✓ Planes de financiamiento<br/>
-                  ✓ Documentación completa
+            {/* Información de contacto organizada verticalmente */}
+            <div className="space-y-6">
+              {contactInfo.map((contact, index) => {
+                const IconComponent = contact.icon;
+                return (
+                  <div 
+                    key={index} 
+                    className={`flex items-start space-x-4 p-6 rounded-xl border border-border hover-elevate transition-all duration-300 ${contact.action ? 'cursor-pointer' : ''}`}
+                    onClick={contact.action ? () => window.open(contact.action, '_blank') : undefined}
+                    data-testid={`contact-${index}`}
+                  >
+                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <IconComponent className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="text-left">
+                      <h4 className="font-semibold text-foreground mb-2 text-lg">{contact.title}</h4>
+                      {contact.details.map((detail, detailIndex) => (
+                        <p key={detailIndex} className="text-muted-foreground leading-relaxed">{detail}</p>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Servicios y beneficios */}
+            <div className="bg-secondary/5 border border-secondary/20 rounded-xl p-8">
+              <h4 className="font-bold text-xl mb-4 text-foreground">
+                Nuestros Servicios
+              </h4>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Nuestros asesores especializados te brindarán toda la información 
+                que necesitas para tomar la mejor decisión de inversión.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
+                  <span className="text-foreground font-medium">Asesoría personalizada</span>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
+                  <span className="text-foreground font-medium">Recorrido por las amenidades</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
+                  <span className="text-foreground font-medium">Planes de financiamiento</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
+                  <span className="text-foreground font-medium">Documentación completa</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
