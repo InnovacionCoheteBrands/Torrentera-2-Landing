@@ -4,6 +4,12 @@
 
 Torrentera 2 is a modern real estate marketing website for a residential development in Huentitán, Guadalajara. The project features a premium landing page showcasing 82 lots and 5 houses available for pre-sale, complete with amenities like pools, gym, sports courts, and controlled access. The site is built as a full-stack application with React frontend and Express backend, designed to capture leads and provide comprehensive property information to potential buyers.
 
+The design has been professionally optimized through multiple iterations, including:
+- Complete UX/UI restructuring based on professional design analysis
+- Fine-tuned details for spacing, typography, and visual hierarchy
+- Enhanced form interactions with golden focus states
+- Improved filter usability and active state clarity
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
