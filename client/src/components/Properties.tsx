@@ -105,19 +105,19 @@ export default function Properties() {
           </p>
         </div>
 
-        {/* Premium Toggle Filter */}
+        {/* Premium Toggle Filter - Enhanced Size and Visibility */}
         <div 
           className="flex justify-center mb-16 scroll-reveal"
           ref={(el) => revealRefs.current[1] = el}
         >
-          <div className="glass-card rounded-full p-2 inline-flex">
+          <div className="glass-card rounded-full p-3 inline-flex gap-2">
             <button
               onClick={() => setActiveFilter("todos")}
               data-testid="filter-todos"
-              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
                 activeFilter === "todos" 
-                  ? "bg-primary text-primary-foreground shadow-lg" 
-                  : "text-muted-foreground hover:text-foreground hover-elevate"
+                  ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
+                  : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
             >
               Ver Todos
@@ -125,10 +125,10 @@ export default function Properties() {
             <button
               onClick={() => setActiveFilter("casas")}
               data-testid="filter-casas"
-              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
                 activeFilter === "casas" 
-                  ? "bg-primary text-primary-foreground shadow-lg" 
-                  : "text-muted-foreground hover:text-foreground hover-elevate"
+                  ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
+                  : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
             >
               Casas
@@ -136,10 +136,10 @@ export default function Properties() {
             <button
               onClick={() => setActiveFilter("terrenos")}
               data-testid="filter-terrenos"
-              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
                 activeFilter === "terrenos" 
-                  ? "bg-primary text-primary-foreground shadow-lg" 
-                  : "text-muted-foreground hover:text-foreground hover-elevate"
+                  ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
+                  : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
             >
               Terrenos
@@ -194,9 +194,9 @@ export default function Properties() {
 
                 <CardContent className="p-8">
                   
-                  {/* Title Section - Left Aligned */}
-                  <div className="mb-6">
-                    <div className="flex items-center space-x-3 mb-3">
+                  {/* Title Section - Left Aligned with Better Spacing */}
+                  <div className="mb-8">
+                    <div className="flex items-center space-x-3 mb-4">
                       <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                         {property.type === "casa" ? (
                           <Home className="w-5 h-5 text-primary" />
@@ -209,7 +209,7 @@ export default function Properties() {
                       </span>
                     </div>
 
-                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-3 tracking-tight">
+                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-4 tracking-tight">
                       {property.title}
                     </h3>
 
@@ -227,8 +227,8 @@ export default function Properties() {
                     </div>
                   </div>
 
-                  {/* Features in Two Columns */}
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 mb-8">
+                  {/* Features in Two Columns - Clear Vertical Flow */}
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-10">
                     {property.features.map((feature, featureIndex) => (
                       <div 
                         key={featureIndex} 
@@ -242,7 +242,7 @@ export default function Properties() {
                   </div>
 
                   {/* Bottom Section - Price Left, Button Right */}
-                  <div className="flex items-end justify-between pt-4 border-t border-border">
+                  <div className="flex items-end justify-between pt-6 border-t border-border">
                     <div className="text-left">
                       <div className="font-display-bold text-3xl text-primary mb-1" data-testid={`price-${property.type}`}>
                         {property.price}
