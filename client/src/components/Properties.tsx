@@ -41,6 +41,9 @@ const properties: Property[] = [
 export default function Properties() {
   const [activeFilter, setActiveFilter] = useState<"casas" | "terrenos" | "todos">("todos");
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const filterRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const rafIds = useRef<{ magnetic?: number; cardTilt?: number }>({});
 
   const handleMoreInfo = (propertyType: string) => {
     const contactSection = document.getElementById('contacto');
@@ -54,11 +57,48 @@ export default function Properties() {
     return true;
   });
 
+  // Optimized magnetic filter button effect with direct CSS transforms
+  const handleFilterMouseMove = (e: MouseEvent, buttonIndex: number) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    
+    const button = filterRefs.current[buttonIndex];
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    const deltaX = e.clientX - centerX;
+    const deltaY = e.clientY - centerY;
+    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    
+    const attractionRadius = 80;
+    
+    if (distance < attractionRadius) {
+      const strength = (attractionRadius - distance) / attractionRadius;
+      const magneticX = deltaX * strength * 0.1;
+      const magneticY = deltaY * strength * 0.1;
+      
+      // Direct CSS transform for better performance
+      button.style.transform = `translate(${magneticX}px, ${magneticY}px)`;
+    } else {
+      button.style.transform = 'translate(0px, 0px)';
+    }
+  };
+
   useEffect(() => {
+    let animationFrameId: number;
+
+    // Enhanced scroll reveal with 3D effects
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
+      entries.forEach((entry, entryIndex) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('revealed');
+          
+          // Add 3D reveal effects
+          setTimeout(() => {
+            entry.target.classList.add('reveal-3d');
+          }, entryIndex * 100);
         }
       });
     };
@@ -68,17 +108,78 @@ export default function Properties() {
       rootMargin: '0px 0px -50px 0px'
     });
 
+    // Optimized 3D Card tilt with accessibility support
+    const handleCardTilt = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(() => {
+        cardRefs.current.forEach((ref, index) => {
+          if (ref) {
+            const rect = ref.getBoundingClientRect();
+            const cardCenter = rect.top + rect.height / 2;
+            const viewportCenter = window.innerHeight / 2;
+            const distance = Math.abs(cardCenter - viewportCenter);
+            const maxDistance = window.innerHeight / 2;
+            
+            if (distance < maxDistance) {
+              const proximity = 1 - (distance / maxDistance);
+              const tiltX = (cardCenter - viewportCenter) * 0.01;
+              const tiltY = proximity * 1.5;
+              
+              ref.style.transform = `perspective(1200px) rotateX(${tiltY}deg) rotateY(${tiltX}deg) translateZ(0)`;
+            }
+          }
+        });
+      });
+    };
+
+    // Magnetic filter buttons global mouse listener
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      filterRefs.current.forEach((_, index) => {
+        handleFilterMouseMove(e, index);
+      });
+    };
+
     revealRefs.current.forEach((ref) => {
       if (ref) {
         observer.observe(ref);
       }
     });
 
-    return () => observer.disconnect();
+    // Throttled scroll listener
+    let ticking = false;
+    const throttledScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          handleCardTilt();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', throttledScroll, { passive: true });
+    window.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', throttledScroll);
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
+      observer.disconnect();
+      cancelAnimationFrame(animationFrameId);
+      
+      // Critical: Cancel all RAF operations
+      if (rafIds.current.magnetic) {
+        cancelAnimationFrame(rafIds.current.magnetic);
+      }
+      if (rafIds.current.cardTilt) {
+        cancelAnimationFrame(rafIds.current.cardTilt);
+      }
+    };
   }, []);
 
   return (
-    <section className="py-24 bg-gradient-to-b from-background via-muted/20 to-background diagonal-divider-reverse relative overflow-hidden" id="propiedades">
+    <section className="py-24 bg-gradient-to-b from-background via-muted/20 to-background diagonal-divider-reverse relative overflow-hidden perspective-cards" id="propiedades">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -112,35 +213,47 @@ export default function Properties() {
         >
           <div className="glass-card rounded-full p-3 inline-flex gap-2">
             <button
+              ref={(el) => filterRefs.current[0] = el}
               onClick={() => setActiveFilter("todos")}
               data-testid="filter-todos"
-              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 magnetic-enhanced gpu-accelerated ${
                 activeFilter === "todos" 
                   ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
                   : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
+              style={{
+                transition: 'transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+              }}
             >
               Ver Todos
             </button>
             <button
+              ref={(el) => filterRefs.current[1] = el}
               onClick={() => setActiveFilter("casas")}
               data-testid="filter-casas"
-              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 magnetic-enhanced gpu-accelerated ${
                 activeFilter === "casas" 
                   ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
                   : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
+              style={{
+                transition: 'transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+              }}
             >
               Casas
             </button>
             <button
+              ref={(el) => filterRefs.current[2] = el}
               onClick={() => setActiveFilter("terrenos")}
               data-testid="filter-terrenos"
-              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-10 py-4 rounded-full text-base font-semibold tracking-wide transition-all duration-300 magnetic-enhanced gpu-accelerated ${
                 activeFilter === "terrenos" 
                   ? "bg-primary text-primary-foreground shadow-xl scale-105 border-2 border-primary" 
                   : "text-muted-foreground bg-background/50 hover:bg-background hover:text-foreground border-2 border-transparent hover:border-border hover-elevate"
               }`}
+              style={{
+                transition: 'transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+              }}
             >
               Terrenos
             </button>
@@ -152,10 +265,13 @@ export default function Properties() {
           {filteredProperties.map((property, index) => (
             <div 
               key={property.type}
-              className="scroll-reveal"
+              className="reveal-3d"
               ref={(el) => revealRefs.current[index + 2] = el}
             >
-              <Card className="property-card overflow-hidden group relative hover-reveal">
+              <Card 
+                ref={(el) => cardRefs.current[index] = el}
+                className="property-card overflow-hidden group relative hover-reveal perspective-card gpu-accelerated"
+              >
                 
                 {/* Highlight Badge */}
                 {property.highlight && (

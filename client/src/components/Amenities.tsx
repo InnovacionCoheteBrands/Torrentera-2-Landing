@@ -67,6 +67,9 @@ export default function Amenities() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
   const parallaxRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const floatingIconRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const orbitalRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const rafIds = useRef<{ floating?: number }>({});
 
   useEffect(() => {
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -82,13 +85,53 @@ export default function Amenities() {
       rootMargin: '0px 0px -50px 0px'
     });
 
+    // Optimized floating animations with proper cleanup and accessibility
+    const startFloatingAnimations = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      
+      const animate = () => {
+        const time = Date.now() * 0.001;
+        
+        // Floating icons with gentle movement
+        floatingIconRefs.current.forEach((ref, index) => {
+          if (ref) {
+            const floatY = Math.sin(time + index * 0.8) * 6;
+            const floatX = Math.cos(time * 0.6 + index * 0.5) * 3;
+            ref.style.transform = `translateY(${floatY}px) translateX(${floatX}px) translateZ(0)`;
+          }
+        });
+
+        // Orbital movement for decorative elements
+        orbitalRefs.current.forEach((ref, index) => {
+          if (ref) {
+            const angle = time * 0.5 + index * (Math.PI / 3);
+            const radius = 12 + index * 4;
+            const orbitalX = Math.cos(angle) * radius;
+            const orbitalY = Math.sin(angle) * radius;
+            ref.style.transform = `translateX(${orbitalX}px) translateY(${orbitalY}px) translateZ(0)`;
+          }
+        });
+
+        rafIds.current.floating = requestAnimationFrame(animate);
+      };
+      rafIds.current.floating = requestAnimationFrame(animate);
+    };
+
     revealRefs.current.forEach((ref) => {
       if (ref) {
         observer.observe(ref);
       }
     });
 
-    return () => observer.disconnect();
+    startFloatingAnimations();
+    
+    return () => {
+      observer.disconnect();
+      // Critical: Cancel floating animation RAF
+      if (rafIds.current.floating) {
+        cancelAnimationFrame(rafIds.current.floating);
+      }
+    };
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent, index: number) => {
@@ -108,14 +151,32 @@ export default function Amenities() {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-muted/20 via-background to-muted/10 diagonal-divider-reverse relative overflow-hidden" id="amenidades">
-      {/* Sophisticated Background */}
+    <section className="py-24 bg-gradient-to-b from-muted/20 via-background to-muted/10 diagonal-divider-reverse relative overflow-hidden perspective-cards" id="amenidades">
+      {/* Enhanced Floating Background */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
           backgroundImage: 'linear-gradient(45deg, hsl(var(--primary)) 25%, transparent 25%), linear-gradient(-45deg, hsl(var(--primary)) 25%, transparent 25%)',
           backgroundSize: '60px 60px',
           backgroundPosition: '0 0, 30px 30px'
         }}></div>
+      </div>
+
+      {/* Floating Orbital Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div 
+          ref={(el) => orbitalRefs.current[0] = el}
+          className="absolute top-1/4 left-1/6 w-3 h-3 bg-primary/30 rounded-full gpu-accelerated"
+        ></div>
+        <div 
+          ref={(el) => orbitalRefs.current[1] = el}
+          className="absolute top-2/3 right-1/4 w-2 h-2 bg-secondary/40 rounded-full gpu-accelerated"
+        ></div>
+        <div 
+          ref={(el) => orbitalRefs.current[2] = el}
+          className="absolute bottom-1/3 left-1/3 gpu-accelerated"
+        >
+          <Star className="w-4 h-4 text-primary/20" />
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">

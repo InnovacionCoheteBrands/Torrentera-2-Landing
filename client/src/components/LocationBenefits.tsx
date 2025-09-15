@@ -46,18 +46,72 @@ export default function LocationBenefits() {
   const [visibleNodes, setVisibleNodes] = useState<boolean[]>([]);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const parallaxBgRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
+    let animationFrameId: number;
+    let lastScrollY = window.scrollY;
+
+    // Optimized parallax with accessibility support
+    const handleParallax = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      
+      const scrolled = window.scrollY;
+      
+      if (Math.abs(scrolled - lastScrollY) > 1) {
+        lastScrollY = scrolled;
+        
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(() => {
+          // Background elements parallax
+          parallaxBgRefs.current.forEach((ref, index) => {
+            if (ref) {
+              const speed = (index + 1) * 0.1;
+              ref.style.transform = `translateY(${scrolled * speed}px) translateZ(0)`;
+            }
+          });
+
+          // Card 3D tilt on scroll proximity
+          cardRefs.current.forEach((ref, index) => {
+            if (ref && sectionRef.current) {
+              const rect = ref.getBoundingClientRect();
+              const sectionRect = sectionRef.current.getBoundingClientRect();
+              
+              // Calculate proximity to viewport center
+              const cardCenter = rect.top + rect.height / 2;
+              const viewportCenter = window.innerHeight / 2;
+              const distance = Math.abs(cardCenter - viewportCenter);
+              const maxDistance = window.innerHeight / 2;
+              
+              if (distance < maxDistance) {
+                const proximity = 1 - (distance / maxDistance);
+                const tiltX = (cardCenter - viewportCenter) * 0.02;
+                const tiltY = proximity * 2;
+                
+                ref.style.transform = `perspective(1000px) rotateX(${tiltY}deg) rotateY(${tiltX}deg) translateZ(0)`;
+              }
+            }
+          });
+        });
+      }
+    };
+
     const observerOptions = {
       threshold: 0.2,
       rootMargin: '0px 0px -100px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+      entries.forEach((entry, entryIndex) => {
         if (entry.isIntersecting) {
           const element = entry.target as HTMLElement;
           element.classList.add('revealed');
+          
+          // Enhanced staggered reveal with 3D effects
+          setTimeout(() => {
+            element.classList.add(`reveal-up-stagger`);
+          }, entryIndex * 100);
           
           // Get the node index for progressive reveal
           const nodeIndex = parseInt(element.dataset.nodeIndex || '0');
@@ -70,25 +124,53 @@ export default function LocationBenefits() {
       });
     }, observerOptions);
 
-    // Observe all timeline nodes
+    // Observe all reveal elements
     revealRefs.current.forEach(ref => {
       if (ref) observer.observe(ref);
     });
 
-    return () => observer.disconnect();
+    // Throttled scroll listener for parallax
+    let ticking = false;
+    const throttledScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          handleParallax();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', throttledScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', throttledScroll);
+      observer.disconnect();
+      cancelAnimationFrame(animationFrameId);
+    };
   }, []);
 
   return (
     <section 
       ref={sectionRef}
-      className="py-20 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden" 
+      className="py-20 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden perspective-cards" 
       id="ubicacion"
       data-testid="location-benefits-section"
     >
-      {/* Editorial Background */}
+      {/* Enhanced Parallax Background */}
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-primary rounded-full blur-3xl"></div>
-        <div className="absolute bottom-40 right-20 w-48 h-48 bg-secondary rounded-full blur-3xl"></div>
+        <div 
+          ref={(el) => parallaxBgRefs.current[0] = el}
+          className="absolute top-20 left-10 w-32 h-32 bg-primary rounded-full blur-3xl parallax-slow gpu-accelerated"
+        ></div>
+        <div 
+          ref={(el) => parallaxBgRefs.current[1] = el}
+          className="absolute bottom-40 right-20 w-48 h-48 bg-secondary rounded-full blur-3xl parallax-ultra-slow gpu-accelerated"
+        ></div>
+        <div 
+          ref={(el) => parallaxBgRefs.current[2] = el}
+          className="absolute top-1/2 left-1/3 w-24 h-24 bg-gradient-radial from-primary/20 via-primary/10 to-transparent rounded-full blur-2xl parallax-medium gpu-accelerated"
+        ></div>
       </div>
 
       <div className="max-w-6xl mx-auto px-6">
@@ -131,10 +213,13 @@ export default function LocationBenefits() {
                   data-node-index={index + 1}
                   data-testid={`benefit-item-${index}`}
                 >
-                  <div className="flex items-start space-x-6 p-6 glass-card rounded-2xl hover-elevate cursor-pointer">
-                    {/* Icon Bullet Point */}
+                  <div 
+                    ref={(el) => cardRefs.current[index] = el}
+                    className="flex items-start space-x-6 p-6 glass-card rounded-2xl perspective-card magnetic-enhanced cursor-pointer gpu-accelerated"
+                  >
+                    {/* Enhanced Icon Bullet Point */}
                     <div className="flex-shrink-0 mt-1">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-all duration-300 float-gentle">
                         <IconComponent className="w-6 h-6 text-primary" />
                       </div>
                     </div>
