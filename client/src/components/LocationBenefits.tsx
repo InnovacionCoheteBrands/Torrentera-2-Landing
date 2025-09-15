@@ -112,89 +112,79 @@ export default function LocationBenefits() {
           </p>
         </div>
 
-        {/* Golden Timeline */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-primary timeline-glow">
-            {/* Animated flowing effect */}
-            <div className="absolute inset-0 w-full bg-gradient-to-b from-transparent via-primary/40 to-transparent animate-pulse"></div>
-          </div>
-
-          {benefits.map((benefit, index) => {
-            const IconComponent = benefit.icon;
-            const isLeft = index % 2 === 0;
-            const isVisible = visibleNodes[index + 1];
-            
-            return (
-              <div 
-                key={index}
-                className={`relative flex items-center mb-20 scroll-reveal timeline-node-stagger-${index}`}
-                ref={(el) => revealRefs.current[index + 1] = el}
-                data-node-index={index + 1}
-                data-testid={`timeline-node-${index}`}
-              >
-                {/* Timeline Node */}
+        {/* Benefits List - Left Aligned F-Pattern Layout */}
+        <div className="max-w-4xl mx-auto">
+          <div className="space-y-8">
+            {benefits.map((benefit, index) => {
+              const IconComponent = benefit.icon;
+              const isVisible = visibleNodes[index + 1];
+              
+              return (
                 <div 
-                  className={`absolute left-1/2 transform -translate-x-1/2 z-10 transition-all duration-700 hover-elevate cursor-pointer ${
-                    isVisible 
-                      ? 'scale-100 opacity-100' 
-                      : 'scale-50 opacity-0'
-                  }`}
-                  data-testid={`timeline-node-circle-${index}`}
-                >
-                  <div className="relative">
-                    {/* Outer Ring */}
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary p-1 shadow-2xl timeline-node-glow">
-                      {/* Inner Circle */}
-                      <div className="w-full h-full rounded-full bg-background/95 backdrop-blur flex items-center justify-center">
-                        <IconComponent className="w-7 h-7 text-primary" />
-                      </div>
-                    </div>
-                    
-                    {/* Pulse Effect */}
-                    <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping"></div>
-                  </div>
-                </div>
-
-                {/* Content Card */}
-                <div 
-                  className={`w-5/12 transition-all duration-700 delay-300 ${
+                  key={index}
+                  className={`group transition-all duration-700 ${
                     isVisible 
                       ? 'translate-y-0 opacity-100' 
-                      : `translate-y-8 opacity-0`
-                  } ${
-                    isLeft ? 'mr-auto pr-16' : 'ml-auto pl-16'
+                      : 'translate-y-4 opacity-0'
                   }`}
+                  ref={(el) => revealRefs.current[index + 1] = el}
+                  data-node-index={index + 1}
+                  data-testid={`benefit-item-${index}`}
                 >
-                  <div className={`glass-card p-8 rounded-2xl hover-elevate cursor-pointer ${
-                    isLeft ? 'text-right' : 'text-left'
-                  }`}>
-                    {/* Step Number */}
-                    <div className={`inline-flex items-center space-x-2 mb-4 ${
-                      isLeft ? 'flex-row-reverse space-x-reverse' : 'flex-row'
-                    }`}>
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-bold flex items-center justify-center">
-                        {index + 1}
+                  <div className="flex items-start space-x-6 p-6 glass-card rounded-2xl hover-elevate cursor-pointer">
+                    {/* Icon Bullet Point */}
+                    <div className="flex-shrink-0 mt-1">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent className="w-6 h-6 text-primary" />
                       </div>
-                      <Sparkles className="w-4 h-4 text-primary animate-pulse" />
                     </div>
                     
-                    <h3 className="font-display font-display-bold text-2xl md:text-3xl text-foreground mb-4 signature-underline">
-                      {benefit.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground text-lg leading-relaxed font-light">
-                      {benefit.description}
-                    </p>
+                    {/* Content - Left Aligned */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center space-x-3 mb-3">
+                        <h3 className="font-display font-display-bold text-xl md:text-2xl text-foreground">
+                          {benefit.title}
+                        </h3>
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
+                          {index + 1}
+                        </div>
+                      </div>
+                      
+                      <p className="text-muted-foreground text-base md:text-lg leading-relaxed font-light">
+                        {benefit.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Summary Card */}
+          <div 
+            className={`mt-12 p-8 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-2xl text-center transition-all duration-700 ${
+              visibleNodes[benefits.length + 1] 
+                ? 'translate-y-0 opacity-100' 
+                : 'translate-y-4 opacity-0'
+            }`}
+            ref={(el) => revealRefs.current[benefits.length + 1] = el}
+            data-node-index={benefits.length + 1}
+            data-testid="benefits-summary"
+          >
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Sparkles className="w-5 h-5 text-primary animate-pulse" />
+              <span className="font-display font-semibold text-lg text-foreground">La Elección Inteligente</span>
+              <Sparkles className="w-5 h-5 text-primary animate-pulse" />
+            </div>
+            <p className="text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+              Torrentera 2 combina la exclusividad de un desarrollo privado con la conectividad estratégica 
+              que necesitas. Una inversión que crece contigo en el corazón de Huentitán.
+            </p>
+          </div>
         </div>
 
         {/* Map Integration */}
-        <div className="mt-32 scroll-reveal" ref={(el) => revealRefs.current[benefits.length + 1] = el} data-node-index={benefits.length + 1}>
+        <div className="mt-32 scroll-reveal" ref={(el) => revealRefs.current[benefits.length + 2] = el} data-node-index={benefits.length + 2}>
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-3 mb-6">
               <MapPin className="w-6 h-6 text-primary animate-bounce" />
