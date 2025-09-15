@@ -81,7 +81,7 @@ export default function LocationBenefits() {
   return (
     <section 
       ref={sectionRef}
-      className="py-32 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden" 
+      className="py-20 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden" 
       id="ubicacion"
       data-testid="location-benefits-section"
     >
@@ -93,7 +93,7 @@ export default function LocationBenefits() {
 
       <div className="max-w-6xl mx-auto px-6">
         {/* Editorial Hero */}
-        <div className="text-center mb-20 scroll-reveal" ref={(el) => revealRefs.current[0] = el} data-node-index="0">
+        <div className="text-center mb-12 scroll-reveal" ref={(el) => revealRefs.current[0] = el} data-node-index="0">
           <div className="inline-flex items-center space-x-3 mb-8">
             <Star className="w-6 h-6 text-primary animate-pulse" />
             <span className="font-display text-lg text-primary tracking-wide">UBICACIÓN ESTRATÉGICA</span>
@@ -114,7 +114,7 @@ export default function LocationBenefits() {
 
         {/* Benefits List - Left Aligned F-Pattern Layout */}
         <div className="max-w-4xl mx-auto">
-          <div className="space-y-8">
+          <div className="space-y-4">
             {benefits.map((benefit, index) => {
               const IconComponent = benefit.icon;
               const isVisible = visibleNodes[index + 1];
@@ -162,7 +162,7 @@ export default function LocationBenefits() {
 
           {/* Summary Card */}
           <div 
-            className={`mt-12 p-8 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-2xl text-center transition-all duration-700 ${
+            className={`mt-6 p-8 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-2xl text-center transition-all duration-700 ${
               visibleNodes[benefits.length + 1] 
                 ? 'translate-y-0 opacity-100' 
                 : 'translate-y-4 opacity-0'
@@ -184,8 +184,8 @@ export default function LocationBenefits() {
         </div>
 
         {/* Map Integration */}
-        <div className="mt-32 scroll-reveal" ref={(el) => revealRefs.current[benefits.length + 2] = el} data-node-index={benefits.length + 2}>
-          <div className="text-center mb-16">
+        <div className="mt-16 scroll-reveal" ref={(el) => revealRefs.current[benefits.length + 2] = el} data-node-index={benefits.length + 2}>
+          <div className="text-center mb-10">
             <div className="inline-flex items-center space-x-3 mb-6">
               <MapPin className="w-6 h-6 text-primary animate-bounce" />
               <span className="font-display text-lg text-primary tracking-wide">CONECTIVIDAD TOTAL</span>
