@@ -170,24 +170,24 @@ export default function Amenities() {
                   
                   {/* Standardized Glass Caption */}
                   <div className="absolute bottom-6 left-6 right-6">
-                    <div className="glass-card rounded-xl p-5 backdrop-blur-xl">
+                    <div className="glass-card rounded-xl p-8 backdrop-blur-xl">
                       <div className="flex items-center space-x-3 mb-3">
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                           {amenity.icon && <amenity.icon className="w-5 h-5 text-primary" />}
                         </div>
-                        <h3 className="font-display-bold text-xl text-white" data-testid={`title-amenity-${index}`}>
+                        <h3 className="font-display-bold text-2xl text-white" data-testid={`title-amenity-${index}`}>
                           {amenity.title}
                         </h3>
                       </div>
                       
-                      <p className="text-gray-200 mb-3 leading-relaxed text-sm" data-testid={`description-amenity-${index}`}>
+                      <p className="text-gray-200 mb-4 leading-relaxed text-base" data-testid={`description-amenity-${index}`}>
                         {amenity.description}
                       </p>
                       
                       {hoveredIndex === index && (
                         <div className="grid grid-cols-1 gap-2 animate-in fade-in duration-300">
                           {amenity.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center text-xs text-gray-300">
+                            <div key={idx} className="flex items-center text-sm text-gray-300">
                               <Star className="w-3 h-3 mr-2 text-primary fill-current" />
                               {feature}
                             </div>
@@ -230,7 +230,7 @@ export default function Amenities() {
                           <IconComponent className="w-6 h-6 text-primary" />
                         </div>
                       </div>
-                      <p className="text-sm font-semibold text-foreground leading-tight" data-testid={`feature-title-${index}`}>
+                      <p className="text-base font-semibold text-foreground leading-tight" data-testid={`feature-title-${index}`}>
                         {feature.title}
                       </p>
                     </div>
