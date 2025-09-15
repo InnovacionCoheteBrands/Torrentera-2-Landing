@@ -136,236 +136,108 @@ export default function Amenities() {
           </p>
         </div>
 
-        {/* Pinterest-style Asymmetric Mosaic */}
+        {/* Uniform Grid Layout */}
         <div className="relative mb-20">
           
-          {/* CSS Grid Masonry Alternative */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-min">
+          {/* 2x2 Uniform Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
-            {/* Hero Amenity - Alberca (Spans 2x2) */}
-            <div 
-              className="lg:col-span-2 lg:row-span-2 scroll-reveal"
-              ref={(el) => revealRefs.current[1] = el}
-              onMouseMove={(e) => handleMouseMove(e, 0)}
-              onMouseLeave={() => { handleMouseLeave(0); setHoveredIndex(null); }}
-              onMouseEnter={() => setHoveredIndex(0)}
-              data-testid="card-amenity-0"
-            >
-              <div className="relative rounded-2xl overflow-hidden group cursor-pointer h-96 lg:h-full min-h-[500px]">
-                <div 
-                  ref={(el) => parallaxRefs.current[0] = el}
-                  className="w-full h-full transition-transform duration-300 ease-out"
-                >
-                  <img 
-                    src={amenities[0].image} 
-                    alt={amenities[0].title}
-                    className="w-full h-full object-cover"
-                    data-testid="image-amenity-0"
-                  />
-                </div>
-                
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                
-                {/* Floating Glass Caption */}
-                <div className="absolute bottom-8 left-8 right-8">
-                  <div className="glass-card rounded-xl p-6 backdrop-blur-xl">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                          <Crown className="w-6 h-6 text-primary" />
+            {amenities.map((amenity, index) => (
+              <div 
+                key={index}
+                className="scroll-reveal"
+                ref={(el) => revealRefs.current[index + 1] = el}
+                onMouseMove={(e) => handleMouseMove(e, index)}
+                onMouseLeave={() => { handleMouseLeave(index); setHoveredIndex(null); }}
+                onMouseEnter={() => setHoveredIndex(index)}
+                data-testid={`card-amenity-${index}`}
+              >
+                <div className="relative rounded-2xl overflow-hidden group cursor-pointer aspect-[4/3] h-80 lg:h-96">
+                  <div 
+                    ref={(el) => parallaxRefs.current[index] = el}
+                    className="w-full h-full transition-transform duration-300 ease-out"
+                  >
+                    <img 
+                      src={amenity.image} 
+                      alt={amenity.title}
+                      className="w-full h-full object-cover"
+                      data-testid={`image-amenity-${index}`}
+                    />
+                  </div>
+                  
+                  {/* Consistent Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                  
+                  {/* Standardized Glass Caption */}
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <div className="glass-card rounded-xl p-5 backdrop-blur-xl">
+                      <div className="flex items-center space-x-3 mb-3">
+                        <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                          {amenity.icon && <amenity.icon className="w-5 h-5 text-primary" />}
                         </div>
-                        <div>
-                          <h3 className="font-display-bold text-2xl text-white mb-1" data-testid="title-amenity-0">
-                            {amenities[0].title}
-                          </h3>
-                          <div className="glass-card rounded-full px-3 py-1 inline-block">
-                            <span className="text-xs text-primary font-semibold tracking-wide">PRINCIPAL</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <p className="text-gray-200 mb-4 leading-relaxed" data-testid="description-amenity-0">
-                      {amenities[0].description}
-                    </p>
-                    
-                    {hoveredIndex === 0 && (
-                      <div className="grid grid-cols-2 gap-2 animate-in fade-in duration-300">
-                        {amenities[0].features.map((feature, idx) => (
-                          <div key={idx} className="flex items-center text-sm text-gray-300">
-                            <Star className="w-3 h-3 mr-2 text-primary fill-current" />
-                            {feature}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Gimnasio - Large */}
-            <div 
-              className="lg:col-span-1 scroll-reveal"
-              ref={(el) => revealRefs.current[2] = el}
-              onMouseMove={(e) => handleMouseMove(e, 1)}
-              onMouseLeave={() => { handleMouseLeave(1); setHoveredIndex(null); }}
-              onMouseEnter={() => setHoveredIndex(1)}
-              data-testid="card-amenity-1"
-            >
-              <div className="relative rounded-xl overflow-hidden group cursor-pointer h-80">
-                <div 
-                  ref={(el) => parallaxRefs.current[1] = el}
-                  className="w-full h-full transition-transform duration-300 ease-out"
-                >
-                  <img 
-                    src={amenities[1].image} 
-                    alt={amenities[1].title}
-                    className="w-full h-full object-cover"
-                    data-testid="image-amenity-1"
-                  />
-                </div>
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="glass-card rounded-lg p-4">
-                    <div className="flex items-center space-x-3 mb-3">
-                      <Award className="w-5 h-5 text-primary" />
-                      <h4 className="font-display text-lg text-white" data-testid="title-amenity-1">{amenities[1].title}</h4>
-                    </div>
-                    
-                    {hoveredIndex === 1 && (
-                      <p className="text-sm text-gray-200 animate-in fade-in duration-300" data-testid="description-amenity-1">
-                        {amenities[1].description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Juegos Infantiles - Medium */}
-            <div 
-              className="lg:col-span-1 scroll-reveal"
-              ref={(el) => revealRefs.current[3] = el}
-              onMouseMove={(e) => handleMouseMove(e, 2)}
-              onMouseLeave={() => { handleMouseLeave(2); setHoveredIndex(null); }}
-              onMouseEnter={() => setHoveredIndex(2)}
-              data-testid="card-amenity-2"
-            >
-              <div className="relative rounded-xl overflow-hidden group cursor-pointer h-64">
-                <div 
-                  ref={(el) => parallaxRefs.current[2] = el}
-                  className="w-full h-full transition-transform duration-300 ease-out"
-                >
-                  <img 
-                    src={amenities[2].image} 
-                    alt={amenities[2].title}
-                    className="w-full h-full object-cover"
-                    data-testid="image-amenity-2"
-                  />
-                </div>
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="glass-card rounded-lg p-3">
-                    <div className="flex items-center space-x-2 mb-2">
-                      <Star className="w-4 h-4 text-primary" />
-                      <h4 className="font-display text-sm text-white" data-testid="title-amenity-2">{amenities[2].title}</h4>
-                    </div>
-                    
-                    {hoveredIndex === 2 && (
-                      <p className="text-xs text-gray-200 animate-in fade-in duration-300" data-testid="description-amenity-2">
-                        {amenities[2].description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Cancha Deportiva - Wide */}
-            <div 
-              className="lg:col-span-2 scroll-reveal"
-              ref={(el) => revealRefs.current[4] = el}
-              onMouseMove={(e) => handleMouseMove(e, 3)}
-              onMouseLeave={() => { handleMouseLeave(3); setHoveredIndex(null); }}
-              onMouseEnter={() => setHoveredIndex(3)}
-              data-testid="card-amenity-3"
-            >
-              <div className="relative rounded-xl overflow-hidden group cursor-pointer h-72">
-                <div 
-                  ref={(el) => parallaxRefs.current[3] = el}
-                  className="w-full h-full transition-transform duration-300 ease-out"
-                >
-                  <img 
-                    src={amenities[3].image} 
-                    alt={amenities[3].title}
-                    className="w-full h-full object-cover"
-                    data-testid="image-amenity-3"
-                  />
-                </div>
-                
-                <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
-                
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="glass-card rounded-lg p-5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <Sparkles className="w-5 h-5 text-primary" />
-                        <h4 className="font-display text-lg text-white" data-testid="title-amenity-3">{amenities[3].title}</h4>
+                        <h3 className="font-display-bold text-xl text-white" data-testid={`title-amenity-${index}`}>
+                          {amenity.title}
+                        </h3>
                       </div>
                       
-                      {hoveredIndex === 3 && (
-                        <div className="glass-card rounded-full px-3 py-1 animate-in fade-in duration-300">
-                          <span className="text-xs text-primary font-semibold">PROFESIONAL</span>
+                      <p className="text-gray-200 mb-3 leading-relaxed text-sm" data-testid={`description-amenity-${index}`}>
+                        {amenity.description}
+                      </p>
+                      
+                      {hoveredIndex === index && (
+                        <div className="grid grid-cols-1 gap-2 animate-in fade-in duration-300">
+                          {amenity.features.map((feature, idx) => (
+                            <div key={idx} className="flex items-center text-xs text-gray-300">
+                              <Star className="w-3 h-3 mr-2 text-primary fill-current" />
+                              {feature}
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>
-                    
-                    {hoveredIndex === 3 && (
-                      <p className="text-sm text-gray-200 mt-3 animate-in fade-in duration-300" data-testid="description-amenity-3">
-                        {amenities[3].description}
-                      </p>
-                    )}
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
 
           </div>
         </div>
 
-        {/* Premium Features Carousel */}
+        {/* Premium Features Enhanced */}
         <div 
           className="scroll-reveal"
           ref={(el) => revealRefs.current[5] = el}
         >
-          <h3 className="font-display text-3xl text-center mb-12 text-foreground signature-underline">
+          <h3 className="font-display text-3xl text-center mb-16 text-foreground signature-underline">
             Características Adicionales
           </h3>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {additionalFeatures.map((feature, index) => {
-              const IconComponent = feature.icon;
-              return (
-                <div 
-                  key={index}
-                  className="glass-card rounded-xl p-6 text-center hover-tilt group cursor-pointer"
-                  data-testid={`additional-feature-${index}`}
-                >
-                  <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <IconComponent className="w-8 h-8 text-primary mx-auto" />
+          {/* Background Container */}
+          <div className="bg-muted/30 rounded-3xl p-8 lg:p-12">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
+              {additionalFeatures.map((feature, index) => {
+                const IconComponent = feature.icon;
+                return (
+                  <div 
+                    key={index}
+                    className="group cursor-pointer"
+                    data-testid={`additional-feature-${index}`}
+                  >
+                    {/* Icon Container with Subtle Background */}
+                    <div className="bg-background/60 backdrop-blur-sm rounded-2xl p-6 text-center hover-elevate transition-all duration-300 group-hover:bg-primary/5 border border-border/50">
+                      <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <div className="w-12 h-12 rounded-full bg-primary/10 mx-auto flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                          <IconComponent className="w-6 h-6 text-primary" />
+                        </div>
+                      </div>
+                      <p className="text-sm font-semibold text-foreground leading-tight" data-testid={`feature-title-${index}`}>
+                        {feature.title}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-sm font-semibold text-foreground leading-tight" data-testid={`feature-title-${index}`}>
-                    {feature.title}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
