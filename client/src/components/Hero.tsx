@@ -76,7 +76,7 @@ export default function Hero() {
       </div>
 
       {/* Editorial Layout Container */}
-      <div className="relative z-10 min-h-screen flex items-center">
+      <div className="relative z-10 min-h-screen flex items-center py-24 lg:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             
@@ -133,7 +133,7 @@ export default function Hero() {
                 
                 {/* Premium Stats Chips with Enhanced Spacing */}
                 <div className="space-y-6">
-                  <div className="glass-card rounded-xl p-8 hover-tilt group" data-testid="metric-terrenos">
+                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group" data-testid="metric-terrenos">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-terrenos-count">82</div>
@@ -147,7 +147,7 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  <div className="glass-card rounded-xl p-8 hover-tilt group" data-testid="metric-casas">
+                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group" data-testid="metric-casas">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-casas-count">5</div>
@@ -161,7 +161,7 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  <div className="glass-card rounded-xl p-8 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
+                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-4xl font-display-bold text-primary mb-1" data-testid="text-periferico-time">3 min</div>

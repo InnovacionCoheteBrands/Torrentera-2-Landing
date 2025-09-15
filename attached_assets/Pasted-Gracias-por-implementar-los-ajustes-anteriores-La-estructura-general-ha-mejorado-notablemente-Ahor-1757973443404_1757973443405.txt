@@ -1,0 +1,50 @@
+Gracias por implementar los ajustes anteriores. La estructura general ha mejorado notablemente. Ahora, enfoquémonos en los detalles finos para llevar el diseño al siguiente nivel de calidad.
+
+Revisión y Nuevos Ajustes:
+1. Hero Section (Sección Principal - 0:00)
+Problema: Los módulos informativos de la derecha ("Terrenos Disponibles", "Casas Modelo", "3 min") tienen un fondo con una opacidad muy alta, lo que crea una distracción visual y compite con la imagen principal.
+
+Instrucción:
+
+Reduce la opacidad del background de esos tres módulos a un 15-20%. El objetivo es que se integren sutilmente con la imagen de fondo, no que la dominen.
+
+Ajusta el padding vertical del contenedor principal del Hero Section para asegurar que haya suficiente espacio entre el menú de navegación y el contenido, y entre el contenido y la flecha de scroll.
+
+2. Sección "El Corazón de Huentitán" (0:08)
+Problema: Los elementos de la lista ("Ubicación Privilegiada", "Inversión Inteligente", etc.) están demasiado separados verticalmente, lo que rompe la sensación de que pertenecen a un mismo grupo.
+
+Instrucción:
+
+Disminuye el margin-bottom de cada elemento de la lista en un 40-50%. Esto compactará la sección, mejorando la escaneabilidad y la cohesión visual. El espacio negativo debe ser equilibrado.
+
+3. Sección de Amenidades (0:27)
+Problema: Aunque las tarjetas ya están en una grid, el texto dentro de ellas no tiene suficiente padding y se siente apretado contra los bordes.
+
+Instrucción:
+
+Aumenta el padding interior de las tarjetas de amenidades (especialmente el padding-left y padding-right) para que el contenido respire. Sugiero un mínimo de 24px o 1.5rem.
+
+Estandariza el tamaño de la tipografía entre el título y el párrafo de las tarjetas para mejorar la consistencia visual.
+
+4. Sección de Propiedades (0:40)
+Problema: Los botones de filtro ("Ver Todos", "Casas", "Terrenos") son muy pequeños y carecen de un estado visual claro que indique cuál está activo.
+
+Instrucción:
+
+Aumenta el tamaño de los botones de filtro para mejorar la usabilidad, especialmente en dispositivos táctiles.
+
+Implementa un estado :active o .is-active claro. El filtro seleccionado debe tener un estilo distintivo, por ejemplo, un fondo sólido dorado y texto púrpura, mientras que los inactivos pueden ser botones fantasma.
+
+Mejora la card de "Casas Torrentera 2": La lista de características y la imagen se sienten como dos elementos separados. Unifica el diseño colocando la lista de características debajo del título "Casas Torrentera 2" y no al lado de la imagen, para un flujo de lectura vertical más natural.
+
+5. Sección de Contacto (0:51)
+Problema: En el formulario, los campos de "Información Personal" están desalineados y el diseño general es muy básico.
+
+Instrucción:
+
+Aplica la grid de dos columnas de manera consistente. Asegúrate de que la columna del formulario ("¡Hablemos!") y la columna de información de contacto ("¡Visítanos y Conoce el Proyecto!") tengan el mismo ancho y estén perfectamente alineadas en la parte superior.
+
+Mejora el UI del formulario. Añade un borde sutil a los campos de texto (input) y un estado :focus (por ejemplo, el borde cambia a color dorado) para mejorar la retroalimentación visual del usuario.
+
+Estos ajustes finales se centran en refinar el espaciado, la consistencia y la micro-interacción, elementos clave que marcan la diferencia entre un buen diseño y uno excelente.
+
