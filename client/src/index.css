@@ -521,6 +521,335 @@
     transition-delay: 0.1s;
   }
 
+  /* ===== SOPHISTICATED MICRO-INTERACTIONS ===== */
+  
+  /* Magnetic Button Effect */
+  @media (hover: hover) and (pointer: fine) {
+    .magnetic {
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .magnetic:hover {
+      transform: scale(1.02);
+    }
+    
+    .magnetic-strong {
+      transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+    }
+    
+    .magnetic-strong:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.15),
+        0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+  }
+  
+  /* Breathing Effect for Form Fields */
+  .breathing {
+    position: relative;
+  }
+  
+  .breathing::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, 
+      hsl(var(--primary) / 0.5), 
+      hsl(var(--secondary) / 0.3),
+      hsl(var(--primary) / 0.5)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    animation: breathe-pulse 3s ease-in-out infinite;
+  }
+  
+  .breathing:focus-within::before {
+    opacity: 1;
+  }
+  
+  @keyframes breathe-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.02); opacity: 0.6; }
+  }
+  
+  /* Floating Label Animation */
+  .floating-label {
+    position: relative;
+  }
+  
+  .floating-label label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+  
+  .floating-label input:focus + label,
+  .floating-label input:not(:placeholder-shown) + label,
+  .floating-label textarea:focus + label,
+  .floating-label textarea:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 8px;
+    font-size: 0.75rem;
+    color: hsl(var(--primary));
+    background: hsl(var(--background));
+    padding: 0 6px;
+    transform: translateY(0);
+  }
+  
+  /* Intelligent Hover Cards */
+  .hover-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hover-reveal .reveal-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.7) 50%,
+      transparent 100%
+    );
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 2rem;
+    padding-top: 4rem;
+  }
+  
+  .hover-reveal:hover .reveal-content {
+    transform: translateY(0);
+  }
+  
+  .hover-reveal .reveal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .hover-reveal:hover .reveal-overlay {
+    opacity: 1;
+  }
+  
+  /* Property Card Advanced Hover */
+  .property-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+  
+  .property-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.1),
+      0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .property-card .property-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+      hsl(var(--card)) 0%,
+      hsl(var(--card) / 0.95) 60%,
+      transparent 100%
+    );
+    transform: translateY(50%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 1.5rem;
+    padding-top: 3rem;
+  }
+  
+  .property-card:hover .property-info {
+    transform: translateY(0);
+  }
+  
+  /* Button Loading States */
+  .btn-loading {
+    position: relative;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .btn-loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.3), 
+      transparent
+    );
+    animation: loading-shimmer 1.5s infinite;
+  }
+  
+  @keyframes loading-shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  
+  .btn-success {
+    background: hsl(var(--accent)) !important;
+    animation: success-pulse 0.6s ease-out;
+  }
+  
+  @keyframes success-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  
+  /* Validation Micro-Animations */
+  .input-error {
+    animation: shake 0.5s ease-in-out;
+    border-color: hsl(var(--destructive)) !important;
+  }
+  
+  .input-success {
+    animation: success-glow 0.8s ease-out;
+    border-color: hsl(var(--accent)) !important;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+  }
+  
+  @keyframes success-glow {
+    0% { 
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0.5);
+    }
+    50% { 
+      box-shadow: 0 0 0 8px hsl(var(--accent) / 0.2);
+    }
+    100% { 
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0);
+    }
+  }
+  
+  /* Amenity Card Depth Effects */
+  .amenity-card {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .amenity-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.1), 
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  
+  .amenity-card:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.03);
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.15),
+      0 12px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .amenity-card:hover::before {
+    opacity: 1;
+  }
+  
+  .amenity-card .amenity-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .amenity-card:hover .amenity-overlay {
+    opacity: 1;
+  }
+  
+  /* Progress Indicators */
+  .progress-bar {
+    position: relative;
+    background: hsl(var(--muted));
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, 
+      hsl(var(--primary)), 
+      hsl(var(--secondary))
+    );
+    transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+  
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.3), 
+      transparent
+    );
+    animation: progress-shine 2s infinite;
+  }
+  
+  @keyframes progress-shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  /* Respect user preference for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .magnetic,
+    .magnetic-strong,
+    .breathing,
+    .floating-label label,
+    .hover-reveal .reveal-content,
+    .property-card,
+    .amenity-card,
+    .btn-loading::before,
+    .progress-fill {
+      transition: none !important;
+      animation: none !important;
+    }
+    
+    .breathing::before {
+      animation: none !important;
+    }
+  }
+
   .timeline-node-stagger-1.scroll-reveal {
     transition-delay: 0.3s;
   }

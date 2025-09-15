@@ -1,11 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import aerialImage from "@assets/F-Exterior 1.0 noche_1757796330139.png";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const magneticRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [magneticPositions, setMagneticPositions] = useState<{ x: number; y: number }[]>([{x: 0, y: 0}, {x: 0, y: 0}]);
 
   const handleContactClick = () => {
     const contactSection = document.getElementById('contacto');
@@ -17,6 +19,41 @@ export default function Hero() {
     amenitiesSection?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Magnetic button effect
+  const handleMouseMove = (e: MouseEvent, buttonIndex: number) => {
+    const button = magneticRefs.current[buttonIndex];
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    const deltaX = e.clientX - centerX;
+    const deltaY = e.clientY - centerY;
+    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    
+    // Attraction radius
+    const attractionRadius = 100;
+    
+    if (distance < attractionRadius) {
+      const strength = (attractionRadius - distance) / attractionRadius;
+      const magneticX = deltaX * strength * 0.15;
+      const magneticY = deltaY * strength * 0.15;
+      
+      setMagneticPositions(prev => {
+        const newPositions = [...prev];
+        newPositions[buttonIndex] = { x: magneticX, y: magneticY };
+        return newPositions;
+      });
+    } else {
+      setMagneticPositions(prev => {
+        const newPositions = [...prev];
+        newPositions[buttonIndex] = { x: 0, y: 0 };
+        return newPositions;
+      });
+    }
+  };
+
   useEffect(() => {
     // Parallax Effect
     const handleScroll = () => {
@@ -25,6 +62,13 @@ export default function Hero() {
         const speed = 0.5;
         parallaxRef.current.style.transform = `translateY(${scrolled * speed}px)`;
       }
+    };
+
+    // Magnetic buttons global mouse listener
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      magneticRefs.current.forEach((_, index) => {
+        handleMouseMove(e, index);
+      });
     };
 
     // Scroll Reveal Effect
@@ -49,9 +93,11 @@ export default function Hero() {
     });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
       observer.disconnect();
     };
   }, []);
@@ -96,23 +142,33 @@ export default function Hero() {
                   Regresa al lugar donde creciste y empieza a construir nuevas historias junto a las personas que más amas
                 </p>
 
-                {/* Premium CTAs with Clear Hierarchy */}
+                {/* Magnetic Premium CTAs with Clear Hierarchy */}
                 <div className="flex flex-col sm:flex-row gap-4 mb-8">
                   <Button 
+                    ref={(el) => magneticRefs.current[0] = el}
                     size="lg" 
                     onClick={handleContactClick}
                     data-testid="button-contact-hero"
-                    className="bg-primary hover:bg-primary/90 text-white text-lg font-semibold tracking-tight border border-primary-border"
+                    className="bg-primary hover:bg-primary/90 text-white text-lg font-semibold tracking-tight border border-primary-border magnetic-strong"
+                    style={{
+                      transform: `translate(${magneticPositions[0]?.x || 0}px, ${magneticPositions[0]?.y || 0}px)`,
+                      transition: 'transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }}
                   >
                     Solicitar Información
                   </Button>
                   
                   <Button 
+                    ref={(el) => magneticRefs.current[1] = el}
                     size="lg" 
                     variant="ghost" 
                     onClick={handleInfoClick}
                     data-testid="button-info-hero"
-                    className="border-2 border-primary text-primary hover:bg-primary/10 text-lg font-semibold tracking-tight backdrop-blur-sm"
+                    className="border-2 border-primary text-primary hover:bg-primary/10 text-lg font-semibold tracking-tight backdrop-blur-sm magnetic"
+                    style={{
+                      transform: `translate(${magneticPositions[1]?.x || 0}px, ${magneticPositions[1]?.y || 0}px)`,
+                      transition: 'transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }}
                   >
                     Ver Amenidades
                   </Button>

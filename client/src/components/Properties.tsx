@@ -147,7 +147,7 @@ export default function Properties() {
           </div>
         </div>
 
-        {/* Vertical Property Cards */}
+        {/* Enhanced Property Cards with Intelligent Hover */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
           {filteredProperties.map((property, index) => (
             <div 
@@ -155,12 +155,12 @@ export default function Properties() {
               className="scroll-reveal"
               ref={(el) => revealRefs.current[index + 2] = el}
             >
-              <Card className="overflow-hidden hover-tilt group relative">
+              <Card className="property-card overflow-hidden group relative hover-reveal">
                 
                 {/* Highlight Badge */}
                 {property.highlight && (
-                  <div className="absolute top-4 right-4 z-10">
-                    <div className="glass-card rounded-full px-3 py-1 hairline-gold">
+                  <div className="absolute top-4 right-4 z-20">
+                    <div className="glass-card rounded-full px-3 py-1 hairline-gold transition-all duration-300 group-hover:scale-110">
                       <div className="flex items-center space-x-1">
                         <Star className="w-3 h-3 text-primary fill-current" />
                         <span className="text-xs font-semibold text-primary tracking-wide">DESTACADO</span>
@@ -169,57 +169,79 @@ export default function Properties() {
                   </div>
                 )}
 
-                {/* Image at Top */}
-                <div className="relative">
+                {/* Enhanced Image with Reveal Content */}
+                <div className="relative h-64">
                   <img 
                     src={property.type === "casa" ? houseImage : lotImage} 
                     alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     data-testid={`image-${property.type}`}
                   />
                   
-                  {/* Image Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  {/* Reveal Overlay */}
+                  <div className="reveal-overlay"></div>
                   
                   {/* Available Badge on Image */}
-                  <div className="absolute bottom-4 left-4">
+                  <div className="absolute bottom-4 left-4 z-10">
                     <Badge 
-                      className="bg-primary/90 text-primary-foreground border-0"
+                      className="bg-primary/90 text-primary-foreground border-0 transition-all duration-300 group-hover:bg-primary group-hover:scale-105"
                       data-testid={`badge-available-${property.type}`}
                     >
                       {property.available} Disponibles
                     </Badge>
                   </div>
+                  
+                  {/* Reveal Content on Hover */}
+                  <div className="reveal-content">
+                    <div className="text-white space-y-4">
+                      <h4 className="text-lg font-semibold text-white">
+                        {property.construction ? 'Características Premium' : 'Ventajas del Terreno'}
+                      </h4>
+                      <div className="grid grid-cols-1 gap-2 text-sm">
+                        {property.features.slice(0, 4).map((feature, idx) => (
+                          <div key={idx} className="flex items-center space-x-2">
+                            <Check className="w-3 h-3 text-primary flex-shrink-0" />
+                            <span className="text-gray-200">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                      {property.construction && (
+                        <div className="pt-2 border-t border-white/20">
+                          <p className="text-primary text-sm font-medium">{property.construction}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <CardContent className="p-8">
                   
-                  {/* Title Section - Left Aligned with Better Spacing */}
+                  {/* Enhanced Title Section with Hover States */}
                   <div className="mb-8">
                     <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
                         {property.type === "casa" ? (
-                          <Home className="w-5 h-5 text-primary" />
+                          <Home className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
                         ) : (
-                          <Square className="w-5 h-5 text-primary" />
+                          <Square className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
                         )}
                       </div>
-                      <span className="text-xs font-medium text-muted-foreground tracking-wide uppercase">
+                      <span className="text-xs font-medium text-muted-foreground tracking-wide uppercase transition-colors duration-300 group-hover:text-foreground">
                         {property.type === "casa" ? "Casa Modelo" : "Terreno Residencial"}
                       </span>
                     </div>
 
-                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-4 tracking-tight">
+                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-4 tracking-tight transition-colors duration-300 group-hover:text-primary">
                       {property.title}
                     </h3>
 
                     <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                      <div className="flex items-center">
+                      <div className="flex items-center transition-colors duration-300 group-hover:text-foreground">
                         <Square className="w-4 h-4 mr-2 text-primary" />
                         <span className="font-medium">{property.size}</span>
                       </div>
                       {property.construction && (
-                        <div className="flex items-center">
+                        <div className="flex items-center transition-colors duration-300 group-hover:text-foreground">
                           <Home className="w-4 h-4 mr-2 text-primary" />
                           <span className="font-medium">{property.construction}</span>
                         </div>
@@ -227,36 +249,36 @@ export default function Properties() {
                     </div>
                   </div>
 
-                  {/* Features in Two Columns - Clear Vertical Flow */}
+                  {/* Enhanced Features with Hover Effects */}
                   <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-10">
                     {property.features.map((feature, featureIndex) => (
                       <div 
                         key={featureIndex} 
-                        className="flex items-start text-sm text-foreground"
+                        className="flex items-start text-sm text-foreground transition-all duration-300 group-hover:text-primary group-hover:bg-primary/5 rounded-md p-2 -m-2"
                         data-testid={`feature-${property.type}-${featureIndex}`}
                       >
-                        <Check className="w-4 h-4 mr-2 text-primary flex-shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 mr-2 text-primary flex-shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
                         <span className="font-medium leading-tight">{feature}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Bottom Section - Price Left, Button Right */}
-                  <div className="flex items-end justify-between pt-6 border-t border-border">
+                  {/* Enhanced Bottom Section with Magnetic Button */}
+                  <div className="flex items-end justify-between pt-6 border-t border-border transition-colors duration-300 group-hover:border-primary/20">
                     <div className="text-left">
-                      <div className="font-display-bold text-3xl text-primary mb-1" data-testid={`price-${property.type}`}>
+                      <div className="font-display-bold text-3xl text-primary mb-1 transition-all duration-300 group-hover:scale-105" data-testid={`price-${property.type}`}>
                         {property.price}
                       </div>
-                      <div className="text-sm text-muted-foreground">MXN</div>
+                      <div className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground">MXN</div>
                     </div>
                     
                     <Button 
                       size="lg"
                       onClick={() => handleMoreInfo(property.type)}
                       data-testid={`button-info-${property.type}`}
-                      className="font-semibold"
+                      className="font-semibold magnetic-strong transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-secondary group-hover:to-primary"
                     >
-                      Más Información
+                      <span className="transition-transform duration-300 group-hover:scale-105">Más Información</span>
                     </Button>
                   </div>
 
