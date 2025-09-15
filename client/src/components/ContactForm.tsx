@@ -112,11 +112,11 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* COLUMNA IZQUIERDA: Formulario */}
-          <div className="space-y-8">
+          <div className="space-y-8 w-full">
             {/* Título principal del formulario */}
-            <div className="text-left">
+            <div className="text-left h-[120px]">
               <h3 className="text-3xl font-bold text-foreground mb-4 signature-underline">
                 ¡Hablemos!
               </h3>
@@ -126,7 +126,7 @@ export default function ContactForm() {
             </div>
 
             {/* Progress Indicator */}
-            <div className="glass-card p-6 rounded-2xl">
+            <div className="bg-muted/20 border border-muted/30 p-6 rounded-xl">
               <div className="flex items-center justify-between mb-4">
                 <span className="font-display text-lg text-foreground">Paso {currentStep} de 2</span>
                 <span className="text-sm text-muted-foreground">
@@ -144,12 +144,12 @@ export default function ContactForm() {
               </div>
             </div>
 
-            <Card className="shadow-2xl glass-card">
+            <Card className="shadow-xl border-muted/30 bg-card">
               <CardHeader>
-                <CardTitle className="text-xl font-semibold text-card-foreground">
+                <CardTitle className="text-2xl font-semibold text-card-foreground">
                   {currentStep === 1 ? 'Información Personal' : 'Tus Preferencias'}
                 </CardTitle>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-muted-foreground mt-1">
                   {currentStep === 1 
                     ? 'Completa tus datos para que podamos contactarte'
                     : 'Selecciona el tipo de propiedad que mejor se adapte a tus necesidades'
@@ -157,13 +157,13 @@ export default function ContactForm() {
                 </p>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-8">
+                <form onSubmit={handleSubmit} className="space-y-6">
                   {currentStep === 1 ? (
                     /* Paso 1: Información Básica */
-                    <div className="space-y-6 scroll-reveal-scale">
-                      <div className="space-y-4">
-                        <Label htmlFor="nombre" className="flex items-center space-x-2 text-lg font-medium text-foreground">
-                          <Users className="w-5 h-5 text-primary" />
+                    <div className="space-y-5">
+                      <div className="space-y-3">
+                        <Label htmlFor="nombre" className="flex items-center space-x-2 text-base font-medium text-foreground">
+                          <Users className="w-4 h-4 text-primary" />
                           <span>¿Cómo te llamas?</span>
                         </Label>
                         <Input
@@ -173,14 +173,14 @@ export default function ContactForm() {
                           onChange={(e) => handleInputChange('nombre', e.target.value)}
                           placeholder="Tu nombre completo"
                           required
-                          className="text-lg p-4 border-2 focus:border-primary"
+                          className="text-lg px-4 py-3 h-auto border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border"
                           data-testid="input-nombre"
                         />
                       </div>
 
-                      <div className="space-y-4">
-                        <Label htmlFor="email" className="flex items-center space-x-2 text-lg font-medium text-foreground">
-                          <Mail className="w-5 h-5 text-primary" />
+                      <div className="space-y-3">
+                        <Label htmlFor="email" className="flex items-center space-x-2 text-base font-medium text-foreground">
+                          <Mail className="w-4 h-4 text-primary" />
                           <span>¿Cuál es tu correo electrónico?</span>
                         </Label>
                         <Input
@@ -190,14 +190,14 @@ export default function ContactForm() {
                           onChange={(e) => handleInputChange('email', e.target.value)}
                           placeholder="tu@email.com"
                           required
-                          className="text-lg p-4 border-2 focus:border-primary"
+                          className="text-lg px-4 py-3 h-auto border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border"
                           data-testid="input-email"
                         />
                       </div>
 
-                      <div className="space-y-4">
-                        <Label htmlFor="telefono" className="flex items-center space-x-2 text-lg font-medium text-foreground">
-                          <Phone className="w-5 h-5 text-primary" />
+                      <div className="space-y-3">
+                        <Label htmlFor="telefono" className="flex items-center space-x-2 text-base font-medium text-foreground">
+                          <Phone className="w-4 h-4 text-primary" />
                           <span>¿Tu número de teléfono?</span>
                         </Label>
                         <Input
@@ -207,20 +207,20 @@ export default function ContactForm() {
                           onChange={(e) => handleInputChange('telefono', e.target.value)}
                           placeholder="(33) 1234-5678"
                           required
-                          className="text-lg p-4 border-2 focus:border-primary"
+                          className="text-lg px-4 py-3 h-auto border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border"
                           data-testid="input-telefono"
                         />
                       </div>
                     </div>
                   ) : (
                     /* Paso 2: Intereses y Preferencias */
-                    <div className="space-y-8 scroll-reveal-scale">
-                      <div className="space-y-6">
-                        <h3 className="text-xl font-semibold text-foreground mb-4">
+                    <div className="space-y-6">
+                      <div className="space-y-5">
+                        <h3 className="text-lg font-semibold text-foreground">
                           ¿Qué te interesa más de Torrentera 2?
                         </h3>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {[
                             { value: 'casa', label: 'Casa Modelo', icon: Home, desc: 'Lista para habitar' },
                             { value: 'terreno', label: 'Terreno', icon: MapPin, desc: 'Para construir a tu gusto' },
@@ -232,10 +232,10 @@ export default function ContactForm() {
                               <div
                                 key={option.value}
                                 onClick={() => handleInputChange('interes', option.value)}
-                                className={`p-6 rounded-xl border-2 cursor-pointer transition-all duration-300 hover-elevate ${
+                                className={`p-5 rounded-xl border cursor-pointer transition-all duration-300 hover-elevate ${
                                   formData.interes === option.value 
-                                    ? 'border-primary bg-primary/10' 
-                                    : 'border-border hover:border-primary/50'
+                                    ? 'border-primary bg-primary/10 ring-2 ring-primary/20' 
+                                    : 'border-border/50 hover:border-primary/50 bg-card'
                                 }`}
                                 data-testid={`option-${option.value}`}
                               >
@@ -250,9 +250,9 @@ export default function ContactForm() {
                         </div>
                       </div>
 
-                      <div className="space-y-4">
-                        <Label htmlFor="mensaje" className="flex items-center space-x-2 text-lg font-medium text-foreground">
-                          <MessageCircle className="w-5 h-5 text-primary" />
+                      <div className="space-y-3">
+                        <Label htmlFor="mensaje" className="flex items-center space-x-2 text-base font-medium text-foreground">
+                          <MessageCircle className="w-4 h-4 text-primary" />
                           <span>¿Algo más que quieras contarnos?</span>
                         </Label>
                         <Textarea
@@ -260,7 +260,7 @@ export default function ContactForm() {
                           value={formData.mensaje}
                           onChange={(e) => handleInputChange('mensaje', e.target.value)}
                           placeholder="Cuéntanos sobre tu proyecto ideal, presupuesto, timeframe, o cualquier pregunta específica..."
-                          className="min-h-32 text-lg p-4 border-2 focus:border-primary"
+                          className="min-h-32 text-lg px-4 py-3 border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border resize-none"
                           data-testid="textarea-mensaje"
                         />
                       </div>
@@ -268,7 +268,7 @@ export default function ContactForm() {
                   )}
 
                   {/* Navigation Buttons */}
-                  <div className="flex space-x-4 pt-6">
+                  <div className="flex space-x-4 pt-4">
                     {currentStep > 1 && (
                       <Button
                         type="button"
@@ -321,9 +321,9 @@ export default function ContactForm() {
           </div>
 
           {/* COLUMNA DERECHA: Información de Contacto */}
-          <div className="space-y-8">
+          <div className="space-y-8 w-full">
             {/* Título principal de la columna derecha */}
-            <div className="text-left">
+            <div className="text-left h-[120px]">
               <h3 className="text-3xl font-bold text-foreground mb-4 signature-underline">
                 ¡Visítanos y Conoce el Proyecto!
               </h3>
@@ -340,7 +340,7 @@ export default function ContactForm() {
                 return (
                   <div 
                     key={index} 
-                    className={`flex items-start space-x-4 p-6 rounded-xl border border-border hover-elevate transition-all duration-300 ${contact.action ? 'cursor-pointer' : ''}`}
+                    className={`flex items-start space-x-4 p-6 rounded-xl border border-muted/30 bg-card hover-elevate transition-all duration-300 ${contact.action ? 'cursor-pointer' : ''}`}
                     onClick={contact.action ? () => window.open(contact.action, '_blank') : undefined}
                     data-testid={`contact-${index}`}
                   >
@@ -359,7 +359,7 @@ export default function ContactForm() {
             </div>
 
             {/* Servicios y beneficios */}
-            <div className="bg-secondary/5 border border-secondary/20 rounded-xl p-8">
+            <div className="bg-muted/20 border border-muted/30 rounded-xl p-8">
               <h4 className="font-bold text-xl mb-4 text-foreground">
                 Nuestros Servicios
               </h4>
