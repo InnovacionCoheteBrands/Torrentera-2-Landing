@@ -4,6 +4,7 @@ import LocationBenefits from "@/components/LocationBenefits";
 import ResortCarousel from "@/components/ResortCarousel";
 import Amenities from "@/components/Amenities";
 import Properties from "@/components/Properties";
+import FAQ from "@/components/FAQ";
 import InvestmentCalculator from "@/components/InvestmentCalculator";
 import ContactForm from "@/components/ContactForm";
 
@@ -18,6 +19,7 @@ export default function Home() {
         <ResortCarousel />
         <Amenities />
         <Properties />
+        <FAQ />
         <InvestmentCalculator />
         <ContactForm />
       </main>

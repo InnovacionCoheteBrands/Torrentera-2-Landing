@@ -1,45 +1,265 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExpandableCard } from "@/components/ui/expandable-card";
+import ImageGallery from "@/components/ui/image-gallery";
+import { LightboxModal } from "@/components/ui/lightbox-modal";
 import { useState, useRef, useEffect } from "react";
-import { Home, Square, Check, Star } from "lucide-react";
+import { 
+  Home, Square, Check, Star, MapPin, DollarSign, Calendar, 
+  Ruler, Car, Wifi, Shield, TreePine, ChevronRight, 
+  CreditCard, PiggyBank, TrendingUp, FileText, Eye, Heart 
+} from "lucide-react";
+import type { PropertyDetail, PropertyImage, PropertySpecification, FinancingOption } from "@shared/schema";
+
+// Import images
 import houseImage from "@assets/house-torrentera.png";
 import lotImage from "@assets/aerial-torrentera.png";
+import poolImage from "@assets/pool-torrentera.png";
+import gymImage from "@assets/gym-torrentera.png";
+import playgroundImage from "@assets/playground-torrentera.png";
+import sportsImage from "@assets/sports-torrentera.png";
 
-interface Property {
-  type: "casa" | "terreno";
-  title: string;
-  size: string;
-  construction?: string;
-  features: string[];
-  price: string;
-  available: number;
-  highlight?: boolean;
-}
-
-const properties: Property[] = [
+// Progressive Disclosure Property Data with Rich Details
+const propertyDetails: PropertyDetail[] = [
   {
+    id: "casa-modelo",
     type: "casa",
     title: "Casas Torrentera 2",
+    subtitle: "Casas modelo con acabados premium",
+    basePrice: 2950000,
+    priceRange: { min: 2950000, max: 3450000 },
     size: "95-127m²",
-    construction: "130m² construcción", 
+    constructionArea: "130m² construcción",
+    lotSize: "95-127m²",
     features: ["2-3 Recámaras", "2.5 Baños", "Sala-Comedor", "Cocina Integral", "Patio Trasero", "Estacionamiento"],
-    price: "Desde $2,950,000",
-    available: 5,
-    highlight: true
+    images: [
+      {
+        id: "house-1",
+        url: houseImage,
+        thumbnail: houseImage,
+        alt: "Casa modelo Torrentera 2 - Vista principal",
+        caption: "Fachada moderna con acabados de primera calidad",
+        isPrimary: true
+      },
+      {
+        id: "house-2",
+        url: poolImage,
+        thumbnail: poolImage,
+        alt: "Alberca resort del desarrollo",
+        caption: "Área común: alberca de diseño contemporáneo"
+      },
+      {
+        id: "house-3",
+        url: gymImage,
+        thumbnail: gymImage,
+        alt: "Gimnasio premium",
+        caption: "Área común: gimnasio con equipamiento moderno"
+      },
+      {
+        id: "house-4",
+        url: playgroundImage,
+        thumbnail: playgroundImage,
+        alt: "Área de juegos infantiles",
+        caption: "Área común: espacio seguro para niños"
+      }
+    ],
+    specifications: [
+      {
+        category: "Dimensiones",
+        items: [
+          { label: "Terreno", value: "95-127m²", icon: "square" },
+          { label: "Construcción", value: "130m²", icon: "home" },
+          { label: "Frente", value: "7-9 metros", icon: "ruler" }
+        ]
+      },
+      {
+        category: "Distribución",
+        items: [
+          { label: "Recámaras", value: "2-3", icon: "bed" },
+          { label: "Baños", value: "2.5", icon: "bath" },
+          { label: "Estacionamiento", value: "1 auto", icon: "car" },
+          { label: "Patio trasero", value: "Incluido", icon: "tree-pine" }
+        ]
+      },
+      {
+        category: "Acabados",
+        items: [
+          { label: "Cocina", value: "Integral", icon: "chef-hat" },
+          { label: "Pisos", value: "Porcelanato", icon: "square" },
+          { label: "Ventanas", value: "Aluminio", icon: "window" },
+          { label: "Pintura", value: "Vinílica", icon: "paint-bucket" }
+        ]
+      }
+    ],
+    description: "Nuestras casas modelo combinan diseño contemporáneo con funcionalidad premium. Cada residencia está cuidadosamente planificada para maximizar el espacio y la comodidad, con acabados de primera calidad y distribución inteligente que se adapta al estilo de vida moderno.",
+    highlights: [
+      "Diseño arquitectónico contemporáneo",
+      "Acabados de primera calidad",
+      "Cocina integral totalmente equipada",
+      "Patio trasero privado",
+      "Estacionamiento techado",
+      "Ubicación privilegiada"
+    ],
+    location: {
+      neighborhood: "Huentitán El Alto",
+      coordinates: { lat: 20.7167, lng: -103.2833 },
+      nearbyLandmarks: ["Arena Guadalajara (5 min)", "Zoológico de Guadalajara (3 min)", "Universidad de Guadalajara (15 min)"]
+    },
+    availability: {
+      total: 5,
+      available: 5,
+      reserved: 0,
+      sold: 0
+    },
+    deliveryDate: "Inmediata",
+    propertyTax: 18500,
+    maintenanceFee: 850
   },
   {
+    id: "terreno-residencial",
     type: "terreno",
     title: "Terrenos Residenciales",
+    subtitle: "Lotes premium listos para construir",
+    basePrice: 890000,
+    priceRange: { min: 890000, max: 1450000 },
     size: "120-200m²",
+    lotSize: "120-200m²",
     features: ["Servicios Completos", "Listo para Construir", "Acceso Pavimentado", "Drenaje", "Electricidad", "Agua Potable"],
-    price: "Desde $890,000",
-    available: 82
+    images: [
+      {
+        id: "lot-1",
+        url: lotImage,
+        thumbnail: lotImage,
+        alt: "Vista aérea terrenos residenciales",
+        caption: "Lotes delimitados con servicios completos",
+        isPrimary: true
+      },
+      {
+        id: "lot-2",
+        url: sportsImage,
+        thumbnail: sportsImage,
+        alt: "Cancha deportiva del desarrollo",
+        caption: "Área común: cancha multiusos profesional"
+      },
+      {
+        id: "lot-3",
+        url: gymImage,
+        thumbnail: gymImage,
+        alt: "Gimnasio comunitario",
+        caption: "Área común: gimnasio premium para residentes"
+      }
+    ],
+    specifications: [
+      {
+        category: "Dimensiones",
+        items: [
+          { label: "Superficie", value: "120-200m²", icon: "square" },
+          { label: "Frente", value: "8-12 metros", icon: "ruler" },
+          { label: "Fondo", value: "15-20 metros", icon: "ruler" }
+        ]
+      },
+      {
+        category: "Servicios",
+        items: [
+          { label: "Agua potable", value: "Disponible", icon: "droplet" },
+          { label: "Drenaje", value: "Instalado", icon: "zap" },
+          { label: "Electricidad", value: "CFE", icon: "zap" },
+          { label: "Internet", value: "Fibra óptica", icon: "wifi" }
+        ]
+      },
+      {
+        category: "Infraestructura",
+        items: [
+          { label: "Calles", value: "Pavimentadas", icon: "road" },
+          { label: "Banquetas", value: "Incluidas", icon: "footprints" },
+          { label: "Alumbrado", value: "LED", icon: "lightbulb" },
+          { label: "Seguridad", value: "24/7", icon: "shield" }
+        ]
+      }
+    ],
+    description: "Terrenos residenciales premium en la zona de mayor crecimiento de Guadalajara. Cada lote cuenta con todos los servicios urbanísticos, documentación en regla y ubicación estratégica cerca de los principales centros de entretenimiento y educación de la ciudad.",
+    highlights: [
+      "Todos los servicios urbanísticos incluidos",
+      "Documentación completamente en regla",
+      "Ubicación estratégica en Huentitán",
+      "Cerca de Arena Guadalajara y Zoológico",
+      "Acceso controlado 24/7",
+      "Lista para construcción inmediata"
+    ],
+    location: {
+      neighborhood: "Huentitán El Alto",
+      coordinates: { lat: 20.7167, lng: -103.2833 },
+      nearbyLandmarks: ["Arena Guadalajara (5 min)", "Zoológico de Guadalajara (3 min)", "Universidad de Guadalajara (15 min)"]
+    },
+    availability: {
+      total: 82,
+      available: 82,
+      reserved: 0,
+      sold: 0
+    },
+    propertyTax: 4200
+  }
+];
+
+// Financing Options Data
+const financingOptions: FinancingOption[] = [
+  {
+    id: "contado",
+    name: "Pago de Contado",
+    downPaymentPercentage: 100,
+    months: 1,
+    interestRate: 0,
+    monthlyPayment: 0,
+    totalPayment: 2950000,
+    totalInterest: 0,
+    benefits: ["15% descuento", "Sin intereses", "Entrega inmediata", "Gastos de escrituración incluidos"]
+  },
+  {
+    id: "credito-12",
+    name: "Crédito a 12 meses",
+    downPaymentPercentage: 30,
+    months: 12,
+    interestRate: 12,
+    monthlyPayment: 215833,
+    totalPayment: 3375000,
+    totalInterest: 425000,
+    benefits: ["Enganche flexible", "Pagos fijos", "Sin penalización por pago anticipado"]
+  },
+  {
+    id: "credito-24",
+    name: "Crédito a 24 meses",
+    downPaymentPercentage: 20,
+    months: 24,
+    interestRate: 15,
+    monthlyPayment: 127500,
+    totalPayment: 3650000,
+    totalInterest: 700000,
+    benefits: ["Mensualidades cómodas", "Enganche mínimo", "Seguro de vida incluido"]
+  },
+  {
+    id: "credito-infonavit",
+    name: "Crédito INFONAVIT",
+    downPaymentPercentage: 10,
+    months: 240,
+    interestRate: 10.45,
+    monthlyPayment: 28750,
+    totalPayment: 6900000,
+    totalInterest: 3950000,
+    benefits: ["Tasa preferencial", "Subsidio gubernamental", "Descuento en seguros", "Apoyo FOVISSSTE"]
   }
 ];
 
 export default function Properties() {
   const [activeFilter, setActiveFilter] = useState<"casas" | "terrenos" | "todos">("todos");
+  const [expandedProperties, setExpandedProperties] = useState<Set<string>>(new Set());
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImages, setLightboxImages] = useState<PropertyImage[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [savedProperties, setSavedProperties] = useState<Set<string>>(new Set());
+  const [activePropertyTab, setActivePropertyTab] = useState<{[key: string]: string}>({});
+  
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const filterRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -50,7 +270,41 @@ export default function Properties() {
     contactSection?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const filteredProperties = properties.filter(property => {
+  const handlePropertyExpand = (propertyId: string, expanded: boolean) => {
+    setExpandedProperties(prev => {
+      const newSet = new Set(prev);
+      if (expanded) {
+        newSet.add(propertyId);
+      } else {
+        newSet.delete(propertyId);
+      }
+      return newSet;
+    });
+  };
+
+  const handleImageGalleryClick = (property: PropertyDetail, imageIndex: number) => {
+    setLightboxImages(property.images);
+    setLightboxIndex(imageIndex);
+    setLightboxOpen(true);
+  };
+
+  const handleSaveProperty = (propertyId: string) => {
+    setSavedProperties(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(propertyId)) {
+        newSet.delete(propertyId);
+      } else {
+        newSet.add(propertyId);
+      }
+      return newSet;
+    });
+  };
+
+  const handleTabChange = (propertyId: string, tab: string) => {
+    setActivePropertyTab(prev => ({ ...prev, [propertyId]: tab }));
+  };
+
+  const filteredProperties = propertyDetails.filter(property => {
     if (activeFilter === "todos") return true;
     if (activeFilter === "casas") return property.type === "casa";
     if (activeFilter === "terrenos") return property.type === "terreno";
@@ -260,149 +514,334 @@ export default function Properties() {
           </div>
         </div>
 
-        {/* Enhanced Property Cards with Intelligent Hover */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-20">
+        {/* Progressive Property Cards with Deep Disclosure */}
+        <div className="space-y-8 mb-20">
           {filteredProperties.map((property, index) => (
             <div 
-              key={property.type}
+              key={property.id}
               className="reveal-3d"
               ref={(el) => revealRefs.current[index + 2] = el}
             >
-              <Card 
-                ref={(el) => cardRefs.current[index] = el}
-                className="property-card overflow-hidden group relative hover-reveal perspective-card gpu-accelerated"
-              >
-                
-                {/* Highlight Badge */}
-                {property.highlight && (
-                  <div className="absolute top-4 right-4 z-20">
-                    <div className="glass-card rounded-full px-3 py-1 hairline-gold transition-all duration-300 group-hover:scale-110">
-                      <div className="flex items-center space-x-1">
-                        <Star className="w-3 h-3 text-primary fill-current" />
-                        <span className="text-xs font-semibold text-primary tracking-wide">DESTACADO</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Enhanced Image with Reveal Content */}
-                <div className="relative h-64">
-                  <img 
-                    src={property.type === "casa" ? houseImage : lotImage} 
-                    alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Terrenos residenciales Torrentera 2"}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    data-testid={`image-${property.type}`}
-                  />
-                  
-                  {/* Reveal Overlay */}
-                  <div className="reveal-overlay"></div>
-                  
-                  {/* Available Badge on Image */}
-                  <div className="absolute bottom-4 left-4 z-10">
-                    <Badge 
-                      className="bg-primary/90 text-primary-foreground border-0 transition-all duration-300 group-hover:bg-primary group-hover:scale-105"
-                      data-testid={`badge-available-${property.type}`}
-                    >
-                      {property.available} Disponibles
-                    </Badge>
-                  </div>
-                  
-                  {/* Reveal Content on Hover */}
-                  <div className="reveal-content">
-                    <div className="text-white space-y-4">
-                      <h4 className="text-lg font-semibold text-white">
-                        {property.construction ? 'Características Premium' : 'Ventajas del Terreno'}
+              <ExpandableCard
+                title={property.title}
+                subtitle={`${property.subtitle} • ${property.size}`}
+                icon={property.type === "casa" ? <Home className="w-5 h-5" /> : <Square className="w-5 h-5" />}
+                defaultExpanded={false}
+                onExpandChange={(expanded) => handlePropertyExpand(property.id, expanded)}
+                expandTrigger="header"
+                className="hover-elevate transition-all duration-300"
+                data-testid={`property-card-${property.id}`}
+                expandedContent={
+                  <div className="space-y-8">
+                    {/* Image Gallery Section */}
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-lg text-foreground flex items-center gap-2">
+                        <Eye className="w-5 h-5 text-primary" />
+                        Galería de Imágenes
                       </h4>
-                      <div className="grid grid-cols-1 gap-2 text-sm">
+                      <ImageGallery
+                        images={property.images.map(img => ({
+                          id: img.id,
+                          url: img.url,
+                          thumbnail: img.thumbnail,
+                          alt: img.alt,
+                          caption: img.caption
+                        }))}
+                        onImageClick={(index) => handleImageGalleryClick(property, index)}
+                        showControls={true}
+                        showThumbnails={true}
+                        aspectRatio="16:9"
+                        autoplay={false}
+                        data-testid={`gallery-${property.id}`}
+                      />
+                    </div>
+
+                    {/* Tabbed Content Section */}
+                    <Tabs 
+                      value={activePropertyTab[property.id] || "overview"} 
+                      onValueChange={(value) => handleTabChange(property.id, value)}
+                      className="w-full"
+                    >
+                      <TabsList className="grid w-full grid-cols-4">
+                        <TabsTrigger value="overview" data-testid={`tab-overview-${property.id}`}>
+                          Resumen
+                        </TabsTrigger>
+                        <TabsTrigger value="specs" data-testid={`tab-specs-${property.id}`}>
+                          Especificaciones
+                        </TabsTrigger>
+                        <TabsTrigger value="location" data-testid={`tab-location-${property.id}`}>
+                          Ubicación
+                        </TabsTrigger>
+                        <TabsTrigger value="financing" data-testid={`tab-financing-${property.id}`}>
+                          Financiamiento
+                        </TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="overview" className="space-y-6 mt-6">
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <h5 className="font-semibold text-foreground mb-3">Descripción</h5>
+                            <p className="text-muted-foreground leading-relaxed">
+                              {property.description}
+                            </p>
+                          </div>
+                          <div>
+                            <h5 className="font-semibold text-foreground mb-3">Características Destacadas</h5>
+                            <div className="space-y-2">
+                              {property.highlights.map((highlight, idx) => (
+                                <div key={idx} className="flex items-center gap-2">
+                                  <Star className="w-4 h-4 text-primary fill-current flex-shrink-0" />
+                                  <span className="text-sm">{highlight}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-muted/50 rounded-lg">
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-primary">
+                              {property.availability.available}
+                            </div>
+                            <div className="text-xs text-muted-foreground">Disponibles</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-secondary">
+                              ${(property.basePrice / 1000000).toFixed(1)}M
+                            </div>
+                            <div className="text-xs text-muted-foreground">Precio Base</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-muted-foreground">
+                              {property.size}
+                            </div>
+                            <div className="text-xs text-muted-foreground">Superficie</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-green-600">
+                              {property.deliveryDate || 'Inmediata'}
+                            </div>
+                            <div className="text-xs text-muted-foreground">Entrega</div>
+                          </div>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="specs" className="space-y-6 mt-6">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          {property.specifications.map((spec, specIndex) => (
+                            <Card key={specIndex} className="p-4">
+                              <h5 className="font-semibold text-foreground mb-3 text-center">
+                                {spec.category}
+                              </h5>
+                              <div className="space-y-3">
+                                {spec.items.map((item, itemIndex) => (
+                                  <div key={itemIndex} className="flex items-center justify-between">
+                                    <span className="text-sm text-muted-foreground">
+                                      {item.label}
+                                    </span>
+                                    <span className="text-sm font-medium">
+                                      {item.value}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </Card>
+                          ))}
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="location" className="space-y-6 mt-6">
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <Card className="p-6">
+                            <h5 className="font-semibold text-foreground mb-4 flex items-center gap-2">
+                              <MapPin className="w-5 h-5 text-primary" />
+                              Ubicación
+                            </h5>
+                            <div className="space-y-2">
+                              <p className="text-sm">
+                                <span className="font-medium">Zona:</span> {property.location.neighborhood}
+                              </p>
+                              {property.location.coordinates && (
+                                <p className="text-sm text-muted-foreground">
+                                  Lat: {property.location.coordinates.lat}, Lng: {property.location.coordinates.lng}
+                                </p>
+                              )}
+                            </div>
+                          </Card>
+
+                          <Card className="p-6">
+                            <h5 className="font-semibold text-foreground mb-4">Lugares de Interés</h5>
+                            <div className="space-y-2">
+                              {property.location.nearbyLandmarks.map((landmark, idx) => (
+                                <div key={idx} className="flex items-center gap-2">
+                                  <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
+                                  <span className="text-sm">{landmark}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="financing" className="space-y-6 mt-6">
+                        <div className="grid md:grid-cols-2 gap-6">
+                          {financingOptions.map((option, optionIndex) => (
+                            <Card key={optionIndex} className="p-6 hover-elevate">
+                              <div className="flex items-center justify-between mb-4">
+                                <h5 className="font-semibold text-foreground flex items-center gap-2">
+                                  <CreditCard className="w-5 h-5 text-primary" />
+                                  {option.name}
+                                </h5>
+                                {option.downPaymentPercentage === 100 ? (
+                                  <Badge variant="secondary" className="bg-green-100 text-green-800">
+                                    Recomendado
+                                  </Badge>
+                                ) : null}
+                              </div>
+
+                              <div className="space-y-3 mb-4">
+                                <div className="flex justify-between">
+                                  <span className="text-sm text-muted-foreground">Enganche</span>
+                                  <span className="text-sm font-medium">{option.downPaymentPercentage}%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-sm text-muted-foreground">Plazo</span>
+                                  <span className="text-sm font-medium">{option.months} meses</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-sm text-muted-foreground">Tasa</span>
+                                  <span className="text-sm font-medium">{option.interestRate}% anual</span>
+                                </div>
+                                {option.monthlyPayment > 0 && (
+                                  <div className="flex justify-between border-t pt-2">
+                                    <span className="text-sm font-medium">Pago mensual</span>
+                                    <span className="text-sm font-bold text-primary">
+                                      ${option.monthlyPayment.toLocaleString()}
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+
+                              <div className="space-y-1 mb-4">
+                                <h6 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                                  Beneficios
+                                </h6>
+                                {option.benefits.map((benefit, idx) => (
+                                  <div key={idx} className="flex items-center gap-2">
+                                    <Check className="w-3 h-3 text-green-600 flex-shrink-0" />
+                                    <span className="text-xs">{benefit}</span>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <Button 
+                                className="w-full" 
+                                variant={option.downPaymentPercentage === 100 ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => handleMoreInfo(property.type)}
+                                data-testid={`finance-option-${property.id}-${optionIndex}`}
+                              >
+                                <PiggyBank className="w-4 h-4 mr-2" />
+                                Solicitar Información
+                              </Button>
+                            </Card>
+                          ))}
+                        </div>
+                      </TabsContent>
+                    </Tabs>
+                  </div>
+                }
+              >
+                {/* Compact Property Overview */}
+                <div className="p-6">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <Badge 
+                          variant="secondary" 
+                          className="bg-primary/10 text-primary border-primary/20"
+                        >
+                          {property.availability.available} Disponibles
+                        </Badge>
+                        <Badge 
+                          variant="outline"
+                          className="flex items-center gap-1"
+                        >
+                          <MapPin className="w-3 h-3" />
+                          {property.location.neighborhood}
+                        </Badge>
+                      </div>
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                        {property.description.substring(0, 120)}...
+                      </p>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
                         {property.features.slice(0, 4).map((feature, idx) => (
-                          <div key={idx} className="flex items-center space-x-2">
+                          <div key={idx} className="flex items-center gap-2">
                             <Check className="w-3 h-3 text-primary flex-shrink-0" />
-                            <span className="text-gray-200">{feature}</span>
+                            <span>{feature}</span>
                           </div>
                         ))}
                       </div>
-                      {property.construction && (
-                        <div className="pt-2 border-t border-white/20">
-                          <p className="text-primary text-sm font-medium">{property.construction}</p>
-                        </div>
-                      )}
+                    </div>
+                    
+                    <div className="text-right ml-6">
+                      <div className="text-sm text-muted-foreground mb-1">Desde</div>
+                      <div className="text-2xl font-bold text-primary mb-2">
+                        ${(property.basePrice / 1000000).toFixed(1)}M
+                      </div>
+                      <div className="space-y-2">
+                        <Button
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleSaveProperty(property.id);
+                          }}
+                          variant={savedProperties.has(property.id) ? "default" : "outline"}
+                          className="w-full"
+                          data-testid={`save-property-${property.id}`}
+                        >
+                          <Heart 
+                            className={`w-4 h-4 mr-1 ${
+                              savedProperties.has(property.id) ? 'fill-current' : ''
+                            }`} 
+                          />
+                          {savedProperties.has(property.id) ? 'Guardado' : 'Guardar'}
+                        </Button>
+                        <Button
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleMoreInfo(property.type);
+                          }}
+                          className="w-full"
+                          data-testid={`contact-property-${property.id}`}
+                        >
+                          <ChevronRight className="w-4 h-4 ml-1" />
+                          Contactar
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                <CardContent className="p-8">
-                  
-                  {/* Enhanced Title Section with Hover States */}
-                  <div className="mb-8">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-                        {property.type === "casa" ? (
-                          <Home className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                        ) : (
-                          <Square className="w-5 h-5 text-primary transition-transform duration-300 group-hover:scale-110" />
-                        )}
-                      </div>
-                      <span className="text-xs font-medium text-muted-foreground tracking-wide uppercase transition-colors duration-300 group-hover:text-foreground">
-                        {property.type === "casa" ? "Casa Modelo" : "Terreno Residencial"}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display-bold text-2xl lg:text-3xl text-foreground mb-4 tracking-tight transition-colors duration-300 group-hover:text-primary">
-                      {property.title}
-                    </h3>
-
-                    <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                      <div className="flex items-center transition-colors duration-300 group-hover:text-foreground">
-                        <Square className="w-4 h-4 mr-2 text-primary" />
-                        <span className="font-medium">{property.size}</span>
-                      </div>
-                      {property.construction && (
-                        <div className="flex items-center transition-colors duration-300 group-hover:text-foreground">
-                          <Home className="w-4 h-4 mr-2 text-primary" />
-                          <span className="font-medium">{property.construction}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Enhanced Features with Hover Effects */}
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-4 mb-10">
-                    {property.features.map((feature, featureIndex) => (
-                      <div 
-                        key={featureIndex} 
-                        className="flex items-start text-sm text-foreground transition-all duration-300 group-hover:text-primary group-hover:bg-primary/5 rounded-md p-2 -m-2"
-                        data-testid={`feature-${property.type}-${featureIndex}`}
-                      >
-                        <Check className="w-4 h-4 mr-2 text-primary flex-shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
-                        <span className="font-medium leading-tight">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Enhanced Bottom Section with Magnetic Button */}
-                  <div className="flex items-end justify-between pt-6 border-t border-border transition-colors duration-300 group-hover:border-primary/20">
-                    <div className="text-left">
-                      <div className="font-display-bold text-3xl text-primary mb-1 transition-all duration-300 group-hover:scale-105" data-testid={`price-${property.type}`}>
-                        {property.price}
-                      </div>
-                      <div className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground">MXN</div>
-                    </div>
-                    
-                    <Button 
-                      size="lg"
-                      onClick={() => handleMoreInfo(property.type)}
-                      data-testid={`button-info-${property.type}`}
-                      className="font-semibold magnetic-strong transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-secondary group-hover:to-primary"
-                    >
-                      <span className="transition-transform duration-300 group-hover:scale-105">Más Información</span>
-                    </Button>
-                  </div>
-
-                </CardContent>
-              </Card>
+              </ExpandableCard>
             </div>
           ))}
         </div>
+
+        {/* Lightbox Modal for Image Viewing */}
+        <LightboxModal
+          images={lightboxImages}
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          initialIndex={lightboxIndex}
+          onIndexChange={setLightboxIndex}
+          showThumbnails={true}
+          showControls={true}
+          showDownload={false}
+          showShare={false}
+          allowZoom={true}
+          showCounter={true}
+        />
 
         {/* Premium Statistics */}
         <div 

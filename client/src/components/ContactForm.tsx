@@ -15,23 +15,108 @@ interface FormData {
   telefono: string;
   interes: string;
   mensaje: string;
+  presupuesto?: string;
+  timeline?: string;
+  financiamiento?: string;
+  visitaPrevia?: boolean;
+  lead_score?: number;
 }
 
 export default function ContactForm() {
   const { toast } = useToast();
-  const [formData, setFormData] = useState<FormData>({
-    nombre: '',
-    email: '',
-    telefono: '',
-    interes: '',
-    mensaje: ''
+  const [formData, setFormData] = useState<FormData>(() => {
+    // Load saved data from localStorage
+    const saved = localStorage.getItem('torrentera-contact-form');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          nombre: parsed.nombre || '',
+          email: parsed.email || '',
+          telefono: parsed.telefono || '',
+          interes: parsed.interes || '',
+          mensaje: parsed.mensaje || '',
+          presupuesto: parsed.presupuesto || '',
+          timeline: parsed.timeline || '',
+          financiamiento: parsed.financiamiento || '',
+          visitaPrevia: parsed.visitaPrevia || false,
+          lead_score: parsed.lead_score || 0
+        };
+      } catch {
+        return {
+          nombre: '',
+          email: '',
+          telefono: '',
+          interes: '',
+          mensaje: ''
+        };
+      }
+    }
+    return {
+      nombre: '',
+      email: '',
+      telefono: '',
+      interes: '',
+      mensaje: ''
+    };
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
+  const [autoSaveEnabled, setAutoSaveEnabled] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+  // Auto-save functionality
+  useEffect(() => {
+    if (autoSaveEnabled && (formData.nombre || formData.email || formData.interes)) {
+      const timeout = setTimeout(() => {
+        localStorage.setItem('torrentera-contact-form', JSON.stringify(formData));
+      }, 500);
+      return () => clearTimeout(timeout);
+    }
+  }, [formData, autoSaveEnabled]);
+
+  const handleInputChange = (field: keyof FormData, value: string | boolean) => {
+    setFormData(prev => ({ 
+      ...prev, 
+      [field]: value,
+      lead_score: calculateLeadScore({ ...prev, [field]: value })
+    }));
+    
+    if (!autoSaveEnabled) {
+      setAutoSaveEnabled(true);
+    }
+  };
+
+  // Lead qualification system
+  const calculateLeadScore = (data: FormData): number => {
+    let score = 0;
+    
+    // Interest type scoring
+    if (data.interes === 'casa') score += 25;
+    else if (data.interes === 'terreno') score += 20;
+    else if (data.interes === 'inversion') score += 30;
+    else if (data.interes === 'informacion') score += 10;
+    
+    // Budget scoring
+    if (data.presupuesto === 'alto') score += 25;
+    else if (data.presupuesto === 'medio') score += 15;
+    else if (data.presupuesto === 'bajo') score += 10;
+    
+    // Timeline scoring
+    if (data.timeline === 'inmediato') score += 20;
+    else if (data.timeline === '3-meses') score += 15;
+    else if (data.timeline === '6-meses') score += 10;
+    else if (data.timeline === 'mas-6-meses') score += 5;
+    
+    // Financing scoring
+    if (data.financiamiento === 'contado') score += 20;
+    else if (data.financiamiento === 'credito') score += 15;
+    else if (data.financiamiento === 'mixto') score += 18;
+    
+    // Previous visit scoring
+    if (data.visitaPrevia) score += 10;
+    
+    return Math.min(score, 100);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -114,9 +199,11 @@ export default function ContactForm() {
             {/* Progress Indicator */}
             <div className="bg-muted/20 border border-muted/30 p-6 rounded-xl">
               <div className="flex items-center justify-between mb-4">
-                <span className="font-display text-lg text-foreground">Paso {currentStep} de 2</span>
+                <span className="font-display text-lg text-foreground">Paso {currentStep} de 3</span>
                 <span className="text-sm text-muted-foreground">
-                  {currentStep === 1 ? 'Información básica' : 'Preferencias e intereses'}
+                  {currentStep === 1 && 'Cuéntanos tu interés'}
+                  {currentStep === 2 && 'Detalles de tu proyecto'}  
+                  {currentStep === 3 && 'Información de contacto'}
                 </span>
               </div>
               
@@ -127,25 +214,93 @@ export default function ContactForm() {
                 <div className={`h-2 rounded-full flex-1 transition-all duration-500 delay-200 ${
                   currentStep >= 2 ? 'bg-gradient-to-r from-primary to-secondary' : 'bg-muted'
                 }`} />
+                <div className={`h-2 rounded-full flex-1 transition-all duration-500 delay-400 ${
+                  currentStep >= 3 ? 'bg-gradient-to-r from-primary to-secondary' : 'bg-muted'
+                }`} />
               </div>
             </div>
 
             <Card className="shadow-xl border-muted/30 bg-card">
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold text-card-foreground">
-                  {currentStep === 1 ? 'Información Personal' : 'Tus Preferencias'}
+                  {currentStep === 1 && 'Tu Interés Principal'}
+                  {currentStep === 2 && 'Detalles de tu Proyecto'}
+                  {currentStep === 3 && 'Información Personal'}
                 </CardTitle>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {currentStep === 1 
-                    ? 'Completa tus datos para que podamos contactarte'
-                    : 'Selecciona el tipo de propiedad que mejor se adapte a tus necesidades'
-                  }
+                  {currentStep === 1 && 'Selecciona qué te interesa más de Torrentera 2'}
+                  {currentStep === 2 && 'Ayúdanos a personalizar nuestra propuesta para ti'}
+                  {currentStep === 3 && 'Completa tus datos para que podamos contactarte'}
                 </p>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  {currentStep === 1 ? (
-                    /* Paso 1: Información Básica */
+                  {currentStep === 1 && (
+                    /* Paso 1: Selección de Interés */
+                    <div className="space-y-6">
+                      <div className="space-y-5">
+                        <h3 className="text-lg font-semibold text-foreground text-center mb-6">
+                          ¿Qué te interesa más de Torrentera 2?
+                        </h3>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {[
+                            { value: 'casa', label: 'Casa Modelo', icon: Home, desc: 'Lista para habitar' },
+                            { value: 'terreno', label: 'Terreno', icon: MapPin, desc: 'Para construir a tu gusto' },
+                            { value: 'inversion', label: 'Inversión', icon: Users, desc: 'Generar rentabilidad' },
+                            { value: 'informacion', label: 'Solo Info', icon: MessageCircle, desc: 'Información general' }
+                          ].map((option) => {
+                            const IconComponent = option.icon;
+                            return (
+                              <div
+                                key={option.value}
+                                onClick={() => handleInputChange('interes', option.value)}
+                                className={`p-6 rounded-xl border cursor-pointer transition-all duration-300 hover-elevate ${
+                                  formData.interes === option.value 
+                                    ? 'border-primary bg-primary/10 ring-2 ring-primary/20' 
+                                    : 'border-border/50 hover:border-primary/50 bg-card'
+                                }`}
+                                data-testid={`option-${option.value}`}
+                              >
+                                <IconComponent className={`w-10 h-10 mb-4 mx-auto ${
+                                  formData.interes === option.value ? 'text-primary' : 'text-muted-foreground'
+                                }`} />
+                                <h4 className="font-semibold text-foreground mb-2 text-center">{option.label}</h4>
+                                <p className="text-sm text-muted-foreground text-center">{option.desc}</p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {currentStep === 2 && (
+                    /* Paso 2: Campos Condicionales */
+                    <div className="space-y-6">
+                      <h3 className="text-lg font-semibold text-foreground text-center mb-4">
+                        Cuéntanos más detalles
+                      </h3>
+                      
+                      <div className="space-y-3">
+                        <Label htmlFor="mensaje" className="flex items-center space-x-2 text-base font-medium text-foreground">
+                          <MessageCircle className="w-4 h-4 text-primary" />
+                          <span>¿Algo específico que quieras contarnos?</span>
+                        </Label>
+                        <Textarea
+                          id="mensaje"
+                          value={formData.mensaje}
+                          onChange={(e) => handleInputChange('mensaje', e.target.value)}
+                          placeholder="Cuéntanos sobre tu proyecto ideal, presupuesto, timeframe, o cualquier pregunta específica..."
+                          className="min-h-32 text-lg px-4 py-3 border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border resize-none"
+                          data-testid="textarea-mensaje"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {currentStep === 3 && (
+                    /* Paso 3: Información Personal */
                     <div className="space-y-5">
                       <div className="space-y-3">
                         <Label htmlFor="nombre" className="flex items-center space-x-2 text-base font-medium text-foreground">
@@ -198,59 +353,6 @@ export default function ContactForm() {
                         />
                       </div>
                     </div>
-                  ) : (
-                    /* Paso 2: Intereses y Preferencias */
-                    <div className="space-y-6">
-                      <div className="space-y-5">
-                        <h3 className="text-lg font-semibold text-foreground">
-                          ¿Qué te interesa más de Torrentera 2?
-                        </h3>
-                        
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {[
-                            { value: 'casa', label: 'Casa Modelo', icon: Home, desc: 'Lista para habitar' },
-                            { value: 'terreno', label: 'Terreno', icon: MapPin, desc: 'Para construir a tu gusto' },
-                            { value: 'ambos', label: 'Ambas Opciones', icon: Users, desc: 'Ver todas las alternativas' },
-                            { value: 'informacion', label: 'Solo Info', icon: MessageCircle, desc: 'Información general' }
-                          ].map((option) => {
-                            const IconComponent = option.icon;
-                            return (
-                              <div
-                                key={option.value}
-                                onClick={() => handleInputChange('interes', option.value)}
-                                className={`p-5 rounded-xl border cursor-pointer transition-all duration-300 hover-elevate ${
-                                  formData.interes === option.value 
-                                    ? 'border-primary bg-primary/10 ring-2 ring-primary/20' 
-                                    : 'border-border/50 hover:border-primary/50 bg-card'
-                                }`}
-                                data-testid={`option-${option.value}`}
-                              >
-                                <IconComponent className={`w-8 h-8 mb-3 ${
-                                  formData.interes === option.value ? 'text-primary' : 'text-muted-foreground'
-                                }`} />
-                                <h4 className="font-semibold text-foreground mb-1">{option.label}</h4>
-                                <p className="text-sm text-muted-foreground">{option.desc}</p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      <div className="space-y-3">
-                        <Label htmlFor="mensaje" className="flex items-center space-x-2 text-base font-medium text-foreground">
-                          <MessageCircle className="w-4 h-4 text-primary" />
-                          <span>¿Algo más que quieras contarnos?</span>
-                        </Label>
-                        <Textarea
-                          id="mensaje"
-                          value={formData.mensaje}
-                          onChange={(e) => handleInputChange('mensaje', e.target.value)}
-                          placeholder="Cuéntanos sobre tu proyecto ideal, presupuesto, timeframe, o cualquier pregunta específica..."
-                          className="min-h-32 text-lg px-4 py-3 border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border resize-none"
-                          data-testid="textarea-mensaje"
-                        />
-                      </div>
-                    </div>
                   )}
 
                   {/* Navigation Buttons */}
@@ -259,7 +361,7 @@ export default function ContactForm() {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={() => setCurrentStep(1)}
+                        onClick={() => setCurrentStep(currentStep - 1)}
                         className="flex items-center space-x-2 px-6 py-3"
                         data-testid="button-back"
                       >
@@ -268,25 +370,39 @@ export default function ContactForm() {
                       </Button>
                     )}
                     
-                    {currentStep === 1 ? (
+                    {currentStep === 1 && (
                       <Button
                         type="button"
                         onClick={() => {
-                          if (formData.nombre && formData.email && formData.telefono) {
+                          if (formData.interes) {
                             setCurrentStep(2);
                           }
                         }}
-                        disabled={!formData.nombre || !formData.email || !formData.telefono}
+                        disabled={!formData.interes}
                         className="flex-1 flex items-center justify-center space-x-2 py-3 text-lg font-semibold"
-                        data-testid="button-next"
+                        data-testid="button-next-step-1"
                       >
                         <span>Continuar</span>
                         <ArrowRight className="w-4 h-4" />
                       </Button>
-                    ) : (
+                    )}
+
+                    {currentStep === 2 && (
+                      <Button
+                        type="button"
+                        onClick={() => setCurrentStep(3)}
+                        className="flex-1 flex items-center justify-center space-x-2 py-3 text-lg font-semibold"
+                        data-testid="button-next-step-2"
+                      >
+                        <span>Continuar</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Button>
+                    )}
+
+                    {currentStep === 3 && (
                       <Button
                         type="submit"
-                        disabled={isSubmitting || !formData.interes}
+                        disabled={isSubmitting || !formData.nombre || !formData.email || !formData.telefono}
                         className="flex-1 flex items-center justify-center space-x-2 py-3 text-lg font-semibold"
                         data-testid="button-submit"
                       >
