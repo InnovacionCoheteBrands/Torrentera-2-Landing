@@ -97,7 +97,7 @@ export default function Properties() {
         
         {/* Section Header */}
         <div 
-          className="text-center mb-16 scroll-reveal"
+          className="text-right mb-16 scroll-reveal"
           ref={(el) => revealRefs.current[0] = el}
         >
           <Badge className="mb-6 text-sm font-semibold bg-primary/10 text-primary border-primary/20 hover-elevate" data-testid="badge-properties">
@@ -110,7 +110,7 @@ export default function Properties() {
             <span className="block text-primary font-display italic">Hogar Ideal</span>
           </h2>
           
-          <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto tracking-tight">
+          <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl ml-auto tracking-tight">
             Descubre nuestras casas modelo y terrenos premium en el corazón de Huentitán. 
             Cada propiedad está diseñada para ofrecerte la mejor calidad de vida.
           </p>
