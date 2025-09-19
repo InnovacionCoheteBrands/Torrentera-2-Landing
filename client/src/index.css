@@ -455,13 +455,6 @@
     transform: translateY(0) scale(1);
   }
 
-  .diagonal-divider {
-    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-  }
-
-  .diagonal-divider-reverse {
-    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
-  }
 
   .hover-tilt:hover {
     transform: perspective(1000px) rotateX(1deg) rotateY(-1deg) scale(1.03);

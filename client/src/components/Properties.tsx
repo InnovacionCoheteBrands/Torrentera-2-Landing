@@ -81,7 +81,7 @@ export default function Properties() {
   return (
     <section 
       id="propiedades" 
-      className="py-24 bg-gradient-to-b from-background via-muted/20 to-background diagonal-divider-reverse relative overflow-hidden"
+      className="py-24 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden"
     >
       {/* Background Effects */}
       <div className="absolute inset-0 opacity-30">

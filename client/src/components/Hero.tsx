@@ -171,7 +171,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden diagonal-divider perspective-cards">
+    <section className="relative min-h-screen overflow-hidden perspective-cards">
       {/* Multi-layer Parallax Background System */}
       <div className="absolute inset-0 z-0">
         {/* Primary Background with Ken Burns */}
