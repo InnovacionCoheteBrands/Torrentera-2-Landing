@@ -53,7 +53,7 @@ const amenities: SimpleAmenity[] = [
     title: "Juegos Infantiles",
     subtitle: "Diversión Segura para los Pequeños",
     description: "Un espacio seguro y divertido, diseñado para que los más pequeños de la familia puedan jugar, explorar y hacer nuevos amigos.",
-    image: "/attached_assets/Terraza 1 día (1)_1758308667489.png",
+    image: playgroundImage,
     features: ["Equipamiento seguro", "Superficie anti-derrapante", "Iluminación LED"],
     size: "medium",
     position: { row: 2, col: 3 },
@@ -165,7 +165,7 @@ export default function Amenities() {
   };
 
   return (
-    <section className="pt-2 pb-0 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
+    <section className="pt-1 pb-0 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -178,14 +178,14 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="max-w-4xl mb-1">
-          <div className="inline-flex items-center space-x-3 mb-8">
+        <div className="max-w-4xl mb-0">
+          <div className="inline-flex items-center space-x-3 mb-2">
             <Star className="w-6 h-6 text-primary animate-pulse" />
             <span className="font-display text-base text-primary tracking-wide uppercase">Experiencia Premium</span>
             <Star className="w-6 h-6 text-primary animate-pulse" />
           </div>
           
-          <h2 className="font-display-bold text-4xl md:text-5xl text-secondary mb-4 signature-underline tracking-tighter leading-tight">
+          <h2 className="font-display-bold text-3xl md:text-4xl text-secondary mb-2 signature-underline tracking-tighter leading-tight">
             Un Resort Privado en tu
             <span className="block text-primary font-display italic">Propio Hogar</span>
           </h2>
@@ -196,7 +196,7 @@ export default function Amenities() {
         </div>
 
         {/* Amenities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-0">
           {amenities.map((amenity, index) => {
             const IconComponent = amenity.icon;
             const isExpanded = expandedAmenities.has(amenity.id);
@@ -290,7 +290,7 @@ export default function Amenities() {
 
         {/* Additional Features */}
         <div className="scroll-reveal" ref={(el) => revealRefs.current[5] = el}>
-          <h3 className="font-display text-2xl text-center mb-2 text-foreground signature-underline">
+          <h3 className="font-display text-xl text-center mb-1 text-foreground signature-underline">
             Características Adicionales
           </h3>
           
