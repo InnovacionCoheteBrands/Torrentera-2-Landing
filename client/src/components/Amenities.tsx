@@ -53,7 +53,7 @@ const amenities: SimpleAmenity[] = [
     title: "Juegos Infantiles",
     subtitle: "Diversión Segura para los Pequeños",
     description: "Un espacio seguro y divertido, diseñado para que los más pequeños de la familia puedan jugar, explorar y hacer nuevos amigos.",
-    image: playgroundImage,
+    image: "/attached_assets/Terraza 1 día (1)_1758308667489.png",
     features: ["Equipamiento seguro", "Superficie anti-derrapante", "Iluminación LED"],
     size: "medium",
     position: { row: 2, col: 3 },
