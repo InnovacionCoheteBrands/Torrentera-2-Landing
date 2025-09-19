@@ -12,9 +12,10 @@ interface Property {
   size: string;
   construction?: string;
   features: string[];
-  price: string;
-  available: number;
+  price?: string;
+  available?: number;
   highlight?: boolean;
+  comingSoon?: boolean;
 }
 
 const properties: Property[] = [
@@ -24,15 +25,14 @@ const properties: Property[] = [
     size: "95-127m²",
     construction: "130m² construcción", 
     features: ["2-3 Recámaras", "2.5 Baños", "Sala-Comedor", "Cocina Integral", "Patio Trasero", "Estacionamiento"],
-    price: "Desde $2,950,000",
-    available: 5,
+    comingSoon: true,
     highlight: true
   },
   {
     type: "terreno",
     title: "Terrenos Residenciales",
     size: "120-200m²",
-    features: ["Servicios Completos", "Listo para Construir", "Acceso Pavimentado", "Drenaje", "Electricidad", "Agua Potable"],
+    features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $890,000",
     available: 82
   }
@@ -200,11 +200,13 @@ export default function Properties() {
                   </div>
                 )}
                 
-                <div className="absolute top-4 right-4">
-                  <Badge variant="secondary" className="bg-white/90 text-secondary-foreground font-bold">
-                    {property.available} Disponibles
-                  </Badge>
-                </div>
+                {property.available !== undefined && (
+                  <div className="absolute top-4 right-4">
+                    <Badge variant="secondary" className="bg-white/90 text-secondary-foreground font-bold">
+                      {property.available} Disponibles
+                    </Badge>
+                  </div>
+                )}
                 
                 <div className="absolute bottom-4 left-4 text-white">
                   <h3 className="font-display-bold text-2xl mb-1">
@@ -238,10 +240,21 @@ export default function Properties() {
                 {/* Price and CTA */}
                 <div className="flex items-center justify-between pt-6 border-t border-border">
                   <div>
-                    <p className="text-sm text-muted-foreground mb-1">Precio</p>
-                    <p className="font-display-bold text-2xl text-primary">
-                      {property.price}
-                    </p>
+                    {property.comingSoon ? (
+                      <>
+                        <p className="text-sm text-muted-foreground mb-1">Estado</p>
+                        <Badge className="text-lg font-bold bg-secondary/20 text-secondary border-secondary/30 px-4 py-2">
+                          Próximamente
+                        </Badge>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm text-muted-foreground mb-1">Precio</p>
+                        <p className="font-display-bold text-2xl text-primary">
+                          {property.price}
+                        </p>
+                      </>
+                    )}
                   </div>
                   
                   <Button 
@@ -265,9 +278,9 @@ export default function Properties() {
         >
           {[
             { value: "82", label: "Total de Lotes", icon: Square },
-            { value: "5", label: "Casas Disponibles", icon: Home },
             { value: "130m²", label: "Construcción", icon: Home },
-            { value: "100%", label: "Acceso Controlado", icon: Star }
+            { value: "100%", label: "Acceso Controlado", icon: Star },
+            { value: "24/7", label: "Seguridad", icon: Star }
           ].map((stat, index) => (
             <div key={index} className="glass-card rounded-xl p-6 text-center hover-elevate group" data-testid={`stat-${index}`}>
               <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
