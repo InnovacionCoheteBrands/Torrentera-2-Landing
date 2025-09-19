@@ -2,12 +2,13 @@ import { useState, useRef, useEffect } from "react";
 import { 
   Star, Sparkles, Crown, Award, Lock, Tent, Leaf, Car, Shield, Flower2,
   Clock, Users, MapPin, Info, Camera, Calendar, Phone, ChevronDown, 
-  ChevronUp, Eye, Maximize2, Check, X, Wifi, TreePine
+  ChevronUp, Eye, Maximize2, Check, X, Wifi, TreePine, Building2
 } from "lucide-react";
 import poolImage from "@assets/pool-torrentera.png";
 import gymImage from "@assets/gym-torrentera.png";
 import playgroundImage from "@assets/playground-torrentera.png";
 import sportsImage from "@assets/sports-torrentera.png";
+import terraceImage from "@assets/generated_images/Aerial_view_Torrentera_2_82c8e92f.png";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -68,6 +69,17 @@ const amenities: SimpleAmenity[] = [
     size: "small",
     position: { row: 3, col: 1 },
     icon: Sparkles
+  },
+  {
+    id: "terrace",
+    title: "Terraza Premium",
+    subtitle: "Área de Esparcimiento",
+    description: "Amplia terraza diseñada para eventos familiares y momentos de relajación con vista panorámica.",
+    image: terraceImage,
+    features: ["Área de terraza especificada", "Vista panorámica", "Espacio para eventos", "Ambiente climatizado"],
+    size: "medium",
+    position: { row: 3, col: 2 },
+    icon: Building2
   }
 ];
 
