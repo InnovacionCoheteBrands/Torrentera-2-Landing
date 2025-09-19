@@ -165,7 +165,7 @@ export default function Amenities() {
   };
 
   return (
-    <section className="pt-12 pb-6 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
+    <section className="pt-12 pb-2 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
