@@ -239,12 +239,12 @@ export default function Hero() {
       {/* Editorial Layout Container */}
       <div className="relative z-10 min-h-screen flex items-center py-24 lg:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
+          <div className="flex justify-center items-center">
             
-            {/* Left Column - Enhanced Glass Card with Content */}
-            <div className="lg:col-span-7 xl:col-span-6">
+            {/* Main Column - Enhanced Glass Card with Content */}
+            <div className="w-full max-w-4xl">
               <div 
-                className="glass-card rounded-2xl p-8 lg:p-12 max-w-2xl reveal-up-stagger tilt-3d gpu-accelerated"
+                className="glass-card rounded-2xl p-8 lg:p-12 max-w-2xl mx-auto reveal-up-stagger tilt-3d gpu-accelerated"
                 ref={(el) => revealRefs.current[0] = el}
               >
                 
@@ -291,38 +291,25 @@ export default function Hero() {
                   </Button>
                 </div>
 
+                {/* Location Badge - Elegant Pill */}
+                <div className="inline-flex items-center gap-3 bg-primary/10 backdrop-blur-sm border border-primary/20 rounded-full px-6 py-3 mb-6">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                    <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span className="text-primary font-semibold text-lg" data-testid="text-periferico-time">3 min</span>
+                    <span className="text-gray-300 text-sm ml-1" data-testid="text-periferico-label">del Periférico</span>
+                  </div>
+                </div>
+
                 <div className="text-primary/80 text-sm tracking-wider uppercase font-medium">
                   ✦ PREVENTA EXCLUSIVA • HUENTITÁN, GUADALAJARA ✦
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Floating Metrics */}
-            <div className="lg:col-span-5 xl:col-span-6 lg:pl-12">
-              <div 
-                className="space-y-8 scroll-reveal max-w-sm ml-auto mr-8" 
-                ref={(el) => revealRefs.current[1] = el}
-              >
-                
-                {/* Premium Stats Chips with Enhanced Spacing */}
-                <div className="space-y-6">
-
-                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-4xl font-display-bold text-primary mb-1" data-testid="text-periferico-time">3 min</div>
-                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-periferico-label">Del Periférico</div>
-                      </div>
-                      <div className="w-12 h-12 rounded-full bg-primary/30 flex items-center justify-center group-hover:bg-primary/40 transition-colors">
-                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
             
           </div>
         </div>
