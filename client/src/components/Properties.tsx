@@ -215,7 +215,7 @@ export default function Properties() {
 
         {/* Premium Statistics */}
         <div 
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 scroll-reveal"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 scroll-reveal"
           ref={(el) => revealRefs.current[2] = el}
         >
           {[
@@ -223,7 +223,7 @@ export default function Properties() {
             { value: "100%", label: "Acceso Controlado", icon: Star },
             { value: "24/7", label: "Seguridad", icon: Star }
           ].map((stat, index) => (
-            <div key={index} className="glass-card rounded-xl p-6 text-center hover-elevate group" data-testid={`stat-${index}`}>
+            <div key={index} className="bg-white/80 dark:bg-gray-800/80 backdrop-blur border border-gray-200 dark:border-gray-700 rounded-xl p-6 text-center hover-elevate group shadow-sm" data-testid={`stat-${index}`}>
               <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                 <stat.icon className="w-6 h-6 text-primary" />
               </div>
