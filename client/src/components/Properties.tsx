@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useState, useRef, useEffect } from "react";
 import { Home, Square, Check, Star } from "lucide-react";
 import houseImage from "@assets/house-torrentera.png";
@@ -184,9 +185,11 @@ export default function Properties() {
             >
               {/* Property Image */}
               <div className="relative overflow-hidden h-64">
-                <img
+                <OptimizedImage
                   src={property.type === "casa" ? houseImage : lotImage}
                   alt={property.title}
+                  width={600}
+                  height={400}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ken-burns"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />

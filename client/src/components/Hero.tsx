@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import aerialImage from "@assets/F-Exterior 1.0 noche_1757796330139.png";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
@@ -178,9 +179,12 @@ export default function Hero() {
           ref={parallaxRef}
           className="w-full h-full overflow-hidden"
         >
-          <img 
-            src={aerialImage} 
-            alt="Entrada principal Torrentera 2" 
+          <OptimizedImage
+            src={aerialImage}
+            alt="Entrada principal Torrentera 2"
+            width={1920}
+            height={1080}
+            priority={true}
             className="w-full h-full object-cover ken-burns scale-110 gpu-accelerated"
           />
         </div>

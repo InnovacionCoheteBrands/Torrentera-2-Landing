@@ -401,6 +401,8 @@
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease, transform 0.8s ease;
+    content-visibility: auto;
+    contain-intrinsic-size: 600px;
   }
 
   .scroll-reveal.revealed {
