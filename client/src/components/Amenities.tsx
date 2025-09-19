@@ -8,7 +8,7 @@ import poolImage from "@assets/pool-torrentera.png";
 import gymImage from "@assets/gym-torrentera.png";
 import playgroundImage from "@assets/playground-torrentera.png";
 import sportsImage from "@assets/sports-torrentera.png";
-import terraceImage from "@assets/generated_images/Aerial_view_Torrentera_2_82c8e92f.png";
+import terraceImage from "@assets/Terraza 3 noche (1)_1758305118345.png";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
