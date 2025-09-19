@@ -165,7 +165,7 @@ export default function Amenities() {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
+    <section className="py-16 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -178,20 +178,26 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="max-w-4xl mb-20 scroll-reveal" ref={(el) => revealRefs.current[0] = el}>
-          <h2 className="font-display-bold text-5xl md:text-7xl text-secondary mb-6 signature-underline tracking-tighter leading-tight">
-            Amenidades
-            <span className="block text-primary font-display italic">Premium</span>
+        <div className="max-w-4xl mb-16 scroll-reveal" ref={(el) => revealRefs.current[0] = el}>
+          <div className="inline-flex items-center space-x-3 mb-8">
+            <Star className="w-6 h-6 text-primary animate-pulse" />
+            <span className="font-display text-lg text-primary tracking-wide uppercase">Experiencia Premium</span>
+            <Star className="w-6 h-6 text-primary animate-pulse" />
+          </div>
+          
+          <h2 className="font-display-bold text-5xl md:text-7xl text-secondary mb-8 signature-underline tracking-tighter leading-tight">
+            Conoce tu
+            <span className="block text-primary font-display italic">Resort</span>
           </h2>
           
-          <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed tracking-tight max-w-3xl">
+          <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-4xl mx-auto tracking-tight">
             Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse. 
             Vive la experiencia de un resort privado en tu propio hogar.
           </p>
         </div>
 
         {/* Amenities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {amenities.map((amenity, index) => {
             const IconComponent = amenity.icon;
             const isExpanded = expandedAmenities.has(amenity.id);

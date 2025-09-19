@@ -73,7 +73,7 @@ export default function Properties() {
   return (
     <section 
       id="propiedades" 
-      className="py-24 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden"
+      className="py-16 bg-gradient-to-b from-background via-muted/20 to-background relative overflow-hidden"
     >
       {/* Background Effects */}
       <div className="absolute inset-0 opacity-30">
@@ -90,7 +90,7 @@ export default function Properties() {
         
         {/* Section Header */}
         <div 
-          className="text-right mb-16 scroll-reveal"
+          className="text-right mb-12 scroll-reveal"
           ref={(el) => revealRefs.current[0] = el}
         >
           <Badge className="mb-6 text-sm font-semibold bg-primary/10 text-primary border-primary/20 hover-elevate" data-testid="badge-properties">
@@ -111,7 +111,7 @@ export default function Properties() {
 
         {/* Properties Grid */}
         <div 
-          className="grid lg:grid-cols-2 gap-8 mb-16 scroll-reveal"
+          className="grid lg:grid-cols-2 gap-8 mb-12 scroll-reveal"
           ref={(el) => revealRefs.current[1] = el}
         >
           {properties.map((property, index) => (
