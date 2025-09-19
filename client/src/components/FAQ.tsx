@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -237,6 +237,9 @@ export default function FAQ() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [openItems, setOpenItems] = useState<string[]>([]);
+  const [expandedCategories, setExpandedCategories] = useState<string[]>([]);
+  const [showAllQuestions, setShowAllQuestions] = useState<{[key: string]: boolean}>({});
+  const [showSearchMode, setShowSearchMode] = useState<boolean>(false);
 
   const filteredFAQs = useMemo(() => {
     let filtered = faqData;
@@ -283,200 +286,307 @@ export default function FAQ() {
   const handleSearchChange = (value: string) => {
     setSearchTerm(value);
     setOpenItems([]); // Reset open items when searching
+    if (!value.trim()) {
+      setShowSearchMode(false);
+    }
   };
 
+  const handleCategoryToggle = (categoryId: string) => {
+    setExpandedCategories(prev => 
+      prev.includes(categoryId) 
+        ? prev.filter(id => id !== categoryId)
+        : [...prev, categoryId]
+    );
+  };
+
+  const handleShowMoreQuestions = (categoryId: string) => {
+    setShowAllQuestions(prev => ({ ...prev, [categoryId]: true }));
+  };
+
+  const getPriorityQuestions = (categoryFAQs: FAQItem[], categoryId: string) => {
+    const priorityOnes = categoryFAQs.filter(faq => faq.priority === 1);
+    const showAll = showAllQuestions[categoryId];
+    return showAll ? categoryFAQs : priorityOnes;
+  };
+
+  useEffect(() => {
+    if (showSearchMode) {
+      setTimeout(() => {
+        document.getElementById('faq-search')?.focus();
+      }, 100);
+    }
+  }, [showSearchMode]);
+
   return (
-    <section className="py-6 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
+    <section className="py-4 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-4">
-          <h2 className="text-xl md:text-2xl font-bold text-secondary mb-2 signature-underline">
+        <div className="text-center mb-6">
+          <h2 className="text-lg md:text-xl font-bold text-secondary mb-2 signature-underline">
             Preguntas Frecuentes
           </h2>
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xs text-muted-foreground max-w-2xl mx-auto">
             Encuentra respuestas a las preguntas más comunes sobre Torrentera 2.
           </p>
         </div>
 
-        {/* Search and Filter */}
-        <div className="mb-4">
-          <Card className="p-2 border-muted/30">
-            {/* Search Input */}
-            <div className="mb-2">
+        {/* Search Only (Simplified) */}
+        {(searchTerm || selectedCategory) && (
+          <div className="mb-4">
+            <Card className="p-3 border-muted/30">
               <div className="relative">
-                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 text-muted-foreground w-3 h-3" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
                   id="faq-search"
                   type="text"
-                  placeholder="Buscar..."
+                  placeholder="Buscar en preguntas frecuentes..."
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="pl-7 pr-3 py-1 text-xs h-7 border-border/50 bg-background"
+                  className="pl-10 pr-4 py-2 text-sm h-10 border-border/50 bg-background"
                   data-testid="faq-search-input"
                 />
               </div>
-            </div>
+            </Card>
+          </div>
+        )}
 
-            {/* Category Filters */}
-            <div className="space-y-1">
-              <div className="flex flex-wrap gap-1">
-                <Badge
-                  variant={selectedCategory === null ? "default" : "secondary"}
-                  className={`cursor-pointer px-3 py-1 text-xs hover-elevate transition-all duration-300 ${
-                    selectedCategory === null 
-                      ? 'bg-primary text-primary-foreground' 
-                      : 'bg-muted text-muted-foreground hover:bg-primary/10'
-                  }`}
-                  onClick={() => handleCategoryFilter(null)}
-                  data-testid="filter-all"
-                >
-                  <HelpCircle className="w-3 h-3 mr-1" />
-                  Todas
-                </Badge>
-                {faqCategories.map((category) => {
-                  const IconComponent = category.icon;
-                  return (
-                    <Badge
-                      key={category.id}
-                      variant={selectedCategory === category.id ? "default" : "secondary"}
-                      className={`cursor-pointer px-3 py-1 text-xs hover-elevate transition-all duration-300 ${
-                        selectedCategory === category.id 
-                          ? 'bg-primary text-primary-foreground' 
-                          : 'bg-muted text-muted-foreground hover:bg-primary/10'
-                      }`}
-                      onClick={() => handleCategoryFilter(category.id)}
-                      data-testid={`filter-${category.id}`}
-                    >
-                      <IconComponent className="w-3 h-3 mr-1" />
-                      {category.name}
-                    </Badge>
-                  );
-                })}
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* Results Summary */}
-        {(searchTerm || selectedCategory) && (
+        {/* Search Results Summary */}
+        {searchTerm && (
           <div className="mb-4">
             <div className="p-3 bg-muted/10 border border-muted/20 rounded-lg">
               <p className="text-xs text-muted-foreground">
-                {filteredFAQs.length} preguntas
-                {searchTerm && ` con "${searchTerm}"`}
-                {selectedCategory && ` en ${faqCategories.find(c => c.id === selectedCategory)?.name}`}
+                {filteredFAQs.length} resultado{filteredFAQs.length !== 1 ? 's' : ''} para "{searchTerm}"
               </p>
             </div>
           </div>
         )}
 
         {/* FAQ Content */}
-        <div className="space-y-2">
-          {Object.keys(groupedFAQs).length === 0 ? (
-            <Card className="p-6 text-center">
-              <div className="max-w-sm mx-auto">
-                <Search className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  No se encontraron preguntas
-                </h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Intenta con términos diferentes.
-                </p>
-                <Badge
-                  variant="outline"
-                  className="cursor-pointer hover-elevate text-xs"
-                  onClick={() => {
-                    setSearchTerm('');
-                    setSelectedCategory(null);
-                  }}
-                  data-testid="clear-search"
-                >
-                  Limpiar búsqueda
-                </Badge>
-              </div>
-            </Card>
-          ) : (
-            faqCategories
-              .filter(category => groupedFAQs[category.id]?.length > 0)
-              .map((category) => {
-                const IconComponent = category.icon;
-                const categoryFAQs = groupedFAQs[category.id];
-                
-                return (
-                  <div key={category.id} className="space-y-1">
-                    {/* Category Header */}
-                    <div className="flex items-center space-x-2">
-                      <div className={`p-1 rounded-md ${category.color} border`}>
-                        <IconComponent className="w-3 h-3" />
-                      </div>
-                      <div>
+        {(searchTerm || showSearchMode) ? (
+          // Search Results View (Original Structure)
+          <div className="space-y-2">
+            {Object.keys(groupedFAQs).length === 0 ? (
+              <Card className="p-6 text-center">
+                <div className="max-w-sm mx-auto">
+                  <Search className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
+                  <h3 className="text-base font-semibold text-foreground mb-2">
+                    No se encontraron preguntas
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Intenta con términos diferentes.
+                  </p>
+                  <Badge
+                    variant="outline"
+                    className="cursor-pointer hover-elevate text-xs"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setSelectedCategory(null);
+                    }}
+                    data-testid="clear-search"
+                  >
+                    Limpiar búsqueda
+                  </Badge>
+                </div>
+              </Card>
+            ) : (
+              faqCategories
+                .filter(category => groupedFAQs[category.id]?.length > 0)
+                .map((category) => {
+                  const IconComponent = category.icon;
+                  const categoryFAQs = groupedFAQs[category.id];
+                  
+                  return (
+                    <div key={category.id} className="space-y-1">
+                      <div className="flex items-center space-x-2">
+                        <div className={`p-1 rounded-md ${category.color} border`}>
+                          <IconComponent className="w-3 h-3" />
+                        </div>
                         <h3 className="text-sm font-semibold text-foreground">
                           {category.name}
                         </h3>
+                        <Badge variant="secondary" className="ml-auto text-xs">
+                          {categoryFAQs.length}
+                        </Badge>
                       </div>
-                      <Badge variant="secondary" className="ml-auto text-xs">
-                        {categoryFAQs.length}
-                      </Badge>
+                      <Card className="border-muted/30">
+                        <CardContent className="p-2">
+                          <Accordion
+                            type="multiple"
+                            value={openItems}
+                            onValueChange={handleAccordionChange}
+                            className="space-y-1"
+                          >
+                            {categoryFAQs.map((faq) => (
+                              <AccordionItem
+                                key={faq.id}
+                                value={faq.id}
+                                className="border border-muted/20 rounded-md px-2 py-0.5 hover-elevate transition-all duration-300"
+                                data-testid={`faq-item-${faq.id}`}
+                              >
+                                <AccordionTrigger className="text-left hover:no-underline group py-1.5">
+                                  <div className="flex items-start space-x-2 flex-1">
+                                    <ChevronRight className="w-3 h-3 text-primary mt-0.5 group-data-[state=open]:rotate-90 transition-transform duration-200" />
+                                    <span className="font-medium text-xs text-foreground group-hover:text-primary transition-colors duration-200">
+                                      {faq.question}
+                                    </span>
+                                  </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="pb-1">
+                                  <div className="pl-4">
+                                    <p className="text-xs text-muted-foreground leading-relaxed mb-1">
+                                      {faq.answer}
+                                    </p>
+                                    {faq.tags.length > 0 && (
+                                      <div className="flex flex-wrap gap-1">
+                                        {faq.tags.slice(0, 3).map((tag, index) => (
+                                          <Badge
+                                            key={index}
+                                            variant="outline"
+                                            className="text-xs cursor-pointer hover-elevate"
+                                            onClick={() => handleSearchChange(tag)}
+                                            data-testid={`tag-${tag}`}
+                                          >
+                                            {tag}
+                                          </Badge>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </AccordionContent>
+                              </AccordionItem>
+                            ))}
+                          </Accordion>
+                        </CardContent>
+                      </Card>
                     </div>
+                  );
+                })
+            )}
+          </div>
+        ) : (
+          // Compact Category View (New Structure)
+          <div className="space-y-3">
+            {/* Search Trigger */}
+            <Card 
+              className="p-4 border-muted/30 hover-elevate cursor-pointer transition-all duration-300" 
+              onClick={() => setShowSearchMode(true)}
+              data-testid="search-trigger"
+            >
+              <div className="flex items-center space-x-3">
+                <Search className="w-5 h-5 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Buscar en preguntas frecuentes...</span>
+              </div>
+            </Card>
 
-                    {/* FAQ Items */}
-                    <Card className="border-muted/30">
-                      <CardContent className="p-2">
-                        <Accordion
-                          type="multiple"
-                          value={openItems}
-                          onValueChange={handleAccordionChange}
-                          className="space-y-1"
-                        >
-                          {categoryFAQs.map((faq) => (
-                            <AccordionItem
-                              key={faq.id}
-                              value={faq.id}
-                              className="border border-muted/20 rounded-md px-2 py-0.5 hover-elevate transition-all duration-300"
-                              data-testid={`faq-item-${faq.id}`}
-                            >
-                              <AccordionTrigger className="text-left hover:no-underline group py-1.5">
-                                <div className="flex items-start space-x-2 flex-1">
-                                  <ChevronRight className="w-3 h-3 text-primary mt-0.5 group-data-[state=open]:rotate-90 transition-transform duration-200" />
-                                  <span className="font-medium text-xs text-foreground group-hover:text-primary transition-colors duration-200">
-                                    {faq.question}
-                                  </span>
-                                </div>
-                              </AccordionTrigger>
-                              <AccordionContent className="pb-1">
-                                <div className="pl-4">
-                                  <p className="text-xs text-muted-foreground leading-relaxed mb-1">
-                                    {faq.answer}
-                                  </p>
-                                  
-                                  {/* Tags */}
-                                  {faq.tags.length > 0 && (
-                                    <div className="flex flex-wrap gap-1">
-                                      {faq.tags.slice(0, 3).map((tag, index) => (
-                                        <Badge
-                                          key={index}
-                                          variant="outline"
-                                          className="text-xs cursor-pointer hover-elevate"
-                                          onClick={() => handleSearchChange(tag)}
-                                          data-testid={`tag-${tag}`}
-                                        >
-                                          {tag}
-                                        </Badge>
-                                      ))}
-                                    </div>
-                                  )}
-                                </div>
-                              </AccordionContent>
-                            </AccordionItem>
-                          ))}
-                        </Accordion>
-                      </CardContent>
-                    </Card>
+            {/* Category Accordions */}
+            {faqCategories.map((category) => {
+              const IconComponent = category.icon;
+              const categoryFAQs = faqData.filter(faq => faq.category === category.id);
+              const isExpanded = expandedCategories.includes(category.id);
+              const displayedQuestions = getPriorityQuestions(categoryFAQs, category.id);
+              const hasMoreQuestions = displayedQuestions.length < categoryFAQs.length;
+              
+              return (
+                <Card key={category.id} className="border-muted/30 overflow-hidden">
+                  {/* Category Header */}
+                  <div 
+                    className="p-4 cursor-pointer hover-elevate transition-all duration-300 border-b border-muted/20"
+                    onClick={() => handleCategoryToggle(category.id)}
+                    data-testid={`category-toggle-${category.id}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <div className={`p-2 rounded-lg ${category.color} border`}>
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-semibold text-foreground">
+                            {category.name}
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            {category.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="secondary" className="text-xs">
+                          {categoryFAQs.length}
+                        </Badge>
+                        <ChevronRight className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`} />
+                      </div>
+                    </div>
                   </div>
-                );
-              })
-          )}
-        </div>
+
+                  {/* Expanded Content */}
+                  {isExpanded && (
+                    <CardContent className="p-4">
+                      <Accordion
+                        type="multiple"
+                        value={openItems}
+                        onValueChange={handleAccordionChange}
+                        className="space-y-2"
+                      >
+                        {displayedQuestions.map((faq) => (
+                          <AccordionItem
+                            key={faq.id}
+                            value={faq.id}
+                            className="border border-muted/20 rounded-lg px-3 py-1 hover-elevate transition-all duration-300"
+                            data-testid={`faq-item-${faq.id}`}
+                          >
+                            <AccordionTrigger className="text-left hover:no-underline group py-2">
+                              <div className="flex items-start space-x-3 flex-1">
+                                <ChevronRight className="w-4 h-4 text-primary mt-0.5 group-data-[state=open]:rotate-90 transition-transform duration-200" />
+                                <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors duration-200">
+                                  {faq.question}
+                                </span>
+                              </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="pb-2">
+                              <div className="pl-7">
+                                <p className="text-sm text-muted-foreground leading-relaxed mb-2">
+                                  {faq.answer}
+                                </p>
+                                {faq.tags.length > 0 && (
+                                  <div className="flex flex-wrap gap-1">
+                                    {faq.tags.slice(0, 3).map((tag, index) => (
+                                      <Badge
+                                        key={index}
+                                        variant="outline"
+                                        className="text-xs cursor-pointer hover-elevate"
+                                        onClick={() => handleSearchChange(tag)}
+                                        data-testid={`tag-${tag}`}
+                                      >
+                                        {tag}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+
+                      {/* Show More Button */}
+                      {hasMoreQuestions && (
+                        <div className="mt-4 text-center">
+                          <Badge
+                            variant="outline"
+                            className="cursor-pointer hover-elevate px-4 py-2 text-sm"
+                            onClick={() => handleShowMoreQuestions(category.id)}
+                            data-testid={`show-more-${category.id}`}
+                          >
+                            Ver {categoryFAQs.length - displayedQuestions.length} preguntas más
+                          </Badge>
+                        </div>
+                      )}
+                    </CardContent>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        )}
 
         {/* Contact CTA */}
         <div className="mt-8">
