@@ -286,40 +286,40 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-12 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
+    <section className="py-6 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-3 signature-underline">
+        <div className="text-center mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-secondary mb-2 signature-underline">
             Preguntas Frecuentes
           </h2>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
             Encuentra respuestas a las preguntas más comunes sobre Torrentera 2.
           </p>
         </div>
 
         {/* Search and Filter */}
-        <div className="mb-8">
-          <Card className="p-4 border-muted/30">
+        <div className="mb-4">
+          <Card className="p-2 border-muted/30">
             {/* Search Input */}
-            <div className="mb-4">
+            <div className="mb-2">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 text-muted-foreground w-3 h-3" />
                 <Input
                   id="faq-search"
                   type="text"
-                  placeholder="Buscar preguntas..."
+                  placeholder="Buscar..."
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="pl-10 pr-4 py-2 text-sm border-border/50 bg-background"
+                  className="pl-7 pr-3 py-1 text-xs h-7 border-border/50 bg-background"
                   data-testid="faq-search-input"
                 />
               </div>
             </div>
 
             {/* Category Filters */}
-            <div className="space-y-2">
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-1">
+              <div className="flex flex-wrap gap-1">
                 <Badge
                   variant={selectedCategory === null ? "default" : "secondary"}
                   className={`cursor-pointer px-3 py-1 text-xs hover-elevate transition-all duration-300 ${
@@ -371,7 +371,7 @@ export default function FAQ() {
         )}
 
         {/* FAQ Content */}
-        <div className="space-y-6">
+        <div className="space-y-2">
           {Object.keys(groupedFAQs).length === 0 ? (
             <Card className="p-6 text-center">
               <div className="max-w-sm mx-auto">
@@ -403,14 +403,14 @@ export default function FAQ() {
                 const categoryFAQs = groupedFAQs[category.id];
                 
                 return (
-                  <div key={category.id} className="space-y-3">
+                  <div key={category.id} className="space-y-1">
                     {/* Category Header */}
                     <div className="flex items-center space-x-2">
-                      <div className={`p-2 rounded-lg ${category.color} border`}>
-                        <IconComponent className="w-4 h-4" />
+                      <div className={`p-1 rounded-md ${category.color} border`}>
+                        <IconComponent className="w-3 h-3" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="text-sm font-semibold text-foreground">
                           {category.name}
                         </h3>
                       </div>
@@ -421,31 +421,31 @@ export default function FAQ() {
 
                     {/* FAQ Items */}
                     <Card className="border-muted/30">
-                      <CardContent className="p-4">
+                      <CardContent className="p-2">
                         <Accordion
                           type="multiple"
                           value={openItems}
                           onValueChange={handleAccordionChange}
-                          className="space-y-2"
+                          className="space-y-1"
                         >
                           {categoryFAQs.map((faq) => (
                             <AccordionItem
                               key={faq.id}
                               value={faq.id}
-                              className="border border-muted/20 rounded-lg px-4 py-1 hover-elevate transition-all duration-300"
+                              className="border border-muted/20 rounded-md px-2 py-0.5 hover-elevate transition-all duration-300"
                               data-testid={`faq-item-${faq.id}`}
                             >
-                              <AccordionTrigger className="text-left hover:no-underline group py-3">
+                              <AccordionTrigger className="text-left hover:no-underline group py-1.5">
                                 <div className="flex items-start space-x-2 flex-1">
-                                  <ChevronRight className="w-4 h-4 text-primary mt-1 group-data-[state=open]:rotate-90 transition-transform duration-200" />
-                                  <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors duration-200">
+                                  <ChevronRight className="w-3 h-3 text-primary mt-0.5 group-data-[state=open]:rotate-90 transition-transform duration-200" />
+                                  <span className="font-medium text-xs text-foreground group-hover:text-primary transition-colors duration-200">
                                     {faq.question}
                                   </span>
                                 </div>
                               </AccordionTrigger>
-                              <AccordionContent className="pb-3">
-                                <div className="pl-6">
-                                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                              <AccordionContent className="pb-1">
+                                <div className="pl-4">
+                                  <p className="text-xs text-muted-foreground leading-relaxed mb-1">
                                     {faq.answer}
                                   </p>
                                   
