@@ -200,7 +200,7 @@ export default function Properties() {
                   </div>
                 )}
                 
-                {property.available !== undefined && (
+                {property.available !== undefined && !property.comingSoon && (
                   <div className="absolute top-4 right-4">
                     <Badge variant="secondary" className="bg-white/90 text-secondary-foreground font-bold">
                       {property.available} Disponibles
