@@ -165,7 +165,7 @@ export default function Amenities() {
   };
 
   return (
-    <section className="pt-8 pb-0 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
+    <section className="pt-4 pb-0 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -178,7 +178,7 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="max-w-4xl mb-6">
+        <div className="max-w-4xl mb-3">
           <div className="inline-flex items-center space-x-3 mb-8">
             <Star className="w-6 h-6 text-primary animate-pulse" />
             <span className="font-display text-lg text-primary tracking-wide uppercase">Experiencia Premium</span>
@@ -196,7 +196,7 @@ export default function Amenities() {
         </div>
 
         {/* Amenities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-2">
           {amenities.map((amenity, index) => {
             const IconComponent = amenity.icon;
             const isExpanded = expandedAmenities.has(amenity.id);
@@ -290,12 +290,12 @@ export default function Amenities() {
 
         {/* Additional Features */}
         <div className="scroll-reveal" ref={(el) => revealRefs.current[5] = el}>
-          <h3 className="font-display text-3xl text-center mb-8 text-foreground signature-underline">
+          <h3 className="font-display text-3xl text-center mb-4 text-foreground signature-underline">
             Características Adicionales
           </h3>
           
-          <div className="bg-muted/30 rounded-3xl p-6 lg:p-8">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
+          <div className="bg-muted/30 rounded-3xl p-4 lg:p-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
               {additionalFeatures.map((feature, index) => {
                 const IconComponent = feature.icon;
                 return (
