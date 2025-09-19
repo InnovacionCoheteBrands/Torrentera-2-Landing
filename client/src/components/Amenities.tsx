@@ -53,18 +53,18 @@ const amenities: SimpleAmenity[] = [
     subtitle: "Diversión Segura para los Pequeños",
     description: "Un espacio seguro diseñado para los más pequeños con equipamiento certificado y superficie anti-derrapante.",
     image: playgroundImage,
-    features: ["Equipamiento seguro", "Área techada", "Superficie anti-derrapante", "Iluminación LED"],
+    features: ["Equipamiento seguro", "Superficie anti-derrapante", "Iluminación LED"],
     size: "medium",
     position: { row: 2, col: 3 },
     icon: Star
   },
   {
     id: "sports",
-    title: "Cancha Deportiva",
-    subtitle: "Multiusos Profesional",
+    title: "Cancha de Usos Múltiples",
+    subtitle: "Espacio Versátil",
     description: "Cancha profesional multiusos para fútbol, básquetbol y volleyball con superficie de alta calidad.",
     image: sportsImage,
-    features: ["Superficie profesional", "Iluminación LED", "Marcadores digitales", "Gradas"],
+    features: ["Superficie profesional", "Iluminación LED", "Marcadores digitales"],
     size: "small",
     position: { row: 3, col: 1 },
     icon: Sparkles
