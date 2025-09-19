@@ -1,11 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import LocationBenefits from "@/components/LocationBenefits";
-import ResortCarousel from "@/components/ResortCarousel";
-import Amenities from "@/components/Amenities";
-import Properties from "@/components/Properties";
 import FAQ from "@/components/FAQ";
 import ContactForm from "@/components/ContactForm";
+import { 
+  AmenitiesWithSuspense as Amenities,
+  PropertiesWithSuspense as Properties,
+  LocationBenefitsWithSuspense as LocationBenefits,
+  ResortCarouselWithSuspense as ResortCarousel
+} from '@/components/LazyComponents';
 
 export default function Home() {
   return (
