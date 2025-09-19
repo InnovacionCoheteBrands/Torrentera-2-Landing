@@ -230,8 +230,8 @@ export default function LocationBenefits() {
                         <h3 className="font-display font-display-bold text-xl md:text-2xl text-foreground">
                           {benefit.title}
                         </h3>
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
-                          {index + 1}
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold flex items-center justify-center flex-shrink-0 leading-none">
+                          <span className="relative" style={{ top: '0.5px' }}>{index + 1}</span>
                         </div>
                       </div>
                       
