@@ -5,7 +5,7 @@ import {
   ChevronUp, Eye, Maximize2, Check, X, Wifi, TreePine, Building2
 } from "lucide-react";
 import poolImage from "@assets/pool-torrentera.png";
-import gymImage from "@assets/gym-torrentera.png";
+import gymImage from "@assets/F-Gym 1.0 (1)_1758305253502.png";
 import playgroundImage from "@assets/F-Parque 1.0 noche_1757796012276.png";
 import sportsImage from "@assets/sports-torrentera.png";
 import terraceImage from "@assets/Terraza 3 noche (1)_1758305118345.png";
