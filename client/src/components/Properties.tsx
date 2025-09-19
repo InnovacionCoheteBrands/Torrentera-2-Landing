@@ -40,20 +40,12 @@ const properties: Property[] = [
 ];
 
 export default function Properties() {
-  const [activeFilter, setActiveFilter] = useState<"casas" | "terrenos" | "todos">("todos");
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const handleMoreInfo = (propertyType: string) => {
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const filteredProperties = properties.filter(property => {
-    if (activeFilter === "todos") return true;
-    if (activeFilter === "casas") return property.type === "casa";
-    if (activeFilter === "terrenos") return property.type === "terreno";
-    return true;
-  });
 
   useEffect(() => {
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -117,63 +109,12 @@ export default function Properties() {
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div 
-          className="flex justify-center mb-12 scroll-reveal"
-          ref={(el) => revealRefs.current[1] = el}
-        >
-          <div className="glass-card rounded-full p-2 inline-flex">
-            <Button
-              variant={activeFilter === "todos" ? "default" : "ghost"}
-              size="sm"
-              onClick={() => setActiveFilter("todos")}
-              className={`rounded-full px-6 font-semibold transition-all duration-300 ${
-                activeFilter === "todos" 
-                  ? "shadow-lg scale-105" 
-                  : "hover:bg-muted"
-              }`}
-              data-testid="filter-todos"
-            >
-              <Star className="w-4 h-4 mr-2" />
-              Todos
-            </Button>
-            <Button
-              variant={activeFilter === "casas" ? "default" : "ghost"}
-              size="sm"
-              onClick={() => setActiveFilter("casas")}
-              className={`rounded-full px-6 font-semibold transition-all duration-300 ${
-                activeFilter === "casas" 
-                  ? "shadow-lg scale-105" 
-                  : "hover:bg-muted"
-              }`}
-              data-testid="filter-casas"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Casas
-            </Button>
-            <Button
-              variant={activeFilter === "terrenos" ? "default" : "ghost"}
-              size="sm"
-              onClick={() => setActiveFilter("terrenos")}
-              className={`rounded-full px-6 font-semibold transition-all duration-300 ${
-                activeFilter === "terrenos" 
-                  ? "shadow-lg scale-105" 
-                  : "hover:bg-muted"
-              }`}
-              data-testid="filter-terrenos"
-            >
-              <Square className="w-4 h-4 mr-2" />
-              Terrenos
-            </Button>
-          </div>
-        </div>
-
         {/* Properties Grid */}
         <div 
           className="grid lg:grid-cols-2 gap-8 mb-16 scroll-reveal"
-          ref={(el) => revealRefs.current[2] = el}
+          ref={(el) => revealRefs.current[1] = el}
         >
-          {filteredProperties.map((property, index) => (
+          {properties.map((property, index) => (
             <Card 
               key={property.type}
               className={`group overflow-hidden hover-elevate transition-all duration-500 ${
@@ -277,7 +218,7 @@ export default function Properties() {
         {/* Premium Statistics */}
         <div 
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 scroll-reveal"
-          ref={(el) => revealRefs.current[3] = el}
+          ref={(el) => revealRefs.current[2] = el}
         >
           {[
             { value: "82", label: "Total de Lotes", icon: Square },
@@ -300,7 +241,7 @@ export default function Properties() {
         </div>
 
         {/* Legal Disclaimer */}
-        <div className="text-center scroll-reveal" ref={(el) => revealRefs.current[4] = el}>
+        <div className="text-center scroll-reveal" ref={(el) => revealRefs.current[3] = el}>
           <div className="max-w-4xl mx-auto glass-card rounded-xl p-6">
             <p className="text-xs text-muted-foreground leading-relaxed">
               *Las imágenes son sólo ilustrativas, Ingeniería Absoluta se reserva el derecho de cambios sin previo aviso.<br/>
