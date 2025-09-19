@@ -165,7 +165,7 @@ export default function Amenities() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
+    <section className="py-12 bg-gradient-to-b from-muted/20 via-background to-muted/10 relative overflow-hidden" id="amenidades">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -178,7 +178,7 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="max-w-4xl mb-16">
+        <div className="max-w-4xl mb-10">
           <div className="inline-flex items-center space-x-3 mb-8">
             <Star className="w-6 h-6 text-primary animate-pulse" />
             <span className="font-display text-lg text-primary tracking-wide uppercase">Experiencia Premium</span>
@@ -196,7 +196,7 @@ export default function Amenities() {
         </div>
 
         {/* Amenities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {amenities.map((amenity, index) => {
             const IconComponent = amenity.icon;
             const isExpanded = expandedAmenities.has(amenity.id);
