@@ -1,12 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import FAQ from "@/components/FAQ";
+import LocationBenefits from "@/components/LocationBenefits";
+import Amenities from "@/components/Amenities";
+import Properties from "@/components/Properties";
 import ContactForm from "@/components/ContactForm";
-import { 
-  AmenitiesWithSuspense as Amenities,
-  PropertiesWithSuspense as Properties,
-  LocationBenefitsWithSuspense as LocationBenefits
-} from '@/components/LazyComponents';
 
 export default function Home() {
   return (
@@ -18,7 +15,6 @@ export default function Home() {
         <LocationBenefits />
         <Amenities />
         <Properties />
-        <FAQ />
         <ContactForm />
       </main>
 
@@ -37,15 +33,16 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Contacto</h4>
               <div className="space-y-2 text-sm opacity-80">
-                <p>📞 33-2212-1492</p>
+                <p>📞 (33) 1234-5678</p>
                 <p>✉️ ventas@torrentera2.com</p>
-                <p>📍 Calle Fernando Calderón 5035, Huentitan</p>
+                <p>📍 Huentitán, Guadalajara, Jalisco</p>
               </div>
             </div>
             
             <div>
               <h4 className="font-semibold mb-4">Características</h4>
               <div className="space-y-2 text-sm opacity-80">
+                <p>• 82 terrenos y 5 casas</p>
                 <p>• Acceso controlado 24/7</p>
                 <p>• Amenidades completas</p>
                 <p>• Financiamiento disponible</p>
