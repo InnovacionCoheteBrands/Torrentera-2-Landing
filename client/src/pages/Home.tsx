@@ -5,8 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import { 
   AmenitiesWithSuspense as Amenities,
   PropertiesWithSuspense as Properties,
-  LocationBenefitsWithSuspense as LocationBenefits,
-  ResortCarouselWithSuspense as ResortCarousel
+  LocationBenefitsWithSuspense as LocationBenefits
 } from '@/components/LazyComponents';
 
 export default function Home() {
@@ -17,7 +16,6 @@ export default function Home() {
       <main id="inicio">
         <Hero />
         <LocationBenefits />
-        <ResortCarousel />
         <Amenities />
         <Properties />
         <FAQ />

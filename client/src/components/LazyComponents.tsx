@@ -4,7 +4,6 @@ import { lazy, Suspense } from 'react';
 export const LazyAmenities = lazy(() => import('./Amenities'));
 export const LazyProperties = lazy(() => import('./Properties'));
 export const LazyLocationBenefits = lazy(() => import('./LocationBenefits'));
-export const LazyResortCarousel = lazy(() => import('./ResortCarousel'));
 
 // Loading skeletons for better UX
 const SectionSkeleton = ({ height = "600px" }: { height?: string }) => (
@@ -33,8 +32,3 @@ export const LocationBenefitsWithSuspense = () => (
   </Suspense>
 );
 
-export const ResortCarouselWithSuspense = () => (
-  <Suspense fallback={<SectionSkeleton height="500px" />}>
-    <LazyResortCarousel />
-  </Suspense>
-);
