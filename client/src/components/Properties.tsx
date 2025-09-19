@@ -110,7 +110,7 @@ export default function Properties() {
 
         {/* Properties Grid */}
         <div 
-          className="grid lg:grid-cols-2 gap-8 mb-12 scroll-reveal"
+          className="grid lg:grid-cols-2 gap-6 mb-12 scroll-reveal"
           ref={(el) => revealRefs.current[1] = el}
         >
           {properties.map((property, index) => (
@@ -124,7 +124,7 @@ export default function Properties() {
               data-testid={`property-card-${property.type}`}
             >
               {/* Property Image */}
-              <div className="relative overflow-hidden h-64">
+              <div className="relative overflow-hidden h-48 md:h-56">
                 <img 
                   src={property.type === "casa" ? houseImage : lotImage}
                   alt={property.title}
@@ -168,7 +168,7 @@ export default function Properties() {
                 </div>
               </div>
 
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 {/* Features Grid */}
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   {property.features.map((feature, idx) => (
