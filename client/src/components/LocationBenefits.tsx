@@ -178,7 +178,7 @@ export default function LocationBenefits() {
         <div className="text-center mb-12 scroll-reveal" ref={(el) => revealRefs.current[0] = el} data-node-index="0">
           <div className="inline-flex items-center space-x-3 mb-8">
             <Star className="w-6 h-6 text-primary animate-pulse" />
-            <span className="font-display text-lg text-primary tracking-wide">UBICACIÓN ESTRATÉGICA</span>
+            <span className="font-display text-lg text-primary tracking-wide">El corazón de Huentitán, dentro de Guadalajara</span>
             <Star className="w-6 h-6 text-primary animate-pulse" />
           </div>
           

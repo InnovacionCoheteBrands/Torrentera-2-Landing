@@ -159,7 +159,7 @@ export default function ContactForm() {
     {
       icon: MapPin,
       title: "Dirección",
-      details: ["Huentitán, Guadalajara", "Jalisco, México"],
+      details: ["El corazón de Huentitán, dentro de Guadalajara", "Jalisco, México"],
       action: null
     },
     {
