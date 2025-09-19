@@ -286,50 +286,43 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-24 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
-      <div className="max-w-7xl mx-auto px-4">
+    <section className="py-12 bg-background" id="preguntas-frecuentes" data-testid="faq-section">
+      <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4 signature-underline">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-3 signature-underline">
             Preguntas Frecuentes
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-            Encuentra respuestas a las preguntas más comunes sobre Torrentera 2. 
-            Si no encuentras lo que buscas, ¡contáctanos directamente!
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+            Encuentra respuestas a las preguntas más comunes sobre Torrentera 2.
           </p>
         </div>
 
         {/* Search and Filter */}
-        <div className="mb-12">
-          <Card className="p-6 border-muted/30">
+        <div className="mb-8">
+          <Card className="p-4 border-muted/30">
             {/* Search Input */}
-            <div className="mb-6">
-              <Label htmlFor="faq-search" className="text-base font-medium text-foreground mb-3 block">
-                Buscar preguntas
-              </Label>
+            <div className="mb-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
                   id="faq-search"
                   type="text"
-                  placeholder="Busca por palabra clave: precios, ubicación, amenidades..."
+                  placeholder="Buscar preguntas..."
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="pl-12 pr-4 py-3 text-lg border-border/50 bg-background"
+                  className="pl-10 pr-4 py-2 text-sm border-border/50 bg-background"
                   data-testid="faq-search-input"
                 />
               </div>
             </div>
 
             {/* Category Filters */}
-            <div className="space-y-3">
-              <Label className="text-base font-medium text-foreground">
-                Filtrar por categoría
-              </Label>
-              <div className="flex flex-wrap gap-3">
+            <div className="space-y-2">
+              <div className="flex flex-wrap gap-2">
                 <Badge
                   variant={selectedCategory === null ? "default" : "secondary"}
-                  className={`cursor-pointer px-4 py-2 hover-elevate transition-all duration-300 ${
+                  className={`cursor-pointer px-3 py-1 text-xs hover-elevate transition-all duration-300 ${
                     selectedCategory === null 
                       ? 'bg-primary text-primary-foreground' 
                       : 'bg-muted text-muted-foreground hover:bg-primary/10'
@@ -337,8 +330,8 @@ export default function FAQ() {
                   onClick={() => handleCategoryFilter(null)}
                   data-testid="filter-all"
                 >
-                  <HelpCircle className="w-4 h-4 mr-2" />
-                  Todas las categorías
+                  <HelpCircle className="w-3 h-3 mr-1" />
+                  Todas
                 </Badge>
                 {faqCategories.map((category) => {
                   const IconComponent = category.icon;
@@ -346,7 +339,7 @@ export default function FAQ() {
                     <Badge
                       key={category.id}
                       variant={selectedCategory === category.id ? "default" : "secondary"}
-                      className={`cursor-pointer px-4 py-2 hover-elevate transition-all duration-300 ${
+                      className={`cursor-pointer px-3 py-1 text-xs hover-elevate transition-all duration-300 ${
                         selectedCategory === category.id 
                           ? 'bg-primary text-primary-foreground' 
                           : 'bg-muted text-muted-foreground hover:bg-primary/10'
@@ -354,7 +347,7 @@ export default function FAQ() {
                       onClick={() => handleCategoryFilter(category.id)}
                       data-testid={`filter-${category.id}`}
                     >
-                      <IconComponent className="w-4 h-4 mr-2" />
+                      <IconComponent className="w-3 h-3 mr-1" />
                       {category.name}
                     </Badge>
                   );
@@ -366,43 +359,40 @@ export default function FAQ() {
 
         {/* Results Summary */}
         {(searchTerm || selectedCategory) && (
-          <div className="mb-8">
-            <Card className="p-4 bg-muted/10 border-muted/20">
-              <p className="text-sm text-muted-foreground">
-                Mostrando {filteredFAQs.length} preguntas
-                {searchTerm && ` que contienen "${searchTerm}"`}
-                {selectedCategory && ` en la categoría "${faqCategories.find(c => c.id === selectedCategory)?.name}"`}
+          <div className="mb-4">
+            <div className="p-3 bg-muted/10 border border-muted/20 rounded-lg">
+              <p className="text-xs text-muted-foreground">
+                {filteredFAQs.length} preguntas
+                {searchTerm && ` con "${searchTerm}"`}
+                {selectedCategory && ` en ${faqCategories.find(c => c.id === selectedCategory)?.name}`}
               </p>
-            </Card>
+            </div>
           </div>
         )}
 
         {/* FAQ Content */}
-        <div className="space-y-8">
+        <div className="space-y-6">
           {Object.keys(groupedFAQs).length === 0 ? (
-            <Card className="p-12 text-center">
-              <div className="max-w-md mx-auto">
-                <Search className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+            <Card className="p-6 text-center">
+              <div className="max-w-sm mx-auto">
+                <Search className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
+                <h3 className="text-base font-semibold text-foreground mb-2">
                   No se encontraron preguntas
                 </h3>
-                <p className="text-muted-foreground mb-4">
-                  No encontramos preguntas que coincidan con tu búsqueda. 
-                  Intenta con términos diferentes o contacta directamente con nosotros.
+                <p className="text-sm text-muted-foreground mb-3">
+                  Intenta con términos diferentes.
                 </p>
-                <div className="flex justify-center">
-                  <Badge
-                    variant="outline"
-                    className="cursor-pointer hover-elevate"
-                    onClick={() => {
-                      setSearchTerm('');
-                      setSelectedCategory(null);
-                    }}
-                    data-testid="clear-search"
-                  >
-                    Limpiar búsqueda
-                  </Badge>
-                </div>
+                <Badge
+                  variant="outline"
+                  className="cursor-pointer hover-elevate text-xs"
+                  onClick={() => {
+                    setSearchTerm('');
+                    setSelectedCategory(null);
+                  }}
+                  data-testid="clear-search"
+                >
+                  Limpiar búsqueda
+                </Badge>
               </div>
             </Card>
           ) : (
@@ -413,59 +403,56 @@ export default function FAQ() {
                 const categoryFAQs = groupedFAQs[category.id];
                 
                 return (
-                  <div key={category.id} className="space-y-4">
+                  <div key={category.id} className="space-y-3">
                     {/* Category Header */}
-                    <div className="flex items-center space-x-3">
-                      <div className={`p-3 rounded-xl ${category.color} border`}>
-                        <IconComponent className="w-6 h-6" />
+                    <div className="flex items-center space-x-2">
+                      <div className={`p-2 rounded-lg ${category.color} border`}>
+                        <IconComponent className="w-4 h-4" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold text-foreground">
+                        <h3 className="text-lg font-semibold text-foreground">
                           {category.name}
                         </h3>
-                        <p className="text-sm text-muted-foreground">
-                          {category.description}
-                        </p>
                       </div>
-                      <Badge variant="secondary" className="ml-auto">
-                        {categoryFAQs.length} pregunta{categoryFAQs.length !== 1 ? 's' : ''}
+                      <Badge variant="secondary" className="ml-auto text-xs">
+                        {categoryFAQs.length}
                       </Badge>
                     </div>
 
                     {/* FAQ Items */}
                     <Card className="border-muted/30">
-                      <CardContent className="p-6">
+                      <CardContent className="p-4">
                         <Accordion
                           type="multiple"
                           value={openItems}
                           onValueChange={handleAccordionChange}
-                          className="space-y-4"
+                          className="space-y-2"
                         >
                           {categoryFAQs.map((faq) => (
                             <AccordionItem
                               key={faq.id}
                               value={faq.id}
-                              className="border border-muted/20 rounded-lg px-6 py-2 hover-elevate transition-all duration-300"
+                              className="border border-muted/20 rounded-lg px-4 py-1 hover-elevate transition-all duration-300"
                               data-testid={`faq-item-${faq.id}`}
                             >
-                              <AccordionTrigger className="text-left hover:no-underline group py-4">
-                                <div className="flex items-start space-x-3 flex-1">
-                                  <ChevronRight className="w-5 h-5 text-primary mt-1 group-data-[state=open]:rotate-90 transition-transform duration-200" />
-                                  <span className="font-medium text-foreground group-hover:text-primary transition-colors duration-200">
+                              <AccordionTrigger className="text-left hover:no-underline group py-3">
+                                <div className="flex items-start space-x-2 flex-1">
+                                  <ChevronRight className="w-4 h-4 text-primary mt-1 group-data-[state=open]:rotate-90 transition-transform duration-200" />
+                                  <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors duration-200">
                                     {faq.question}
                                   </span>
                                 </div>
                               </AccordionTrigger>
-                              <AccordionContent className="pb-4">
-                                <div className="pl-8">
-                                  <p className="text-muted-foreground leading-relaxed mb-4">
+                              <AccordionContent className="pb-3">
+                                <div className="pl-6">
+                                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                                     {faq.answer}
                                   </p>
                                   
                                   {/* Tags */}
                                   {faq.tags.length > 0 && (
-                                    <div className="flex flex-wrap gap-2">
-                                      {faq.tags.map((tag, index) => (
+                                    <div className="flex flex-wrap gap-1">
+                                      {faq.tags.slice(0, 3).map((tag, index) => (
                                         <Badge
                                           key={index}
                                           variant="outline"
@@ -492,26 +479,23 @@ export default function FAQ() {
         </div>
 
         {/* Contact CTA */}
-        <div className="mt-16">
-          <Card className="p-8 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
+        <div className="mt-8">
+          <Card className="p-4 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
             <div className="text-center">
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                ¿No encontraste lo que buscabas?
+              <h3 className="text-lg font-bold text-foreground mb-2">
+                ¿No encontraste tu respuesta?
               </h3>
-              <p className="text-lg text-muted-foreground mb-6">
-                Nuestro equipo de asesores especializados está listo para resolver 
-                todas tus dudas sobre Torrentera 2.
+              <p className="text-sm text-muted-foreground mb-4">
+                Contáctanos directamente para resolver tus dudas.
               </p>
-              <div className="flex justify-center">
-                <a
-                  href="#contacto"
-                  className="inline-flex items-center space-x-2 bg-primary text-primary-foreground px-8 py-3 rounded-xl font-semibold hover-elevate active-elevate-2 transition-all duration-300"
-                  data-testid="contact-cta"
-                >
-                  <span>Contáctanos Ahora</span>
-                  <ChevronRight className="w-5 h-5" />
-                </a>
-              </div>
+              <a
+                href="#contacto"
+                className="inline-flex items-center space-x-2 bg-primary text-primary-foreground px-6 py-2 rounded-lg text-sm font-semibold hover-elevate active-elevate-2 transition-all duration-300"
+                data-testid="contact-cta"
+              >
+                <span>Contáctanos</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
             </div>
           </Card>
         </div>
