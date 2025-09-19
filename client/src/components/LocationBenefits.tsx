@@ -287,72 +287,74 @@ export default function LocationBenefits() {
           </div>
 
           <div className="glass-card rounded-3xl overflow-hidden">
-
-            {/* Map Hero with Overlay */}
-            <div className="relative p-8 pb-0">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img 
-                  src={croquisImage}
-                  alt="Croquis de ubicación Torrentera 2"
-                  className="w-full h-auto object-contain bg-gradient-to-br from-muted/20 to-secondary/10"
-                  data-testid="location-map"
-                />
-                
-                {/* Floating Badge */}
-                <div className="absolute bottom-6 right-6 glass-card px-6 py-4 rounded-xl shadow-xl">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">Torrentera 2</p>
-                      <p className="text-xs text-muted-foreground">Huentitán Alto</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              
+              {/* Map Hero with Overlay - Más Compacto */}
+              <div className="relative p-6">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                  <img 
+                    src={croquisImage}
+                    alt="Croquis de ubicación Torrentera 2"
+                    className="w-full h-auto object-contain bg-gradient-to-br from-muted/20 to-secondary/10"
+                    data-testid="location-map"
+                  />
+                  
+                  {/* Floating Badge */}
+                  <div className="absolute bottom-4 right-4 glass-card px-4 py-2 rounded-xl shadow-xl">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                      <div>
+                        <p className="text-xs font-semibold text-foreground">Torrentera 2</p>
+                        <p className="text-xs text-muted-foreground">Huentitán Alto</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Editorial Points Grid */}
-            <div className="p-8">
-              <h4 className="font-display font-display-bold text-2xl text-foreground mb-8 text-center">
-                Destinos Cercanos
-              </h4>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {locationPoints.slice(0, 6).map((point, index) => (
-                  <div 
-                    key={index} 
-                    className="group glass-card p-4 rounded-xl hover-elevate cursor-pointer transition-all duration-300"
-                    data-testid={`location-point-${index}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                          <MapPin className="w-5 h-5 text-primary" />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-foreground text-sm">{point.name}</p>
-                          <div className="flex items-center space-x-2 text-xs text-muted-foreground mt-1">
-                            <span>{point.distance}</span>
-                            <div className="w-1 h-1 bg-muted-foreground/40 rounded-full"></div>
-                            <div className="flex items-center space-x-1">
-                              <Clock className="w-3 h-3" />
-                              <span>{point.time}</span>
+              {/* Editorial Points Grid */}
+              <div className="p-6">
+                <h4 className="font-display font-display-bold text-2xl text-foreground mb-8 text-center">
+                  Destinos Cercanos
+                </h4>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {locationPoints.slice(0, 6).map((point, index) => (
+                    <div 
+                      key={index} 
+                      className="group glass-card p-4 rounded-xl hover-elevate cursor-pointer transition-all duration-300"
+                      data-testid={`location-point-${index}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <MapPin className="w-5 h-5 text-primary" />
+                          </div>
+                          <div>
+                            <p className="font-semibold text-foreground text-sm">{point.name}</p>
+                            <div className="flex items-center space-x-2 text-xs text-muted-foreground mt-1">
+                              <span>{point.distance}</span>
+                              <div className="w-1 h-1 bg-muted-foreground/40 rounded-full"></div>
+                              <div className="flex items-center space-x-1">
+                                <Clock className="w-3 h-3" />
+                                <span>{point.time}</span>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              {/* CTA Footer */}
-              <div className="mt-8 p-6 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-xl text-center">
-                <p className="text-muted-foreground leading-relaxed">
-                  <span className="font-semibold text-foreground">Ubicación estratégica:</span> 
-                  Torrentera 2 te conecta con los principales destinos de Guadalajara, 
-                  combinando la exclusividad de un desarrollo privado con la comodidad de tenerlo todo cerca.
-                </p>
+                {/* CTA Footer */}
+                <div className="mt-8 p-6 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-xl text-center">
+                  <p className="text-muted-foreground leading-relaxed">
+                    <span className="font-semibold text-foreground">Ubicación estratégica:</span> 
+                    Torrentera 2 te conecta con los principales destinos de Guadalajara, 
+                    combinando la exclusividad de un desarrollo privado con la comodidad de tenerlo todo cerca.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
