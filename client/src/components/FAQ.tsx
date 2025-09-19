@@ -66,7 +66,7 @@ const faqData: FAQItem[] = [
   {
     id: 'ubicacion-1',
     question: '¿Dónde se encuentra ubicado Torrentera 2?',
-    answer: 'Torrentera 2 está estratégicamente ubicado en Huentitán, Guadalajara, Jalisco. Una zona de alto crecimiento y valorización inmobiliaria, con excelente conectividad hacia el centro de la ciudad y principales vías de comunicación.',
+    answer: 'Torrentera 2 está estratégicamente ubicado en Calle Fernando Calderón 5035, Huentitan, Jalisco. Una zona de alto crecimiento y valorización inmobiliaria, con excelente conectividad hacia el centro de la ciudad y principales vías de comunicación.',
     category: 'ubicacion',
     tags: ['ubicación', 'huentitán', 'guadalajara', 'zona'],
     priority: 1

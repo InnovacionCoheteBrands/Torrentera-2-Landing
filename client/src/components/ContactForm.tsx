@@ -147,8 +147,8 @@ export default function ContactForm() {
     {
       icon: Phone,
       title: "Teléfono",
-      details: ["(33) 1234-5678", "(33) 8765-4321"],
-      action: "tel:+523312345678"
+      details: ["33-2212-1492", "(33) 8765-4321"],
+      action: "tel:+523322121492"
     },
     {
       icon: Mail,
@@ -159,7 +159,7 @@ export default function ContactForm() {
     {
       icon: MapPin,
       title: "Dirección",
-      details: ["El corazón de Huentitán, dentro de Guadalajara", "Jalisco, México"],
+      details: ["Calle Fernando Calderón 5035, Huentitan", "Jalisco, México"],
       action: null
     },
     {
@@ -346,7 +346,7 @@ export default function ContactForm() {
                           type="tel"
                           value={formData.telefono}
                           onChange={(e) => handleInputChange('telefono', e.target.value)}
-                          placeholder="(33) 1234-5678"
+                          placeholder="33-2212-1492"
                           required
                           className="text-lg px-4 py-3 h-auto border border-border/50 bg-background transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-border"
                           data-testid="input-telefono"
@@ -498,7 +498,7 @@ export default function ContactForm() {
         data-testid="floating-whatsapp"
       >
         <a
-          href="https://wa.me/523312345678?text=Hola,%20me%20interesa%20obtener%20más%20información%20sobre%20Torrentera%202"
+          href="https://wa.me/523322121492?text=Hola,%20me%20interesa%20obtener%20más%20información%20sobre%20Torrentera%202"
           target="_blank"
           rel="noopener noreferrer"
           className="group relative block"
