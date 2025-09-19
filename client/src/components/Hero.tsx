@@ -244,7 +244,7 @@ export default function Hero() {
             {/* Main Column - Enhanced Glass Card with Content */}
             <div className="w-full max-w-4xl">
               <div 
-                className="glass-card rounded-2xl p-8 lg:p-12 max-w-2xl mx-auto reveal-up-stagger tilt-3d gpu-accelerated"
+                className="glass-card rounded-2xl p-8 lg:p-12 max-w-4xl mx-auto reveal-up-stagger tilt-3d gpu-accelerated"
                 ref={(el) => revealRefs.current[0] = el}
               >
                 
