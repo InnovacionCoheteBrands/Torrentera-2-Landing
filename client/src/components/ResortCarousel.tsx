@@ -38,7 +38,7 @@ const resortImages: ResortImage[] = [
     src: aerialView,
     alt: "Vista aérea del conjunto",
     title: "Vista Panorámica",
-    description: "82 terrenos exclusivos en el corazón de Huentitán"
+    description: "Desarrollo exclusivo en el corazón de Huentitán"
   },
   {
     src: facade,

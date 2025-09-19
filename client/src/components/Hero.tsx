@@ -306,33 +306,6 @@ export default function Hero() {
                 
                 {/* Premium Stats Chips with Enhanced Spacing */}
                 <div className="space-y-6">
-                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group" data-testid="metric-terrenos">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-terrenos-count">82</div>
-                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-terrenos-label">Terrenos Disponibles</div>
-                      </div>
-                      <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
-                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="glass-card-subtle rounded-xl p-8 hover-tilt group" data-testid="metric-casas">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-4xl font-display-bold text-white mb-1" data-testid="text-casas-count">5</div>
-                        <div className="text-gray-300 text-sm tracking-wide" data-testid="text-casas-label">Casas Modelo</div>
-                      </div>
-                      <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
-                        <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
 
                   <div className="glass-card-subtle rounded-xl p-8 hover-tilt group hairline-gold" data-testid="metric-ubicacion">
                     <div className="flex items-center justify-between">

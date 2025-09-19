@@ -35,7 +35,6 @@ const properties: Property[] = [
     size: "120-200m²",
     features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $890,000",
-    available: 82
   }
 ];
 
@@ -221,7 +220,6 @@ export default function Properties() {
           ref={(el) => revealRefs.current[2] = el}
         >
           {[
-            { value: "82", label: "Total de Lotes", icon: Square },
             { value: "130m²", label: "Construcción", icon: Home },
             { value: "100%", label: "Acceso Controlado", icon: Star },
             { value: "24/7", label: "Seguridad", icon: Star }
