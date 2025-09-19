@@ -21,14 +21,14 @@ const properties: Property[] = [
     size: "95-127m²",
     construction: "130m² construcción", 
     features: ["2-3 Recámaras", "2.5 Baños", "Sala-Comedor", "Cocina Integral", "Patio Trasero", "Estacionamiento"],
-    price: "Desde $2,950,000",
-    available: 5
+    price: "Próximamente",
+    available: 0
   },
   {
     type: "terreno",
     title: "Terrenos Residenciales",
     size: "120-200m²",
-    features: ["Servicios Completos", "Listo para Construir", "Acceso Pavimentado", "Drenaje", "Electricidad", "Agua Potable"],
+    features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $890,000",
     available: 82
   }
@@ -66,11 +66,6 @@ export default function Properties() {
                     alt="Casa modelo Torrentera 2"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-primary text-primary-foreground">
-                      {property.available} Disponibles
-                    </Badge>
-                  </div>
                 </div>
               )}
               
@@ -115,8 +110,16 @@ export default function Properties() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-2xl font-bold text-primary">{property.price}</p>
-                    <p className="text-sm text-muted-foreground">MXN</p>
+                    {property.type === "casa" ? (
+                      <div className="bg-secondary/10 px-4 py-2 rounded-lg">
+                        <p className="text-lg font-bold text-secondary">{property.price}</p>
+                      </div>
+                    ) : (
+                      <div>
+                        <p className="text-2xl font-bold text-primary">{property.price}</p>
+                        <p className="text-sm text-muted-foreground">MXN</p>
+                      </div>
+                    )}
                   </div>
                   <Button 
                     onClick={() => handleMoreInfo(property.type)}
@@ -132,14 +135,10 @@ export default function Properties() {
         </div>
 
         {/* Key Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
             <div className="text-3xl font-bold text-secondary mb-2">87</div>
             <div className="text-sm text-muted-foreground">Total de Lotes</div>
-          </div>
-          <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">5</div>
-            <div className="text-sm text-muted-foreground">Casas Disponibles</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
             <div className="text-3xl font-bold text-secondary mb-2">130m²</div>

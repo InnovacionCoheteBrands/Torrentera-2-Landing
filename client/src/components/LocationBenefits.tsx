@@ -28,7 +28,7 @@ const benefits = [
   {
     icon: TrendingUp,
     title: "Inversión Inteligente",
-    description: "Huentitán es una de las zonas con mayor crecimiento gracias a proyectos como Arena Guadalajara"
+    description: "Huentitán dentro del municipio de Guadalajara es una de las zonas con mayor crecimiento gracias a proyectos como Arena Guadalajara"
   },
   {
     icon: Clock,
@@ -51,7 +51,7 @@ export default function LocationBenefits() {
             Ubicación Privilegiada cerca de las Avenidas Principales
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Estratégicamente ubicado en Huentitán, una de las zonas con mayor crecimiento de Guadalajara
+            Estratégicamente ubicado en Huentitán dentro del municipio de Guadalajara, una de las zonas con mayor crecimiento
           </p>
         </div>
 

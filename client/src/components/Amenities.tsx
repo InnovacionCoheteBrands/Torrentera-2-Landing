@@ -28,23 +28,21 @@ const amenities: Amenity[] = [
     title: "Juegos Infantiles", 
     description: "Un espacio seguro y divertido diseñado especialmente para los más pequeños.",
     image: playgroundImage,
-    features: ["Equipamiento seguro", "Área techada", "Superficie anti-derrapante"]
+    features: ["Equipamiento seguro", "Superficie anti-derrapante", "Área familiar"]
   },
   {
-    title: "Cancha Deportiva",
-    description: "Cancha multiusos para basketball y fútbol con superficie profesional.",
+    title: "Cancha de Usos Múltiples",
+    description: "Cancha multiusos para basketball y fútbol perfecta para toda la familia.",
     image: sportsImage,
-    features: ["Superficie sintética", "Iluminación LED", "Gradas para espectadores"]
+    features: ["Iluminación LED", "Superficie profesional", "Espacio amplio"]
   }
 ];
 
 const additionalFeatures = [
   "Acceso Controlado 24/7",
-  "Terraza de Eventos", 
-  "Áreas Verdes Extensas",
+  "Área de Terraza", 
   "Estacionamiento de Visitas",
-  "Seguridad Privada",
-  "Jardines Paisajísticos"
+  "Seguridad Privada"
 ];
 
 export default function Amenities() {
