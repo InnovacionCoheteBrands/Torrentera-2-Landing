@@ -4,8 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useState, useRef, useEffect } from "react";
 import { Home, Square, Check, Star } from "lucide-react";
-import houseImage from "@assets/house-torrentera.png";
-import lotImage from "@assets/aerial-torrentera.png";
+import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
+import lotImage from "@assets/F-Aerea conjunto_1757797479717.png";
 
 interface Property {
   type: "casa" | "terreno";
@@ -125,12 +125,11 @@ export default function Properties() {
             >
               {/* Property Image */}
               <div className="relative overflow-hidden h-64">
-                <OptimizedImage
+                <img 
                   src={property.type === "casa" ? houseImage : lotImage}
                   alt={property.title}
-                  width={600}
-                  height={400}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ken-burns"
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 
