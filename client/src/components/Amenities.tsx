@@ -30,7 +30,7 @@ const amenities: SimpleAmenity[] = [
     id: "pool",
     title: "Alberca Resort",
     subtitle: "Experiencia de Resort Privado",
-    description: "Experimenta el lujo de un resort privado en tu propio hogar con nuestra alberca de diseño contemporáneo.",
+    description: "El corazón de nuestra comunidad y el lugar perfecto para refrescarte, relajarte y crear recuerdos inolvidables con tu familia.",
     image: poolImage,
     features: ["Diseño contemporáneo", "Área de descanso", "Paisajismo profesional", "Iluminación nocturna"],
     size: "hero",
@@ -41,7 +41,7 @@ const amenities: SimpleAmenity[] = [
     id: "gym",
     title: "Gimnasio Premium",
     subtitle: "Equipamiento de Última Generación",
-    description: "Mantente en forma en nuestro gimnasio de última generación con equipamiento profesional y ambiente climatizado.",
+    description: "Mantente en forma en nuestro gimnasio de última generación, equipado para que cumplas todas tus metas de bienestar.",
     image: gymImage,
     features: ["Equipamiento moderno", "Amplio espacio", "Iluminación natural", "Aire acondicionado"],
     size: "large", 
@@ -52,7 +52,7 @@ const amenities: SimpleAmenity[] = [
     id: "playground",
     title: "Juegos Infantiles",
     subtitle: "Diversión Segura para los Pequeños",
-    description: "Un espacio seguro diseñado para los más pequeños con equipamiento certificado y superficie anti-derrapante.",
+    description: "Un espacio seguro y divertido, diseñado para que los más pequeños de la familia puedan jugar, explorar y hacer nuevos amigos.",
     image: playgroundImage,
     features: ["Equipamiento seguro", "Superficie anti-derrapante", "Iluminación LED"],
     size: "medium",
@@ -63,7 +63,7 @@ const amenities: SimpleAmenity[] = [
     id: "sports",
     title: "Cancha de Usos Múltiples",
     subtitle: "Espacio Versátil",
-    description: "Cancha profesional multiusos para fútbol, básquetbol y volleyball con superficie de alta calidad.",
+    description: "Ideal para un partido de fútbol o básquetbol. Fomenta un estilo de vida activo y la convivencia entre vecinos.",
     image: sportsImage,
     features: ["Superficie profesional", "Iluminación LED", "Marcadores digitales"],
     size: "small",
@@ -74,7 +74,7 @@ const amenities: SimpleAmenity[] = [
     id: "terrace",
     title: "Terraza Premium",
     subtitle: "Área de Esparcimiento",
-    description: "Amplia terraza diseñada para eventos familiares y momentos de relajación con vista panorámica.",
+    description: "El espacio perfecto para tus eventos. Celebra tus momentos especiales en un ambiente exclusivo y con todas las comodidades.",
     image: terraceImage,
     features: ["Área de terraza especificada", "Vista panorámica", "Espacio para eventos", "Ambiente climatizado"],
     size: "medium",
@@ -186,13 +186,12 @@ export default function Amenities() {
           </div>
           
           <h2 className="font-display-bold text-5xl md:text-7xl text-secondary mb-8 signature-underline tracking-tighter leading-tight">
-            Conoce tu
-            <span className="block text-primary font-display italic">Resort</span>
+            Un Resort Privado en tu
+            <span className="block text-primary font-display italic">Propio Hogar</span>
           </h2>
           
           <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-4xl mx-auto tracking-tight">
-            Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse. 
-            Vive la experiencia de un resort privado en tu propio hogar.
+            Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse. Vive la experiencia de un resort sin salir de la exclusividad de tu coto.
           </p>
         </div>
 
