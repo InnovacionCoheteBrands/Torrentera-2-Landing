@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import poolImage from "@assets/pool-torrentera.png";
 import gymImage from "@assets/gym-torrentera.png";
-import playgroundImage from "@assets/playground-torrentera.png";
+import playgroundImage from "@assets/F-Parque 1.0 noche_1757796012276.png";
 import sportsImage from "@assets/sports-torrentera.png";
 import terraceImage from "@assets/Terraza 3 noche (1)_1758305118345.png";
 import { Button } from "@/components/ui/button";
