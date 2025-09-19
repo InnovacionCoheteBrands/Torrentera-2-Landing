@@ -178,7 +178,7 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="max-w-4xl mb-16 scroll-reveal" ref={(el) => revealRefs.current[0] = el}>
+        <div className="max-w-4xl mb-16">
           <div className="inline-flex items-center space-x-3 mb-8">
             <Star className="w-6 h-6 text-primary animate-pulse" />
             <span className="font-display text-lg text-primary tracking-wide uppercase">Experiencia Premium</span>
