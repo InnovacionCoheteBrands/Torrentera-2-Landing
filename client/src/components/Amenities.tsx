@@ -14,32 +14,32 @@ interface Amenity {
 
 const amenities: Amenity[] = [
   {
-    title: "Alberca",
-    description: "Disfruta de una alberca de estilo resort para relajarte y refrescarte.",
+    title: "Alberca Resort (Principal)",
+    description: "El corazón de nuestra comunidad y el lugar perfecto para refrescarte, relajarte y crear recuerdos inolvidables con tu familia.",
     image: poolImage,
     features: ["Diseño contemporáneo", "Área de descanso", "Paisajismo profesional"]
   },
   {
     title: "Gimnasio",
-    description: "Mantente en forma en nuestro gimnasio completamente equipado.",
+    description: "Mantente en forma en nuestro gimnasio de última generación, equipado para que cumplas todas tus metas de bienestar.",
     image: gymImage,
     features: ["Equipamiento moderno", "Amplio espacio", "Iluminación natural"]
   },
   {
     title: "Juegos Infantiles", 
-    description: "Un espacio seguro y divertido diseñado especialmente para los más pequeños.",
+    description: "Un espacio seguro y divertido, diseñado para que los más pequeños de la familia puedan jugar, explorar y hacer nuevos amigos.",
     image: playgroundImage,
     features: ["Equipamiento seguro", "Superficie anti-derrapante", "Área familiar"]
   },
   {
     title: "Cancha de Usos Múltiples",
-    description: "Cancha multiusos para basketball y fútbol perfecta para toda la familia.",
+    description: "Ideal para un partido de fútbol o básquetbol. Fomenta un estilo de vida activo y la convivencia entre vecinos.",
     image: sportsImage,
     features: ["Iluminación LED", "Superficie profesional", "Espacio amplio"]
   },
   {
     title: "Terraza",
-    description: "Un espacio elegante al aire libre perfecto para relajarse y socializar.",
+    description: "El espacio perfecto para tus eventos. Celebra tus momentos especiales en un ambiente exclusivo y con todas las comodidades.",
     image: terraceImage,
     features: ["Diseño moderno", "Mobiliario premium", "Ambiente acogedor"]
   }
@@ -57,10 +57,10 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">
-            Amenidades Premium
+            Un Resort Privado en tu Propio Hogar
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse
+            Todo está diseñado para que cada miembro de tu familia tenga un espacio donde disfrutar y relajarse. Vive la experiencia de un resort sin salir de la exclusividad de tu coto.
           </p>
         </div>
 
