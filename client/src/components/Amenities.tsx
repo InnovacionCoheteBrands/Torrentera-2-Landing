@@ -66,6 +66,7 @@ export default function Amenities() {
                 <img 
                   src={amenity.image} 
                   alt={amenity.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>

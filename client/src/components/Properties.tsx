@@ -64,6 +64,7 @@ export default function Properties() {
                   <img 
                     src={houseImage} 
                     alt="Casa modelo Torrentera 2"
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>

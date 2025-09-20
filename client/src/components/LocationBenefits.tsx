@@ -92,6 +92,7 @@ export default function LocationBenefits() {
                 <img 
                   src={croquisImage}
                   alt="Croquis de ubicación Torrentera 2"
+                  loading="lazy"
                   className="w-full h-auto object-contain bg-secondary/5"
                 />
                 {/* Highlight Badge */}
