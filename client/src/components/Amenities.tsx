@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import poolImage from "@assets/Terraza 8 noche_1757796915951.png";
 import gymImage from "@assets/F-Gym 1.0 (1)_1758393033607.png";
-import playgroundImage from "@assets/Terraza 3 noche_1757796041453.png";
+import playgroundImage from "@assets/freepik__una-imagen-de-juegos-infantiles-idntica-a-los-jueg__158_1758393166913.png";
 import sportsImage from "@assets/Cancha noche_1757796950472.png";
 
 interface Amenity {
