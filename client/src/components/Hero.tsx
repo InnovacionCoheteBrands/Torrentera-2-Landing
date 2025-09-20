@@ -22,7 +22,6 @@ export default function Hero() {
         <img 
           src={aerialImage} 
           alt="Vista aérea de Torrentera 2" 
-          fetchPriority="high"
           decoding="async"
           className="w-full h-full object-cover"
         />
