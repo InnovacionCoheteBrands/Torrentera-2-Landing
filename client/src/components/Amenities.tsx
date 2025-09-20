@@ -3,6 +3,7 @@ import poolImage from "@assets/Terraza 8 noche_1757796915951.png";
 import gymImage from "@assets/F-Gym 1.0 (1)_1758393033607.png";
 import playgroundImage from "@assets/freepik__una-imagen-de-juegos-infantiles-idntica-a-los-jueg__158_1758393166913.png";
 import sportsImage from "@assets/Cancha noche_1757796950472.png";
+import terraceImage from "@assets/Terraza 3 noche (1)_1758393275741.png";
 
 interface Amenity {
   title: string;
@@ -35,12 +36,17 @@ const amenities: Amenity[] = [
     description: "Cancha multiusos para basketball y fútbol perfecta para toda la familia.",
     image: sportsImage,
     features: ["Iluminación LED", "Superficie profesional", "Espacio amplio"]
+  },
+  {
+    title: "Terraza",
+    description: "Un espacio elegante al aire libre perfecto para relajarse y socializar.",
+    image: terraceImage,
+    features: ["Diseño moderno", "Mobiliario premium", "Ambiente acogedor"]
   }
 ];
 
 const additionalFeatures = [
   "Acceso Controlado 24/7",
-  "Área de Terraza", 
   "Estacionamiento de Visitas",
   "Seguridad Privada"
 ];
