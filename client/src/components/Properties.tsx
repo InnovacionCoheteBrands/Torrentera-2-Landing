@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
 import houseImage from "@assets/Fachada prototipo casa 1.0_1757796010370.png";
+import terrainImage from "@assets/F-Aerea conjunto_1758393422742.png";
 
 interface Property {
   type: "casa" | "terreno";
@@ -57,17 +58,15 @@ export default function Properties() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {properties.map((property, index) => (
             <Card key={index} className="overflow-hidden hover-elevate">
-              {/* Property Image - Only for houses */}
-              {property.type === "casa" && (
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={houseImage} 
-                    alt="Casa modelo Torrentera 2"
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              )}
+              {/* Property Image */}
+              <div className="relative h-64 overflow-hidden">
+                <img 
+                  src={property.type === "casa" ? houseImage : terrainImage} 
+                  alt={property.type === "casa" ? "Casa modelo Torrentera 2" : "Vista aérea Terrenos Residenciales"}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between">
