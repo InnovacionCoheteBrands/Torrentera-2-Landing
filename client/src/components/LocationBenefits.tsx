@@ -38,7 +38,7 @@ const benefits = [
   {
     icon: Shield,
     title: "Desarrollo Exclusivo",
-    description: "Coto privado con terrenos y casas con acceso controlado"
+    description: "Coto privado con terrenos con acceso controlado"
   }
 ];
 

@@ -42,7 +42,7 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Características</h4>
               <div className="space-y-2 text-sm opacity-80">
-                <p>• Terrenos y casas</p>
+                <p>• Terrenos</p>
                 <p>• Acceso controlado 24/7</p>
                 <p>• Amenidades completas</p>
                 <p>• Financiamiento disponible</p>

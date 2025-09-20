@@ -63,8 +63,8 @@ export default function Hero() {
         </div>
 
         <div className="mt-16 text-sm md:text-base opacity-90">
-          <p className="mb-2">✨ PREVENTA DE CASAS Y TERRENOS ✨</p>
-          <p className="font-semibold">Desde 95-127m² | Acceso Controlado | Terrenos y Casas</p>
+          <p className="mb-2">✨ PREVENTA DE TERRENOS ✨</p>
+          <p className="font-semibold">Desde 120-200m² | Acceso Controlado | Terrenos</p>
         </div>
       </div>
 

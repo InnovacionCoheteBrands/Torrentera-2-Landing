@@ -17,7 +17,7 @@ const amenities: Amenity[] = [
     title: "Alberca Resort",
     description: "El corazón de nuestra comunidad y el lugar perfecto para refrescarte, relajarte y crear recuerdos inolvidables con tu familia.",
     image: poolImage,
-    features: ["Diseño contemporáneo", "Área de descanso", "Paisajismo profesional"]
+    features: ["Diseño contemporáneo", "Área de descanso"]
   },
   {
     title: "Gimnasio",
@@ -29,13 +29,13 @@ const amenities: Amenity[] = [
     title: "Juegos Infantiles", 
     description: "Un espacio seguro y divertido, diseñado para que los más pequeños de la familia puedan jugar, explorar y hacer nuevos amigos.",
     image: playgroundImage,
-    features: ["Equipamiento seguro", "Superficie anti-derrapante", "Área familiar"]
+    features: ["Equipamiento seguro", "Área familiar"]
   },
   {
     title: "Cancha de Usos Múltiples",
     description: "Ideal para un partido de fútbol o básquetbol. Fomenta un estilo de vida activo y la convivencia entre vecinos.",
     image: sportsImage,
-    features: ["Iluminación LED", "Superficie profesional", "Espacio amplio"]
+    features: ["Iluminación LED", "Espacio amplio"]
   },
   {
     title: "Terraza",

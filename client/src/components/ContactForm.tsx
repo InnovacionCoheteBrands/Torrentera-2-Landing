@@ -102,7 +102,7 @@ export default function ContactForm() {
                 Solicita Información
               </CardTitle>
               <p className="text-muted-foreground">
-                Encuentra el terreno o la casa ideal para construir el futuro de tu familia
+                Encuentra el terreno ideal para construir el futuro de tu familia
               </p>
             </CardHeader>
             <CardContent>
@@ -162,9 +162,7 @@ export default function ContactForm() {
                       <SelectValue placeholder="Selecciona una opción" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="casa">Casa lista para habitar</SelectItem>
                       <SelectItem value="terreno">Terreno para construir</SelectItem>
-                      <SelectItem value="ambos">Ambas opciones</SelectItem>
                       <SelectItem value="informacion">Solo información general</SelectItem>
                     </SelectContent>
                   </Select>
@@ -235,7 +233,7 @@ export default function ContactForm() {
                   ¡Visítanos y Conoce el Proyecto!
                 </h3>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Ven a conocernos y encuentra el terreno o la casa ideal para construir 
+                  Ven a conocernos y encuentra el terreno ideal para construir 
                   el futuro de tu familia en Torrentera 2. Nuestros asesores te brindarán 
                   toda la información que necesitas.
                 </p>
