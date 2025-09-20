@@ -33,9 +33,9 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Contacto</h4>
               <div className="space-y-2 text-sm opacity-80">
-                <p>📞 (33) 1234-5678</p>
+                <p>📞 33-2212-1492</p>
                 <p>✉️ ventas@torrentera2.com</p>
-                <p>📍 Huentitán, Guadalajara, Jalisco</p>
+                <p>📍 Calle Fernando Calderón 5035, Huentitán</p>
               </div>
             </div>
             

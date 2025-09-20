@@ -59,8 +59,8 @@ export default function ContactForm() {
     {
       icon: Phone,
       title: "Teléfono",
-      details: ["(33) 1234-5678", "(33) 8765-4321"],
-      action: "tel:+523312345678"
+      details: ["33-2212-1492"],
+      action: "tel:+523322121492"
     },
     {
       icon: Mail,
@@ -71,7 +71,7 @@ export default function ContactForm() {
     {
       icon: MapPin,
       title: "Dirección",
-      details: ["Huentitán, Guadalajara", "Jalisco, México"],
+      details: ["Calle Fernando Calderón 5035", "Huentitán, Guadalajara"],
       action: null
     },
     {
@@ -132,7 +132,7 @@ export default function ContactForm() {
                       type="tel"
                       value={formData.telefono}
                       onChange={(e) => handleInputChange('telefono', e.target.value)}
-                      placeholder="(33) 1234-5678"
+                      placeholder="33-2212-1492"
                       required
                       data-testid="input-telefono"
                     />
