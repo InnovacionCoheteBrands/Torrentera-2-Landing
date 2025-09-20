@@ -30,7 +30,7 @@ const properties: Property[] = [
     size: "120-200m²",
     features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $890,000",
-    available: 82
+    available: 0
   }
 ];
 
@@ -50,7 +50,7 @@ export default function Properties() {
             Haciendo Realidad tus Sueños
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            T2 tendrá un total de 87 terrenos y una casa club con amenidades exclusivas para los residentes. 
+            T2 cuenta con terrenos y una casa club con amenidades exclusivas para los residentes. 
             La proporción adecuada en dimensiones, espacios y distribución colocan a nuestras casas en una categoría muy especial.
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function Properties() {
                   </CardTitle>
                   {property.type === "terreno" && (
                     <Badge variant="outline" className="ml-2">
-                      {property.available} Disponibles
+                      Disponibles
                     </Badge>
                   )}
                 </div>
@@ -137,8 +137,8 @@ export default function Properties() {
         {/* Key Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">87</div>
-            <div className="text-sm text-muted-foreground">Total de Lotes</div>
+            <div className="text-3xl font-bold text-secondary mb-2">T2</div>
+            <div className="text-sm text-muted-foreground">Terrenos Exclusivos</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
             <div className="text-3xl font-bold text-secondary mb-2">130m²</div>

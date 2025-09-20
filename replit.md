@@ -1,6 +1,6 @@
 # Overview
 
-Torrentera 2 is a real estate landing page application for a residential development in Huentitán, Guadalajara. The project is a full-stack web application that showcases a premium residential community featuring 82 terrenos (lots) and 5 houses with exclusive amenities. The application serves as a marketing and lead generation platform for potential buyers interested in this gated community development.
+Torrentera 2 is a real estate landing page application for a residential development in Huentitán, Guadalajara. The project is a full-stack web application that showcases a premium residential community featuring terrenos (lots) and houses with exclusive amenities. The application serves as a marketing and lead generation platform for potential buyers interested in this gated community development.
 
 # User Preferences
 
