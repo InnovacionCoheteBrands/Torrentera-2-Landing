@@ -65,9 +65,9 @@ export default function Amenities() {
         </div>
 
         {/* Main Amenities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="amenities-grid mb-16">
           {amenities.map((amenity, index) => (
-            <Card key={index} className="overflow-hidden hover-elevate cursor-pointer group">
+            <Card key={index} className="amenity-card overflow-hidden hover-elevate cursor-pointer group">
               <div className="relative h-64 overflow-hidden">
                 <img 
                   src={amenity.image} 

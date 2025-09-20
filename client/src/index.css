@@ -326,3 +326,39 @@
     inset: -1px;
   }
 }
+
+/* Custom CSS for centered amenities grid */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 1023px) {
+  .amenities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Center the last 2 items when there are 5 total items in a 3-column grid */
+@media (min-width: 1024px) {
+  .amenities-grid > .amenity-card:nth-child(4) {
+    grid-column: 1 / 2;
+    margin-left: auto;
+    margin-right: auto;
+    transform: translateX(50%);
+  }
+  
+  .amenities-grid > .amenity-card:nth-child(5) {
+    grid-column: 3 / 4;
+    margin-left: auto;
+    margin-right: auto;
+    transform: translateX(-50%);
+  }
+}
