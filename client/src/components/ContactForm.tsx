@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 
 interface FormData {
   nombre: string;
@@ -55,6 +56,12 @@ export default function ContactForm() {
   };
 
   const contactInfo = [
+    {
+      icon: SiWhatsapp,
+      title: "WhatsApp",
+      details: ["33-2212-1492"],
+      action: "https://wa.me/523322121492?text=Hola,%20me%20interesa%20información%20sobre%20Torrentera%202"
+    },
     {
       icon: Phone,
       title: "Teléfono",
