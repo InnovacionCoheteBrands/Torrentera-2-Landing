@@ -37,7 +37,6 @@ export default function ContactForm() {
     
     // Simulate API call //todo: remove mock functionality
     setTimeout(() => {
-      console.log('Contact form submitted:', formData);
       toast({
         title: "¡Solicitud enviada!",
         description: "Nos pondremos en contacto contigo muy pronto.",

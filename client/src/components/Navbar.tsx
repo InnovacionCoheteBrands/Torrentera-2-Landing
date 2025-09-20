@@ -37,14 +37,12 @@ export default function Navbar() {
     } else if (href === '#inicio') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    console.log(`Navigation clicked: ${href}`);
   };
 
   const handleContactClick = () => {
     setIsOpen(false);
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
-    console.log('Contact button clicked from navbar');
   };
 
   return (

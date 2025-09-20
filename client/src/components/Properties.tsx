@@ -36,7 +36,6 @@ const properties: Property[] = [
 
 export default function Properties() {
   const handleMoreInfo = (propertyType: string) => {
-    console.log(`More info requested for ${propertyType}`);
     // Scroll to contact form
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });

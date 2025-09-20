@@ -7,14 +7,12 @@ export default function Hero() {
     // Scroll to contact section
     const contactSection = document.getElementById('contacto');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
-    console.log('Contact section scroll triggered');
   };
 
   const handleInfoClick = () => {
     // Scroll to amenities section
     const amenitiesSection = document.getElementById('amenidades');
     amenitiesSection?.scrollIntoView({ behavior: 'smooth' });
-    console.log('Amenities section scroll triggered');
   };
 
   return (
@@ -24,6 +22,8 @@ export default function Hero() {
         <img 
           src={aerialImage} 
           alt="Vista aérea de Torrentera 2" 
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover"
         />
         {/* Dark gradient overlay for text readability */}
