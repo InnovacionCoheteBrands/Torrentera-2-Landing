@@ -14,7 +14,7 @@ interface Amenity {
 
 const amenities: Amenity[] = [
   {
-    title: "Alberca Resort (Principal)",
+    title: "Alberca Resort",
     description: "El corazón de nuestra comunidad y el lugar perfecto para refrescarte, relajarte y crear recuerdos inolvidables con tu familia.",
     image: poolImage,
     features: ["Diseño contemporáneo", "Área de descanso", "Paisajismo profesional"]
