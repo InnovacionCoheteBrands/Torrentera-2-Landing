@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
-import constructoraLogo from "@assets/image_1758752852911.png";
 
 interface NavItem {
   label: string;
@@ -54,17 +53,12 @@ export default function Navbar() {
     }`}>
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logos */}
+          {/* Logo */}
           <div 
-            className="cursor-pointer hover-elevate p-2 -ml-2 rounded-md flex items-center space-x-3"
+            className="cursor-pointer hover-elevate p-2 -ml-2 rounded-md"
             onClick={() => handleNavClick('#inicio')}
             data-testid="logo"
           >
-            <img 
-              src={constructoraLogo} 
-              alt="Constructora Logo"
-              className="h-8 w-auto"
-            />
             <img 
               src={logoImage} 
               alt="Torrentera 2"
