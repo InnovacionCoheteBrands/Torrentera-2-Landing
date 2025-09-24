@@ -17,7 +17,7 @@ const properties: Property[] = [
   {
     type: "terreno",
     title: "Terrenos Residenciales",
-    size: "120-200m²",
+    size: "95-164 m²",
     features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $1,600,000",
     available: 0
@@ -113,7 +113,7 @@ export default function Properties() {
             <div className="text-sm text-muted-foreground">Terrenos Exclusivos</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
-            <div className="text-3xl font-bold text-secondary mb-2">200m²</div>
+            <div className="text-3xl font-bold text-secondary mb-2">164 m²</div>
             <div className="text-sm text-muted-foreground">Máximo Terreno</div>
           </div>
           <div className="text-center p-6 bg-card rounded-lg border border-card-border">
