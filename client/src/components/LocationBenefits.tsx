@@ -1,6 +1,6 @@
 import { MapPin, Clock, TrendingUp, Shield } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import croquisImage from "@assets/Gemini_Generated_Image_aqaog7aqaog7aqao_1757796799438.png";
+import croquisImage from "@assets/Croquis Torrentera_1758753316778.png";
 
 interface LocationPoint {
   name: string;
