@@ -5,6 +5,7 @@ import Amenities from "@/components/Amenities";
 import Properties from "@/components/Properties";
 import ContactForm from "@/components/ContactForm";
 import constructoraLogo from "@assets/image_1758752852911.png";
+import ingenieriaLogo from "@assets/Logo con letras blancas_1758756802180.png";
 
 export default function Home() {
   return (
@@ -53,10 +54,15 @@ export default function Home() {
           
           <div className="border-t border-secondary-foreground/20 pt-8">
             <div className="flex flex-col md:flex-row items-center justify-between">
-              <div className="mb-4 md:mb-0">
+              <div className="flex items-center space-x-6 mb-4 md:mb-0">
                 <img 
                   src={constructoraLogo} 
                   alt="Viterra Constructora" 
+                  className="h-12 w-auto opacity-80"
+                />
+                <img 
+                  src={ingenieriaLogo} 
+                  alt="Ingeniería Absoluta" 
                   className="h-12 w-auto opacity-80"
                 />
               </div>
