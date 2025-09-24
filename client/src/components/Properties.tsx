@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
 import terrainImage from "@assets/F-Aerea conjunto_1758393422742.png";
+import casasImage from "@assets/image_1758755252529.png";
 
 interface Property {
-  type: "terreno";
+  type: "terreno" | "casa";
   title: string;
   size: string;
   features: string[];
@@ -20,6 +21,14 @@ const properties: Property[] = [
     size: "95-164 m²",
     features: ["Servicios Completos", "Amenidades Exclusivas", "Acceso Pavimentado", "Listo para Construir"],
     price: "Desde $1,600,000",
+    available: 0
+  },
+  {
+    type: "casa",
+    title: "Casas Residenciales",
+    size: "140-180 m²",
+    features: ["2-3 Recámaras", "2.5 Baños", "Cocina Integral", "Área Social"],
+    price: "Desde $3,200,000",
     available: 0
   }
 ];
@@ -39,8 +48,8 @@ export default function Properties() {
             Haciendo Realidad tus Sueños
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            T2 cuenta con terrenos residenciales y una casa club con amenidades exclusivas para los residentes. 
-            La proporción adecuada en dimensiones y distribución hacen de nuestros terrenos una opción muy especial para construir tu hogar.
+            T2 cuenta con terrenos residenciales, casas completamente terminadas y una casa club con amenidades exclusivas para los residentes. 
+            La proporción adecuada en dimensiones y distribución hacen de nuestras opciones una alternativa muy especial para tu hogar.
           </p>
         </div>
 
@@ -50,8 +59,8 @@ export default function Properties() {
               {/* Property Image */}
               <div className="relative h-64 overflow-hidden">
                 <img 
-                  src={terrainImage} 
-                  alt="Vista aérea Terrenos Residenciales"
+                  src={property.type === "terreno" ? terrainImage : casasImage} 
+                  alt={property.type === "terreno" ? "Vista aérea Terrenos Residenciales" : "Vista aérea Casas Residenciales"}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
@@ -94,8 +103,8 @@ export default function Properties() {
                     <p className="text-sm text-muted-foreground">MXN</p>
                   </div>
                   <Button 
-                    onClick={() => handleMoreInfo("terreno")}
-                    data-testid="button-info-terreno"
+                    onClick={() => handleMoreInfo(property.type)}
+                    data-testid={`button-info-${property.type}`}
                     className="px-6"
                   >
                     Más Información
