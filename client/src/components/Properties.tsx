@@ -99,8 +99,8 @@ export default function Properties() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className={`text-2xl font-bold ${property.price === 'Próximamente...' ? 'text-muted-foreground' : 'text-primary'}`}>{property.price}</p>
-                    {property.price !== 'Próximamente...' && <p className="text-sm text-muted-foreground">MXN</p>}
+                    <p className={`text-2xl font-bold ${property.price.includes('Próximamente') ? 'text-muted-foreground' : 'text-primary'}`}>{property.price}</p>
+                    {!property.price.includes('Próximamente') && <p className="text-sm text-muted-foreground">MXN</p>}
                   </div>
                   <Button 
                     onClick={() => handleMoreInfo(property.type)}
