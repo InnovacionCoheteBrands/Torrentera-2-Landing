@@ -58,12 +58,12 @@ export default function Home() {
                 <img 
                   src={constructoraLogo} 
                   alt="Viterra Constructora" 
-                  className="h-12 w-auto opacity-80"
+                  className="h-16 w-auto opacity-80"
                 />
                 <img 
                   src={ingenieriaLogo} 
                   alt="Ingeniería Absoluta" 
-                  className="h-12 w-auto opacity-80"
+                  className="h-16 w-auto opacity-80"
                 />
               </div>
               <div className="text-center">
