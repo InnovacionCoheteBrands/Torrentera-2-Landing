@@ -28,7 +28,6 @@ export default function Hero() {
         {/* Dark gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40"></div>
       </div>
-
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
         
@@ -64,10 +63,9 @@ export default function Hero() {
 
         <div className="mt-16 text-sm md:text-base opacity-90">
           <p className="mb-2">✨ PREVENTA DE TERRENOS ✨</p>
-          <p className="font-semibold">Desde 120-200m² | Acceso Controlado | Terrenos</p>
+          <p className="font-semibold">De 95 - 164 m² | Acceso Controlado | Terrenos</p>
         </div>
       </div>
-
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
