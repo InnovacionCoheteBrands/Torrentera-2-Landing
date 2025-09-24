@@ -63,7 +63,7 @@ export default function Home() {
                 <img 
                   src={ingenieriaLogo} 
                   alt="Ingeniería Absoluta" 
-                  className="h-16 w-auto opacity-80"
+                  className="h-20 w-auto opacity-80"
                 />
               </div>
               <div className="text-center">
