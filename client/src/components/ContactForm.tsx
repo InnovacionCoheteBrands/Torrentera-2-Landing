@@ -71,7 +71,7 @@ export default function ContactForm() {
     {
       icon: Mail,
       title: "Email",
-      details: ["ventas.torrentera2@viterrainmobiliaria.com", "info@torrentera2.com"],
+      details: ["ventas.torrentera2@viterrainmobiliaria.com"],
       action: "mailto:ventas.torrentera2@viterrainmobiliaria.com"
     },
     {

@@ -4,6 +4,7 @@ import LocationBenefits from "@/components/LocationBenefits";
 import Amenities from "@/components/Amenities";
 import Properties from "@/components/Properties";
 import ContactForm from "@/components/ContactForm";
+import constructoraLogo from "@assets/image_1758752852911.png";
 
 export default function Home() {
   return (
@@ -34,7 +35,7 @@ export default function Home() {
               <h4 className="font-semibold mb-4">Contacto</h4>
               <div className="space-y-2 text-sm opacity-80">
                 <p>📞 33-2212-1492</p>
-                <p>✉️ ventas@torrentera2.com</p>
+                <p>✉️ ventas.torrentera2@viterrainmobiliaria.com</p>
                 <p>📍 Calle Fernando Calderón 5035, Huentitán</p>
               </div>
             </div>
@@ -50,11 +51,22 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="border-t border-secondary-foreground/20 pt-8 text-center">
-            <p className="text-xs opacity-60">
-              © 2024 Torrentera 2. Todos los derechos reservados. 
-              Las imágenes son ilustrativas. Ingeniería Absoluta se reserva el derecho de cambios sin previo aviso.
-            </p>
+          <div className="border-t border-secondary-foreground/20 pt-8">
+            <div className="flex flex-col md:flex-row items-center justify-between">
+              <div className="mb-4 md:mb-0">
+                <img 
+                  src={constructoraLogo} 
+                  alt="Viterra Constructora" 
+                  className="h-12 w-auto opacity-80"
+                />
+              </div>
+              <div className="text-center">
+                <p className="text-xs opacity-60">
+                  © 2024 Torrentera 2. Todos los derechos reservados. 
+                  Las imágenes son ilustrativas. Ingeniería Absoluta se reserva el derecho de cambios sin previo aviso.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </footer>
