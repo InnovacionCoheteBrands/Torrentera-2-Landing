@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
 import terrainImage from "@assets/F-Aerea conjunto_1758393422742.png";
-import casasImage from "@assets/image_1758755252529.png";
+import casasImage from "@assets/Fachada prototipo casa 1.0_1758755358263.png";
 
 interface Property {
   type: "terreno" | "casa";
@@ -26,9 +26,9 @@ const properties: Property[] = [
   {
     type: "casa",
     title: "Casas Residenciales",
-    size: "140-180 m²",
-    features: ["2-3 Recámaras", "2.5 Baños", "Cocina Integral", "Área Social"],
-    price: "Desde $3,200,000",
+    size: "130 m²",
+    features: ["3 Recámaras", "2.5 Baños", "Cocina Integral", "Área Social"],
+    price: "Próximamente...",
     available: 0
   }
 ];
@@ -99,8 +99,8 @@ export default function Properties() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-2xl font-bold text-primary">{property.price}</p>
-                    <p className="text-sm text-muted-foreground">MXN</p>
+                    <p className={`text-2xl font-bold ${property.price === 'Próximamente...' ? 'text-muted-foreground' : 'text-primary'}`}>{property.price}</p>
+                    {property.price !== 'Próximamente...' && <p className="text-sm text-muted-foreground">MXN</p>}
                   </div>
                   <Button 
                     onClick={() => handleMoreInfo(property.type)}
