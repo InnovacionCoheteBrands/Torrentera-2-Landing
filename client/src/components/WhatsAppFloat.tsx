@@ -21,7 +21,7 @@ export default function WhatsAppFloat({
       <Button
         onClick={handleWhatsAppClick}
         size="lg"
-        className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 animate-pulse hover:animate-none"
+        className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
         data-testid="button-whatsapp-float"
       >
         <SiWhatsapp className="w-7 h-7" />
