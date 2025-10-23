@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import aerialImage from "@assets/F-Exterior 1.0 noche_1757796330139.png";
+import aerialImage from "@assets/F-Exterior 1.0 noche_1761242417917.png";
 import logoImage from "@assets/2 BLANCO PNG_1757795354845.png";
 
 export default function Hero() {

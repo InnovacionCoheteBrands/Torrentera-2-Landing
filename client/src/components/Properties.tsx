@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Home, MapPin, Square, Users } from "lucide-react";
-import terrainImage from "@assets/F-Aerea conjunto_1758393422742.png";
+import terrainImage from "@assets/F-Aerea conjunto_1761242417928.png";
 import casasImage from "@assets/Fachada prototipo casa 1.0_1758755358263.png";
 
 interface Property {
