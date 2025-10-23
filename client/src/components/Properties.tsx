@@ -62,6 +62,7 @@ export default function Properties() {
                   src={property.type === "terreno" ? terrainImage : casasImage} 
                   alt={property.type === "terreno" ? "Vista aérea Terrenos Residenciales" : "Vista aérea Casas Residenciales"}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
