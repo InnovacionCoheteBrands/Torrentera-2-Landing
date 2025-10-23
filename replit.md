@@ -47,7 +47,7 @@ Preferred communication style: Simple, everyday language.
 - **API Endpoints**: 
   - POST /api/leads - Creates new lead and triggers email notification
   - GET /api/leads - Retrieves all leads (for future admin panel)
-- **Email Notifications**: Automated emails sent to ventas.torrentera2@viterrainmobiliaria.com using Resend service with professional HTML template
+- **Email Notifications**: Automated emails sent to ventas.torrentera2@viterrainmobiliaria.com and carlos@cohetebrands.com using Resend service with professional HTML template
 - **Validation**: Zod schema validates all required fields (nombre, email, telefono, interes) with mensaje being optional
 - **Error Handling**: User-friendly error messages for validation failures and submission errors
 

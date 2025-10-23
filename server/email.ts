@@ -150,7 +150,7 @@ export async function sendLeadNotification(lead: Lead): Promise<void> {
   try {
     await resend.emails.send({
       from: "Torrentera 2 <onboarding@resend.dev>",
-      to: ["ventas.torrentera2@viterrainmobiliaria.com"],
+      to: ["ventas.torrentera2@viterrainmobiliaria.com", "carlos@cohetebrands.com"],
       subject: `Nuevo Lead: ${lead.nombre} - Interesado en ${lead.interes}`,
       html: htmlContent,
     });
