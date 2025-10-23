@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 interface FormData {
   nombre: string;
@@ -26,24 +28,18 @@ export default function ContactForm() {
     interes: '',
     mensaje: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate API call //todo: remove mock functionality
-    setTimeout(() => {
+  const mutation = useMutation({
+    mutationFn: async (data: FormData) => {
+      const response = await apiRequest("POST", "/api/leads", data);
+      return response.json();
+    },
+    onSuccess: () => {
       toast({
         title: "¡Solicitud enviada!",
         description: "Nos pondremos en contacto contigo muy pronto.",
       });
       
-      // Reset form
       setFormData({
         nombre: '',
         email: '',
@@ -51,8 +47,43 @@ export default function ContactForm() {
         interes: '',
         mensaje: ''
       });
-      setIsSubmitting(false);
-    }, 1000);
+    },
+    onError: (error: any) => {
+      console.error("Error submitting form:", error);
+      
+      let errorMessage = "Hubo un problema al enviar tu solicitud. Por favor, intenta nuevamente.";
+      
+      if (error.message && error.message.includes("400")) {
+        errorMessage = "Por favor, verifica que todos los campos estén completos y sean válidos.";
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+      
+      toast({
+        title: "Error al enviar",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleInputChange = (field: keyof FormData, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.nombre || !formData.email || !formData.telefono || !formData.interes) {
+      toast({
+        title: "Campos incompletos",
+        description: "Por favor, completa todos los campos requeridos.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    mutation.mutate(formData);
   };
 
   const contactInfo = [
@@ -162,7 +193,11 @@ export default function ContactForm() {
                   <Label htmlFor="interes" className="text-sm font-medium">
                     Interés en *
                   </Label>
-                  <Select onValueChange={(value) => handleInputChange('interes', value)} required>
+                  <Select 
+                    value={formData.interes} 
+                    onValueChange={(value) => handleInputChange('interes', value)} 
+                    required
+                  >
                     <SelectTrigger data-testid="select-interes">
                       <SelectValue placeholder="Selecciona una opción" />
                     </SelectTrigger>
@@ -190,10 +225,10 @@ export default function ContactForm() {
                 <Button 
                   type="submit" 
                   className="w-full py-3 text-lg font-semibold"
-                  disabled={isSubmitting}
+                  disabled={mutation.isPending}
                   data-testid="button-submit"
                 >
-                  {isSubmitting ? 'Enviando...' : 'Solicitar Información'}
+                  {mutation.isPending ? 'Enviando...' : 'Solicitar Información'}
                 </Button>
               </form>
             </CardContent>

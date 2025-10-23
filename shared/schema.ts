@@ -23,7 +23,7 @@ export const leads = pgTable("leads", {
   email: text("email").notNull(),
   telefono: text("telefono").notNull(),
   interes: text("interes").notNull(),
-  mensaje: text("mensaje").notNull(),
+  mensaje: text("mensaje"),
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
@@ -35,7 +35,7 @@ export const insertLeadSchema = createInsertSchema(leads).omit({
   telefono: z.string().min(10, "Teléfono debe tener al menos 10 dígitos"),
   nombre: z.string().min(2, "Nombre debe tener al menos 2 caracteres"),
   interes: z.string().min(1, "Selecciona una opción"),
-  mensaje: z.string().min(10, "Mensaje debe tener al menos 10 caracteres"),
+  mensaje: z.string().optional().default(""),
 });
 
 export type InsertLead = z.infer<typeof insertLeadSchema>;

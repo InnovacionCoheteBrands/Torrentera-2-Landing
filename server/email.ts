@@ -79,7 +79,7 @@ export async function sendLeadNotification(lead: Lead): Promise<void> {
       </head>
       <body>
         <div class="header">
-          <h1>🏡 Nuevo Lead - Torrentera 2</h1>
+          <h1>Nuevo Lead - Torrentera 2</h1>
         </div>
         <div class="content">
           <p style="font-size: 16px; margin-bottom: 25px;">
@@ -118,7 +118,7 @@ export async function sendLeadNotification(lead: Lead): Promise<void> {
           
           <div class="field">
             <div class="field-label">Mensaje</div>
-            <div class="field-value">${lead.mensaje}</div>
+            <div class="field-value">${lead.mensaje || 'Sin mensaje proporcionado'}</div>
           </div>
           
           <div class="field">
