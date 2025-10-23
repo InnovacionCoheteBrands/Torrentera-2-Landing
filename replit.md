@@ -34,12 +34,22 @@ Preferred communication style: Simple, everyday language.
 - **Migration System**: Drizzle Kit for database schema migrations and version control
 
 ## External Dependencies
-- **Database**: Neon Database (PostgreSQL) for production data persistence
+- **Database**: Neon Database (PostgreSQL) for production data persistence, storing leads from contact form
+- **Email Service**: Resend for transactional email notifications (3,000 emails/month free tier)
 - **UI Components**: Radix UI primitives for accessible component foundations
 - **Form Handling**: React Hook Form with Zod validation for type-safe form management
 - **Icons**: Lucide React for consistent iconography
 - **Date Utilities**: date-fns for date manipulation and formatting
 - **Development Tools**: ESBuild for server-side bundling and tsx for development execution
+
+## Lead Capture System
+- **Database Table**: `leads` table stores contact form submissions with fields: nombre, email, telefono, interes, mensaje (optional), createdAt
+- **API Endpoints**: 
+  - POST /api/leads - Creates new lead and triggers email notification
+  - GET /api/leads - Retrieves all leads (for future admin panel)
+- **Email Notifications**: Automated emails sent to ventas.torrentera2@viterrainmobiliaria.com using Resend service with professional HTML template
+- **Validation**: Zod schema validates all required fields (nombre, email, telefono, interes) with mensaje being optional
+- **Error Handling**: User-friendly error messages for validation failures and submission errors
 
 ## Deployment Configuration
 - **Production Build**: Vite builds client-side assets, ESBuild bundles server code
