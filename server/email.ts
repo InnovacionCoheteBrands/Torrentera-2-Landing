@@ -1,11 +1,15 @@
-import { Resend } from "resend";
+import * as brevo from "@getbrevo/brevo";
 import type { Lead } from "@shared/schema";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const apiInstance = new brevo.TransactionalEmailsApi();
+apiInstance.setApiKey(
+  brevo.TransactionalEmailsApiApiKeys.apiKey,
+  process.env.BREVO_API_KEY || ""
+);
 
 export async function sendLeadNotification(lead: Lead): Promise<void> {
-  if (!process.env.RESEND_API_KEY) {
-    console.error("RESEND_API_KEY not configured, skipping email notification");
+  if (!process.env.BREVO_API_KEY) {
+    console.error("BREVO_API_KEY not configured, skipping email notification");
     return;
   }
 
@@ -147,15 +151,18 @@ export async function sendLeadNotification(lead: Lead): Promise<void> {
     </html>
   `;
 
+  const sendSmtpEmail = new brevo.SendSmtpEmail();
+  sendSmtpEmail.sender = { name: "Torrentera 2", email: "notificaciones@viterrainmobiliaria.com" };
+  sendSmtpEmail.to = [
+    { email: "ventas.torrentera2@viterrainmobiliaria.com" },
+    { email: "carlos@cohetebrands.com" }
+  ];
+  sendSmtpEmail.subject = `Nuevo Lead: ${lead.nombre} - Interesado en ${lead.interes}`;
+  sendSmtpEmail.htmlContent = htmlContent;
+
   try {
-    await resend.emails.send({
-      from: "Torrentera 2 <onboarding@resend.dev>",
-      to: ["ventas.torrentera2@viterrainmobiliaria.com", "carlos@cohetebrands.com"],
-      subject: `Nuevo Lead: ${lead.nombre} - Interesado en ${lead.interes}`,
-      html: htmlContent,
-    });
-    
-    console.log(`Email notification sent for lead: ${lead.nombre} (${lead.email})`);
+    const response = await apiInstance.sendTransacEmail(sendSmtpEmail);
+    console.log(`Email notification sent for lead: ${lead.nombre} (${lead.email})`, response);
   } catch (error) {
     console.error("Error sending email notification:", error);
     throw error;
